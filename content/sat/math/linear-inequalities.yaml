@@ -1,0 +1,508 @@
+exam: sat
+section: math
+domain: algebra
+skill: linear-inequalities
+items:
+  - id: sat-m-alg-ineq-0003
+    rev: 1
+    difficulty: 1
+    timeSec: 35
+    format: mcq
+    stem: Which of the following is equivalent to the inequality $4x - 9 > 15$?
+    choices:
+      - id: A
+        text: $x > 6$
+      - id: B
+        text: $x > \frac{3}{2}$
+      - id: C
+        text: $x < 6$
+      - id: D
+        text: $x > 24$
+    answer: A
+    shortcut:
+      technique: collect-on-bigger-side
+      trick: Add 9 to 15, then divide by 4. The inequality sign does not flip because 4 is positive.
+      steps:
+        - $4x > 15 + 9$
+        - $4x > 24$
+        - $x > 6$
+      trap: Subtracting 9 instead of adding it gives $4x > 6$, leading to $x > \frac{3}{2}$.
+      trapChoice: B
+    distractors:
+      B: Subtracted 9 from 15 instead of adding 9 to both sides.
+      C: Flipped the inequality sign even though division was by positive 4.
+      D: Added 9 correctly to get 24, but forgot to divide by 4.
+    explanation: |-
+      To solve $4x - 9 > 15$, isolate $x$ using inverse operations.
+  
+      First, add $9$ to both sides of the inequality:
+      $$4x > 24$$
+  
+      Next, divide both sides by $4$. Because $4$ is positive, the inequality sign stays in the same direction:
+      $$x > 6$$
+  
+      Thus, the correct choice is **A**.
+    verify:
+      fn: obj => obj.op === '>' && obj.k === (15 + 9) / 4
+      values:
+        A:
+          op: ">"
+          k: 6
+        B:
+          op: ">"
+          k: 1.5
+        C:
+          op: <
+          k: 6
+        D:
+          op: ">"
+          k: 24
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-alg-ineq-0004
+    rev: 1
+    difficulty: 2
+    timeSec: 60
+    format: grid
+    stem: A catering service prepares trays of appetizers for an event. A flat delivery and setup fee of \$45 is charged, plus \$18 per tray. If a client can spend at most \$320 on appetizers, what is the maximum number of trays the client can purchase?
+    answer:
+      value: "15"
+      accept:
+        - "15"
+    shortcut:
+      technique: translate-limits
+      trick: Subtract the flat fee from the budget, then divide by the unit price and round down.
+      steps:
+        - "Remaining budget: $320 - 45 = 275$"
+        - "Number of trays: $275 / 18 \\approx 15.28$"
+        - At most means round down to 15.
+      trap: "Rounding up to 16 because $15.28$ is close to 15, or rounding normally: 16 trays costs \\$333, exceeding \\$320."
+    explanation: |-
+      Let $t$ represent the number of trays of appetizers.
+  
+      The total cost is the \$45 setup fee plus \$18 per tray: $45 + 18t$.
+  
+      The phrase "at most \$320" means the total cost must be less than or equal to \$320:
+      $$45 + 18t \leq 320$$
+  
+      Subtract 45 from both sides:
+      $$18t \leq 275$$
+  
+      Divide both sides by 18:
+      $$t \leq \frac{275}{18} \approx 15.28$$
+  
+      Because the client cannot purchase a fraction of a tray and must stay within the budget, round down to the nearest whole number, which is $15$.
+    verify:
+      fn: ans => ans === Math.floor((320 - 45) / 18)
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-alg-ineq-0005
+    rev: 1
+    difficulty: 2
+    timeSec: 50
+    format: mcq
+    stem: Which of the following is equivalent to the inequality $-3x + 14 \leq 2$?
+    choices:
+      - id: A
+        text: $x \leq 4$
+      - id: B
+        text: $x \geq 4$
+      - id: C
+        text: $x \geq -4$
+      - id: D
+        text: $x \leq -4$
+    answer: B
+    shortcut:
+      technique: flip-the-sign
+      trick: When dividing by $-3$, remember to flip $\leq$ to $\geq$.
+      steps:
+        - $-3x \leq 2 - 14 = -12$
+        - "Divide by $-3$ and reverse the symbol: $x \\geq \\frac{-12}{-3}$"
+        - $x \geq 4$
+      trap: Dividing both sides by $-3$ without flipping the $\leq$ symbol leads to $x \leq 4$.
+      trapChoice: A
+    distractors:
+      A: Divided by $-3$ but forgot to flip the inequality sign.
+      C: Divided $-12$ by $-3$ incorrectly to get $-4$ instead of positive $4$.
+      D: Both failed to flip the inequality sign and made a sign error when dividing $-12$ by $-3$.
+    explanation: |-
+      To solve $-3x + 14 \leq 2$, subtract $14$ from both sides:
+      $$-3x \leq -12$$
+  
+      Now divide both sides by $-3$. Remember that dividing an inequality by a negative number reverses the inequality symbol:
+      $$x \geq \frac{-12}{-3}$$
+      $$x \geq 4$$
+  
+      Therefore, the correct choice is **B**.
+    verify:
+      fn: obj => obj.op === '>=' && obj.k === (-12 / -3)
+      values:
+        A:
+          op: <=
+          k: 4
+        B:
+          op: ">="
+          k: 4
+        C:
+          op: ">="
+          k: -4
+        D:
+          op: <=
+          k: -4
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-alg-ineq-0006
+    rev: 1
+    difficulty: 3
+    timeSec: 60
+    format: mcq
+    stem: |-
+      Which of the following ordered pairs $(x, y)$ satisfies the system of inequalities below?
+      $$\begin{cases} y > 2x - 3 \\ 3x + 2y \leq 10 \end{cases}$$
+    choices:
+      - id: A
+        text: $(1, -2)$
+      - id: B
+        text: $(4, 0)$
+      - id: C
+        text: $(0, 6)$
+      - id: D
+        text: $(1, 2)$
+    answer: D
+    shortcut:
+      technique: test-a-point
+      trick: Plug each option into both inequalities; eliminate an option as soon as it fails one.
+      steps:
+        - "Test $(1, 2)$: $2 > 2(1) - 3 \\Rightarrow 2 > -1$ (True)."
+        - "Test in second: $3(1) + 2(2) = 7 \\leq 10$ (True)."
+        - Both conditions hold for $(1, 2)$.
+      trap: "Testing only the first inequality: $(0, 6)$ gives $6 > -3$, but it fails $3(0) + 2(6) \\leq 10$."
+      trapChoice: C
+    distractors:
+      A: Satisfies the second inequality ($3(1) + 2(-2) = -1 \leq 10$), but fails the first ($-2 > -1$ is false).
+      B: Fails both inequalities ($0 > 5$ is false and $12 \leq 10$ is false).
+      C: Satisfies the first inequality ($6 > -3$), but fails the second ($12 \leq 10$ is false).
+    explanation: |-
+      A solution to a system of inequalities must satisfy all inequalities in the system.
+  
+      Let's test the choices:
+  
+      For **A** $(1, -2)$:
+      $y > 2x - 3 \implies -2 > 2(1) - 3 \implies -2 > -1$, which is false.
+  
+      For **B** $(4, 0)$:
+      $y > 2x - 3 \implies 0 > 2(4) - 3 \implies 0 > 5$, which is false.
+  
+      For **C** $(0, 6)$:
+      $y > 2x - 3 \implies 6 > 2(0) - 3 \implies 6 > -3$, which is true.
+      $3x + 2y \leq 10 \implies 3(0) + 2(6) = 12 \leq 10$, which is false.
+  
+      For **D** $(1, 2)$:
+      $y > 2x - 3 \implies 2 > 2(1) - 3 \implies 2 > -1$, which is true.
+      $3x + 2y \leq 10 \implies 3(1) + 2(2) = 7 \leq 10$, which is also true.
+  
+      Only **D** satisfies both inequalities.
+    verify:
+      fn: ([x, y]) => y > 2*x - 3 && 3*x + 2*y <= 10
+      values:
+        A:
+          - 1
+          - -2
+        B:
+          - 4
+          - 0
+        C:
+          - 0
+          - 6
+        D:
+          - 1
+          - 2
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-alg-ineq-0007
+    rev: 1
+    difficulty: 3
+    timeSec: 60
+    format: grid
+    stem: If $-7 < 3 - 5x \leq 28$, what is the greatest integer value of $x$ that satisfies the inequality?
+    answer:
+      value: "1"
+      accept:
+        - "1"
+    shortcut:
+      technique: flip-the-sign
+      trick: Subtract 3, divide by $-5$, flip the signs, and watch out for the strict inequality.
+      steps:
+        - "Subtract 3: $-10 < -5x \\leq 25$"
+        - "Divide by $-5$ and flip: $2 > x \\geq -5$, so $-5 \\leq x < 2$"
+        - Since $x < 2$ is strict, the greatest integer is $1$.
+      trap: "Including 2 because $x < 2$ looks like it reaches 2: the strict inequality means the greatest integer is 1, not 2."
+    explanation: |-
+      To solve the compound inequality $-7 < 3 - 5x \leq 28$, isolate $x$:
+  
+      Subtract $3$ from all parts:
+      $$-10 < -5x \leq 25$$
+  
+      Divide all parts by $-5$. Remember to reverse the direction of both inequality symbols:
+      $$\frac{-10}{-5} > x \geq \frac{25}{-5}$$
+      $$2 > x \geq -5$$
+  
+      Rewriting in standard order from least to greatest gives:
+      $$-5 \leq x < 2$$
+  
+      The integer values that satisfy this inequality are $-5, -4, -3, -2, -1, 0,$ and $1$.
+  
+      Because $x < 2$ is a strict inequality, $x = 2$ is not included. Thus, the greatest integer value of $x$ is $1$.
+    verify:
+      fn: ans => Number.isInteger(ans) && (-7 < 3 - 5*ans) && (3 - 5*ans <= 28) && !(-7 < 3 - 5*(ans + 1) && 3 - 5*(ans + 1) <= 28)
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-alg-ineq-0008
+    rev: 1
+    difficulty: 3
+    timeSec: 60
+    format: mcq
+    stem: Which of the following inequalities is equivalent to $-5x + 18 < 3$?
+    choices:
+      - id: A
+        text: $x < 3$
+      - id: B
+        text: $x > 3$
+      - id: C
+        text: $x < -3$
+      - id: D
+        text: $x > -3$
+    answer: B
+    shortcut:
+      technique: flip-the-sign
+      trick: Subtract 18 to isolate the $x$-term, then flip the inequality sign when dividing by $-5$.
+      steps:
+        - $-5x < 3 - 18 \Rightarrow -5x < -15$
+        - "Divide by $-5$ and flip: $x > 3$"
+      trap: Forgetting to reverse the inequality when dividing by a negative number gives $x < 3$.
+      trapChoice: A
+    distractors:
+      A: Divided both sides by $-5$ without flipping the inequality sign.
+      C: Did not flip the inequality sign and made a sign error when dividing $-15$ by $-5$.
+      D: Flipped the inequality sign but mistakenly computed $-15 / -5$ as $-3$.
+    explanation: |-
+      Subtract 18 from both sides of the inequality:
+      $$-5x < 3 - 18$$
+      $$-5x < -15$$
+  
+      Divide both sides by $-5$. Because you are dividing by a negative number, reverse the direction of the inequality sign:
+      $$x > \frac{-15}{-5}$$
+      $$x > 3$$
+  
+      Thus, $x > 3$ is the correct inequality.
+    verify:
+      fn: ans => { const trueOp = '>'; const trueK = (-15) / (-5); return ans.op === trueOp && ans.k === trueK; }
+      values:
+        A:
+          op: <
+          k: 3
+        B:
+          op: ">"
+          k: 3
+        C:
+          op: <
+          k: -3
+        D:
+          op: ">"
+          k: -3
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-alg-ineq-0010
+    rev: 1
+    difficulty: 4
+    timeSec: 75
+    format: mcq
+    stem: |-
+      In the $xy$-plane, the point $(a, b)$ lies in the solution set of the system of inequalities below.
+      $$\begin{cases} y > 3x + 8 \\ y < -2x - 7 \end{cases}$$
+      Which of the following statements must be true?
+    choices:
+      - id: A
+        text: $a < -3$
+      - id: B
+        text: $a > -3$
+      - id: C
+        text: $b > -1$
+      - id: D
+        text: $b < -1$
+    answer: A
+    shortcut:
+      technique: chain-inequalities
+      trick: Chain the inequalities together to eliminate $b$ and solve for $a$ directly.
+      steps:
+        - Write $3a + 8 < b < -2a - 7$, which gives $3a + 8 < -2a - 7$.
+        - Add $2a$ to both sides and subtract 8 to get $5a < -15$.
+        - Divide by 5 to obtain $a < -3$.
+      trap: Finding the intersection $(-3, -1)$ and assuming $y > 3x + 8$ means $b > -1$. Points like $(-5, -5)$ lie in the solution set even though $b < -1$.
+      trapChoice: C
+    distractors:
+      B: Reverses the inequality direction when solving $5a < -15$, or assumes the solution set extends to the right of the intersection.
+      C: Calculates the $y$-value at the boundary intersection $(-3, -1)$ and assumes $y > 3x + 8$ implies $b > -1$, which is false for points like $(-5, -5)$.
+      D: Calculates the $y$-value at the boundary intersection $(-3, -1)$ and assumes $y < -2x - 7$ implies $b < -1$, which is false for points like $(-5, 0)$.
+    explanation: |-
+      Because $(a, b)$ satisfies both inequalities, substitute $x = a$ and $y = b$ into the system:
+      $$b > 3a + 8 \quad \text{and} \quad b < -2a - 7$$
+  
+      Combine the two statements into a compound inequality:
+      $$3a + 8 < b < -2a - 7$$
+  
+      By transitivity, the lower bound must be strictly less than the upper bound:
+      $$3a + 8 < -2a - 7$$
+  
+      Add $2a$ to both sides:
+      $$5a + 8 < -7$$
+  
+      Subtract 8 from both sides:
+      $$5a < -15$$
+  
+      Divide by 5:
+      $$a < -3$$
+  
+      Therefore, $a < -3$ must be true for any point in the solution set.
+  
+      To see why neither $b > -1$ nor $b < -1$ must be true, note that the boundary lines intersect at $(-3, -1)$. Because the region opens to the left as $x$ becomes more negative, the possible values of $y$ widen in both directions. For instance, both $(-5, 0)$ and $(-5, -5)$ satisfy the system, demonstrating that $b$ can be greater than $-1$ or less than $-1$.
+    verify:
+      fn: "c => { const pts = [[-4, -1], [-5, -5], [-5, 0], [-10, 5]]; return pts.every(([x, y]) => { const v = c.var === 'a' ? x : y; return c.op === '<' ? v < c.val : v > c.val; }); }"
+      values:
+        A:
+          var: a
+          op: <
+          val: -3
+        B:
+          var: a
+          op: ">"
+          val: -3
+        C:
+          var: b
+          op: ">"
+          val: -1
+        D:
+          var: b
+          op: <
+          val: -1
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-alg-ineq-0011
+    rev: 1
+    difficulty: 4
+    timeSec: 90
+    format: grid
+    stem: A shipping pallet can carry a maximum weight of 1,450 pounds. The pallet itself weighs 45 pounds. A worker loads the pallet with identical metal containers that each weigh 64 pounds. What is the greatest number of whole containers the worker can load onto the pallet without exceeding the maximum weight?
+    answer:
+      value: "21"
+      accept:
+        - "21"
+    shortcut:
+      technique: translate-limits
+      trick: Subtract the pallet weight from 1,450, divide by 64, and round down to the nearest whole integer.
+      steps:
+        - "Available container weight: $1{,}450 - 45 = 1{,}405$"
+        - $1{,}405 \div 64 \approx 21.95$
+        - Greatest whole number is $21$
+      trap: Rounding up to 22 because 21.95 is close to 22, but 22 containers would exceed the weight limit.
+    explanation: |-
+      Let $n$ represent the number of containers loaded onto the pallet.
+  
+      The pallet weighs 45 pounds and each container weighs 64 pounds, so the total weight is $45 + 64n$.
+  
+      Because the total weight cannot exceed 1,450 pounds, write the inequality:
+      $$45 + 64n \leq 1{,}450$$
+  
+      Subtract 45 from both sides:
+      $$64n \leq 1{,}405$$
+  
+      Divide both sides by 64:
+      $$n \leq \frac{1{,}405}{64} \approx 21.953$$
+  
+      Since $n$ must be a whole number and the total weight cannot exceed the limit, round down to the greatest whole integer less than or equal to $21.953$, which is $21$.
+    verify:
+      fn: ans => { const maxVal = Math.floor((1450 - 45) / 64); return ans === maxVal; }
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-alg-ineq-0012
+    rev: 1
+    difficulty: 3
+    timeSec: 60
+    format: mcq
+    stem: If $-11 < 4 - 3x < 25$, what is the difference between the greatest integer value of $x$ and the least integer value of $x$ that satisfy this compound inequality?
+    choices:
+      - id: A
+        text: $9$
+      - id: B
+        text: $10$
+      - id: C
+        text: $11$
+      - id: D
+        text: $12$
+    answer: B
+    shortcut:
+      technique: flip-the-sign
+      trick: Isolate $x$ across all parts, flip the inequality directions, then pick the strict integer bounds.
+      steps:
+        - "Subtract 4: $-15 < -3x < 21$"
+        - "Divide by $-3$ and flip: $-7 < x < 5$"
+        - "Extremes are integers $4$ and $-6$: difference is $4 - (-6) = 10$"
+      trap: Using the interval endpoints 5 and $-7$ gives $5 - (-7) = 12$, ignoring that the inequalities are strict.
+      trapChoice: D
+    distractors:
+      A: Used $-5$ instead of $-6$ as the least integer, computing $4 - (-5) = 9$.
+      C: Included the upper endpoint 5 but excluded the lower, computing $5 - (-6) = 11$.
+      D: Used the boundary endpoints 5 and $-7$ directly ($5 - (-7) = 12$) without accounting for strict inequalities.
+    explanation: |-
+      Subtract 4 from each section of the compound inequality:
+      $$-11 - 4 < -3x < 25 - 4$$
+      $$-15 < -3x < 21$$
+  
+      Divide every section by $-3$. Because you are dividing by a negative number, reverse the direction of both inequality signs:
+      $$\frac{-15}{-3} > x > \frac{21}{-3}$$
+      $$5 > x > -7$$
+  
+      Writing this in standard order from least to greatest:
+      $$-7 < x < 5$$
+  
+      Since the inequalities are strict ($<$ rather than $\leq$):
+      - The greatest integer strictly less than 5 is $4$.
+      - The least integer strictly greater than $-7$ is $-6$.
+  
+      The difference between the greatest and least integer values is:
+      $$4 - (-6) = 4 + 6 = 10$$
+    verify:
+      fn: ans => { const lowBound = (25 - 4) / (-3); const highBound = (-11 - 4) / (-3); const leastInt = Math.floor(lowBound) + 1; const greatestInt = Math.ceil(highBound) - 1; return Number(ans) === (greatestInt - leastInt); }
+      values:
+        A: 9
+        B: 10
+        C: 11
+        D: 12
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null

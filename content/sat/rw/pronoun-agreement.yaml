@@ -1,0 +1,394 @@
+exam: sat
+section: rw
+domain: conventions
+skill: pronoun-agreement
+items:
+  - id: sat-rw-con-pron-0001
+    rev: 1
+    difficulty: 1
+    timeSec: 35
+    format: mcq
+    passage: Established in 1904, the London Symphony Orchestra has recorded musical scores for hundreds of major films, earning worldwide recognition for ____ dynamic and expressive performances.
+    stem: Which choice completes the text so that it conforms to the conventions of Standard English?
+    choices:
+      - id: A
+        text: its
+      - id: B
+        text: it's
+      - id: C
+        text: their
+      - id: D
+        text: they're
+    answer: A
+    shortcut:
+      technique: collective-is-it
+      trick: The London Symphony Orchestra is a single musical organization, so it takes the singular possessive 'its'.
+      steps:
+        - "Identify the antecedent: 'the London Symphony Orchestra' (one collective organization)."
+        - A possessive modifier is needed before the noun phrase 'dynamic and expressive performances'.
+        - Select the singular possessive pronoun 'its' without an apostrophe.
+      trap: Thinking of the orchestra as a group of individual musicians and mistakenly selecting the plural pronoun 'their'.
+      trapChoice: C
+    distractors:
+      B: "\"It's\" is a contraction of \"it is\" or \"it has,\" not a possessive determiner."
+      C: '"Their" is plural, but the antecedent "the London Symphony Orchestra" is a singular collective noun.'
+      D: "\"They're\" is a plural contraction of \"they are,\" which is grammatically incorrect before a noun phrase."
+    explanation: |-
+      The antecedent of the missing word is "the London Symphony Orchestra." In Standard English, an organization or musical ensemble is a singular collective noun and must be referred to with a singular pronoun.
+  
+      Because the word modifies the noun phrase "dynamic and expressive performances," a possessive determiner is required. "Its" is the singular possessive pronoun, making choice A correct.
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-rw-con-pron-0002
+    rev: 1
+    difficulty: 3
+    timeSec: 45
+    format: mcq
+    passage: During routine maintenance at the hydroelectric facility, engineers inspected several deep-well turbines; each of the machines, despite decades of continuous exposure to sediment-heavy river water, still retained ____ original protective coating.
+    stem: Which choice completes the text so that it conforms to the conventions of Standard English?
+    choices:
+      - id: A
+        text: their
+      - id: B
+        text: its
+      - id: C
+        text: it's
+      - id: D
+        text: they're
+    answer: B
+    shortcut:
+      technique: each-is-singular
+      trick: Cross out the prepositional phrase 'of the machines'—the subject is 'each', which is strictly singular.
+      steps:
+        - "Locate the antecedent: the indefinite pronoun 'each' heads the subject."
+        - Ignore 'of the machines'—words after 'of' do not change the number of 'each'.
+        - Match the singular antecedent 'each' to the singular possessive 'its'.
+      trap: Matching the pronoun to the nearby plural noun 'machines' (or 'turbines') and picking 'their'.
+      trapChoice: A
+    distractors:
+      A: Agrees with the plural noun "machines" inside the prepositional phrase instead of the singular subject "each."
+      C: "\"It's\" is a contraction of \"it is\" or \"it has,\" but a possessive determiner modifying \"coating\" is needed."
+      D: "\"They're\" is a plural contraction of \"they are,\" which cannot modify the noun phrase \"original protective coating.\""
+    explanation: |-
+      In the clause following the semicolon, the subject is the indefinite pronoun "each." In formal Standard English, "each" is grammatically singular, regardless of the plural noun phrase inside the prepositional phrase ("of the machines").
+  
+      Because the turbine is an inanimate object, the singular possessive pronoun "its" is required to modify "original protective coating." Therefore, choice B is correct.
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-rw-con-pron-0003
+    rev: 1
+    difficulty: 1
+    timeSec: 30
+    format: mcq
+    passage: The National Park Service manages more than 400 natural and historical reserves across the United States, dedicating a substantial portion of ____ annual budget to the restoration of eroded hiking trails.
+    stem: Which choice completes the text so that it conforms to the conventions of Standard English?
+    choices:
+      - id: A
+        text: its
+      - id: B
+        text: it's
+      - id: C
+        text: their
+      - id: D
+        text: they're
+    answer: A
+    shortcut:
+      technique: collective-is-it
+      trick: An agency, company, or institution is one unit, so it takes the singular possessive 'its'.
+      steps:
+        - "Find the antecedent: 'The National Park Service' is a single organization."
+        - Note that a possessive modifier is needed before 'annual budget'.
+        - Pick the singular possessive pronoun 'its' without an apostrophe.
+      trap: Thinking of the agency as a collection of people and incorrectly choosing the plural possessive 'their'.
+      trapChoice: C
+    distractors:
+      B: "\"It's\" is a contraction of \"it is\" or \"it has,\" not a possessive determiner."
+      C: '"Their" is plural, but "The National Park Service" is a singular collective entity.'
+      D: "\"They're\" is a contraction of \"they are,\" which cannot modify the noun phrase \"annual budget.\""
+    explanation: |-
+      The antecedent of the missing pronoun is "The National Park Service." In Standard English, organizations, agencies, and institutions are singular collective nouns that take singular pronouns.
+  
+      Because the word modifies the noun phrase "annual budget," a possessive determiner is needed. "Its" is the singular possessive form without an apostrophe, making choice A the correct answer.
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-rw-con-pron-0004
+    rev: 1
+    difficulty: 2
+    timeSec: 35
+    format: mcq
+    passage: In her research on urban pollinators, entomologist Sarah Lin observed that while an isolated honeybee struggles to regulate hive temperature, worker bees inside a crowded nest rapidly beat ____ wings to generate cooling air currents.
+    stem: Which choice completes the text so that it conforms to the conventions of Standard English?
+    choices:
+      - id: A
+        text: its
+      - id: B
+        text: it's
+      - id: C
+        text: their
+      - id: D
+        text: they're
+    answer: C
+    shortcut:
+      technique: find-the-antecedent
+      trick: Ignore the intervening prepositional phrase 'inside a crowded nest'; the real antecedent is 'worker bees'.
+      steps:
+        - "Ask: whose wings are being beaten? The 'worker bees'."
+        - Identify 'worker bees' as a plural noun.
+        - Select the plural possessive determiner 'their'.
+      trap: Matching the pronoun to the nearest singular noun 'nest' instead of the true subject 'worker bees'.
+      trapChoice: A
+    distractors:
+      A: '"Its" is singular, incorrectly agreeing with the nearby noun "nest" instead of the plural subject "worker bees."'
+      B: "\"It's\" is a singular contraction meaning \"it is\" or \"it has,\" not a plural possessive determiner."
+      D: "\"They're\" is a contraction of \"they are,\" which cannot grammatically modify the noun \"wings.\""
+    explanation: |-
+      The subject of the clause containing the blank is "worker bees," a plural noun phrase. The prepositional phrase "inside a crowded nest" intervenes between the subject and the verb, but prepositional modifiers do not alter the number of the subject.
+  
+      Because the missing word indicates possession of the noun "wings," the plural possessive determiner "their" is required, making choice C correct.
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-rw-con-pron-0005
+    rev: 1
+    difficulty: 2
+    timeSec: 40
+    format: mcq
+    passage: Before deploying the deep-sea sensor array, oceanographers conducted rigorous pressure tests on multiple acoustic transmitters; because each of the sensitive devices had successfully completed ____ diagnostic evaluation, the expedition proceeded on schedule.
+    stem: Which choice completes the text so that it conforms to the conventions of Standard English?
+    choices:
+      - id: A
+        text: their
+      - id: B
+        text: its
+      - id: C
+        text: it's
+      - id: D
+        text: they're
+    answer: B
+    shortcut:
+      technique: each-is-singular
+      trick: Cross out 'of the sensitive devices'—the subject is 'each', which is always singular.
+      steps:
+        - "Identify the antecedent: the pronoun 'each'."
+        - Remember that 'each' is always grammatically singular, regardless of the plural noun following 'of'.
+        - Choose the singular possessive 'its'.
+      trap: Getting distracted by the plural noun 'devices' right next to the verb and picking 'their'.
+      trapChoice: A
+    distractors:
+      A: '"Their" mistakenly agrees with the plural noun "devices" in the prepositional phrase rather than the singular head pronoun "each."'
+      C: "\"It's\" is a contraction of \"it is\" or \"it has,\" not a possessive determiner."
+      D: "\"They're\" is a contraction of \"they are,\" which cannot modify the noun phrase \"diagnostic evaluation.\""
+    explanation: |-
+      In the dependent clause following the semicolon, the grammatical subject is the indefinite pronoun "each." In Standard English, "each" is singular, even when followed by a prepositional phrase containing a plural noun ("of the sensitive devices").
+  
+      A singular possessive determiner is needed to modify "diagnostic evaluation." Therefore, "its" is the correct choice (B).
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-rw-con-pron-0006
+    rev: 1
+    difficulty: 3
+    timeSec: 45
+    format: mcq
+    passage: When European starlings were introduced to North America in 1890, wildlife researchers worried that the aggressive birds would outcompete native cavity-nesting birds; remarkably, however, one indigenous woodpecker species adapted by altering ____ breeding timetable to secure nesting hollows before the starlings arrived.
+    stem: Which choice completes the text so that it conforms to the conventions of Standard English?
+    choices:
+      - id: A
+        text: their
+      - id: B
+        text: its
+      - id: C
+        text: it's
+      - id: D
+        text: they're
+    answer: B
+    shortcut:
+      technique: collective-is-it
+      trick: The phrase 'one indigenous woodpecker species' has the singular number 'one', so 'species' is singular here.
+      steps:
+        - "Identify the antecedent: 'one indigenous woodpecker species'."
+        - Recognize that 'one ... species' is singular despite ending in '-s'.
+        - Select the singular possessive pronoun 'its'.
+      trap: Assuming 'species' is plural because it ends in 's', or being misled by earlier mentions of 'birds', and picking 'their'.
+      trapChoice: A
+    distractors:
+      A: '"Their" is plural, but the antecedent is "one indigenous woodpecker species," which is singular.'
+      C: "\"It's\" is a contraction of \"it is\" or \"it has,\" whereas the sentence requires a possessive modifier for \"breeding timetable.\""
+      D: "\"They're\" is a contraction of \"they are,\" which cannot modify the noun phrase \"breeding timetable.\""
+    explanation: |-
+      The antecedent of the missing word is "one indigenous woodpecker species." Although the noun "species" ends in an "s" and can be either singular or plural depending on context, the modifier "one" makes it unequivocally singular here.
+  
+      To indicate possession of the noun phrase "breeding timetable," the singular possessive determiner "its" is required. Choice B is therefore correct.
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-rw-con-pron-0007
+    rev: 1
+    difficulty: 3
+    timeSec: 45
+    format: mcq
+    passage: Glaciologists analyzing satellite radar data from West Antarctica discovered that several dynamic ice streams, which channel glacial runoff through a complex bedrock trench, have recently accelerated ____ flow toward the Amundsen Sea.
+    stem: Which choice completes the text so that it conforms to the conventions of Standard English?
+    choices:
+      - id: A
+        text: its
+      - id: B
+        text: it's
+      - id: C
+        text: their
+      - id: D
+        text: they're
+    answer: C
+    shortcut:
+      technique: find-the-antecedent
+      trick: Cross out the nonessential clause 'which channel... trench'; the true antecedent is the plural subject 'ice streams'.
+      steps:
+        - Strip away the relative clause between the commas ('which channel... trench').
+        - "Identify the subject: 'several dynamic ice streams' (plural)."
+        - Match the plural antecedent to the plural possessive determiner 'their'.
+      trap: Matching the pronoun to the nearest singular noun inside the relative clause ('bedrock trench' or 'runoff') and picking 'its'.
+      trapChoice: A
+    distractors:
+      A: '"Its" is singular, incorrectly matching singular nouns inside the relative clause ("trench" or "runoff") rather than the true subject "ice streams."'
+      B: "\"It's\" is a contraction of \"it is\" or \"it has,\" not a possessive determiner."
+      D: "\"They're\" is a contraction of \"they are,\" which cannot grammatically modify the noun \"flow.\""
+    explanation: |-
+      The subject of the subordinate clause is "several dynamic ice streams," which is plural. The descriptive clause set off by commas ("which channel glacial runoff through a complex bedrock trench") contains singular nouns, but these do not change the number of the main subject.
+  
+      Because the pronoun modifies the noun "flow" and refers back to "several dynamic ice streams," the plural possessive determiner "their" is needed. Thus, choice C is correct.
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-rw-con-pron-0008
+    rev: 1
+    difficulty: 3
+    timeSec: 40
+    format: mcq
+    passage: Botanists studying alpine flora observed that cushion plants, a compact growth form that protects delicate floral buds from subzero winds, rely heavily on ____ deep taproots to absorb scarce nutrients from rocky soil.
+    stem: Which choice completes the text so that it conforms to the conventions of Standard English?
+    choices:
+      - id: A
+        text: its
+      - id: B
+        text: it's
+      - id: C
+        text: their
+      - id: D
+        text: they're
+    answer: C
+    shortcut:
+      technique: find-the-antecedent
+      trick: Cross out the singular appositive between the commas to match the plural subject 'cushion plants' to 'their'.
+      steps:
+        - "Identify the antecedent: the plural subject 'cushion plants'."
+        - Ignore the intervening appositive phrase ('a compact growth form...').
+        - Select the plural possessive determiner 'their' to modify 'deep taproots'.
+      trap: Getting distracted by the singular noun 'growth form' inside the commas and picking 'its'.
+      trapChoice: A
+    distractors:
+      A: Mistakenly agrees with the singular noun 'growth form' inside the appositive phrase rather than the plural antecedent 'cushion plants.'
+      B: "\"'It's' is a contraction of 'it is' or 'it has,' which is singular and cannot act as a possessive determiner."
+      D: "\"'They're' is a contraction of 'they are,' not a possessive determiner modifying 'deep taproots.'"
+    explanation: |-
+      The antecedent of the missing word is the plural noun phrase "cushion plants," which serves as the grammatical subject of the clause ("cushion plants ... rely heavily"). The phrase set off by commas—"a compact growth form that protects delicate floral buds from subzero winds"—is an appositive providing descriptive information, and its singular head noun ("form") does not alter the number of the subject.
+  
+      Because the word modifies the noun phrase "deep taproots," a possessive determiner is required. To agree with the plural antecedent "cushion plants," the plural possessive pronoun "their" must be used. Therefore, choice C is correct.
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-rw-con-pron-0009
+    rev: 1
+    difficulty: 4
+    timeSec: 45
+    format: mcq
+    passage: In his analysis of seventeenth-century cartography, historian Marco Ruiz examined two terrestrial globes crafted by Dutch artisans, noting that neither of the delicate spheres had retained ____ original brass meridian ring.
+    stem: Which choice completes the text so that it conforms to the conventions of Standard English?
+    choices:
+      - id: A
+        text: their
+      - id: B
+        text: its
+      - id: C
+        text: it's
+      - id: D
+        text: they're
+    answer: B
+    shortcut:
+      technique: each-is-singular
+      trick: Cross out 'of the delicate spheres'—the subject is 'neither', which is grammatically singular and takes 'its'.
+      steps:
+        - "Locate the antecedent: the indefinite pronoun 'neither' heads the dependent clause."
+        - Ignore the prepositional phrase 'of the delicate spheres'—nouns following 'of' do not change the number of 'neither'.
+        - Choose the singular possessive pronoun 'its' to agree with 'neither'.
+      trap: Matching the pronoun to the nearby plural noun 'spheres' or conversational habit and picking 'their'.
+      trapChoice: A
+    distractors:
+      A: Incorrectly agrees with the plural noun 'spheres' inside the prepositional phrase rather than the singular pronoun 'neither.'
+      C: "\"'It's' is a contraction of 'it is' or 'it has,' but a possessive determiner is needed to modify 'original brass meridian ring.'"
+      D: "\"'They're' is a contraction of 'they are,' not a possessive determiner modifying a noun phrase."
+    explanation: |-
+      In the clause introduced by "noting that," the subject is the indefinite pronoun "neither." In formal Standard English, "neither" is grammatically singular when used as a pronoun, regardless of the plural noun phrase inside the following prepositional phrase ("of the delicate spheres").
+  
+      Because the missing word modifies the singular noun phrase "original brass meridian ring," a possessive determiner is needed. To agree with the singular antecedent "neither," the singular possessive pronoun "its" (without an apostrophe) must be used. Therefore, choice B is correct.
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-rw-con-pron-0010
+    rev: 1
+    difficulty: 4
+    timeSec: 45
+    format: mcq
+    passage: Formed to coordinate astronomical research across multiple nations, the consortium of university observatories, which spans five continents and includes dozens of participating institutions, allocates the majority of ____ annual budget to developing open-source data processing tools.
+    stem: Which choice completes the text so that it conforms to the conventions of Standard English?
+    choices:
+      - id: A
+        text: its
+      - id: B
+        text: their
+      - id: C
+        text: it's
+      - id: D
+        text: they're
+    answer: A
+    shortcut:
+      technique: collective-is-it
+      trick: The subject is 'the consortium' (one organization); ignore the plural nouns in between and use 'its'.
+      steps:
+        - "Identify the antecedent: 'the consortium' is a singular collective noun."
+        - Ignore the intervening prepositional phrase ('of university observatories') and relative clause ('which spans...').
+        - Select the singular possessive determiner 'its' to modify 'annual budget'.
+      trap: Focusing on the plural nouns 'observatories' or 'institutions' right before the verb and choosing 'their'.
+      trapChoice: B
+    distractors:
+      B: Incorrectly treats the singular collective noun 'consortium' as plural, being misled by nearby plural nouns like 'observatories' and 'institutions.'
+      C: "\"'It's' is a contraction of 'it is' or 'it has,' but a possessive determiner modifying 'annual budget' is required."
+      D: "\"'They're' is a plural contraction of 'they are,' which cannot modify the noun phrase 'annual budget.'"
+    explanation: |-
+      The antecedent of the missing word is "the consortium," which acts as the singular subject of the main clause ("the consortium ... allocates"). Even though a consortium consists of many members, in Standard English a collective noun referring to a single organized entity is grammatically singular. The intervening prepositional phrase ("of university observatories") and relative clause ("which spans five continents and includes dozens of participating institutions") contain plural nouns, but they do not alter the grammatical number of the subject.
+  
+      Because the blank modifies the noun phrase "annual budget," a possessive determiner is required. To agree with the singular antecedent "the consortium," the singular possessive pronoun "its" must be used. Therefore, choice A is correct.
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null

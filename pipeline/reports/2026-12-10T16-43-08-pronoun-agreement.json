@@ -1,0 +1,226 @@
+{
+  "blueprint": {
+    "exam": "sat",
+    "section": "rw",
+    "domain": "conventions",
+    "skill": "pronoun-agreement",
+    "idPrefix": "sat-rw-con-pron",
+    "description": "Digital SAT Standard English Conventions, \"Form, Structure, and Sense\": a pronoun or possessive determiner must agree in number (and person) with its antecedent. The question shows a short academic-style passage (1–3 sentences: science, history, arts, social science) with one blank, and asks \"Which choice completes the text so that it conforms to the conventions of Standard English?\"",
+    "subskills": [
+      "Singular nouns that sound plural, such as company, team, committee, the band, a species or the city (it / its)",
+      "Plural antecedents separated from the pronoun by a long phrase (they / their)",
+      "Antecedents such as each, every and neither (singular)",
+      "Compound antecedents joined by \"and\" (plural) versus \"or\" or \"nor\" (nearest one)",
+      "Choosing between it / they, its / their and this / these when the antecedent is far from the blank"
+    ],
+    "techniques": [
+      "find-the-antecedent",
+      "collective-is-it",
+      "each-is-singular",
+      "closer-subject-rule"
+    ],
+    "traps": [
+      "Agreeing with the nearest noun instead of the real antecedent",
+      "Treating a collective noun (team, company) as plural",
+      "Choosing \"their\" for a singular antecedent because it sounds natural in speech",
+      "Contractions such as \"it's\" or \"they're\" offered where a possessive is needed"
+    ],
+    "formats": {
+      "mcq": 10,
+      "grid": 0
+    },
+    "difficulty": {
+      "1": 1,
+      "2": 2,
+      "3": 4,
+      "4": 2,
+      "5": 1
+    },
+    "notes": [
+      "Put the passage in `passage` with exactly one blank written as ____, and use the standard question as the `stem`.",
+      "All four choices must be pronoun or possessive forms (for example its / it's / their / they're), never a rewrite of the sentence.",
+      "Exactly one choice is correct in standard written English. Avoid singular \"they\" for a known individual, since the SAT keys are ambiguous on it.",
+      "Use a fresh, factual-sounding context for every passage. Never copy real SAT passages."
+    ]
+  },
+  "usage": {
+    "generate": {
+      "calls": 1,
+      "input": 2688,
+      "output": 1231,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.0132645,
+      "bdt": 1.6580625
+    },
+    "revise": {
+      "calls": 0,
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0,
+      "bdt": 0
+    },
+    "solve": {
+      "calls": 4,
+      "input": 918,
+      "output": 255,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.0004434,
+      "bdt": 0.052585
+    },
+    "critic": {
+      "calls": 2,
+      "input": 2468,
+      "output": 48,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.004062,
+      "bdt": 0.5077499999999999
+    }
+  },
+  "outcomes": [
+    {
+      "id": "sat-rw-con-pron-0001",
+      "format": "mcq",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "A",
+        "A"
+      ],
+      "key": "A",
+      "flags": [],
+      "stem": "Established in 1904, the London Symphony Orchestra has recorded musical scores for hundreds of major films, earning worldwide recognition for ____ dynamic and expressive performances. Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "id": "sat-rw-con-pron-0002",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "B",
+        "B"
+      ],
+      "key": "B",
+      "flags": [],
+      "stem": "During routine maintenance at the hydroelectric facility, engineers inspected several deep-well turbines; each of the machines, despite decades of continuous exposure to sediment-heavy river water, still retained ____ original protective coating. Which choice completes the text so that it conforms to the conventions of Standard English?"
+    }
+  ],
+  "items": [
+    {
+      "format": "mcq",
+      "difficulty": 1,
+      "timeSec": 35,
+      "passage": "Established in 1904, the London Symphony Orchestra has recorded musical scores for hundreds of major films, earning worldwide recognition for ____ dynamic and expressive performances.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "its"
+        },
+        {
+          "id": "B",
+          "text": "it's"
+        },
+        {
+          "id": "C",
+          "text": "their"
+        },
+        {
+          "id": "D",
+          "text": "they're"
+        }
+      ],
+      "answer": "A",
+      "accept": null,
+      "shortcut": {
+        "technique": "collective-is-it",
+        "trick": "The London Symphony Orchestra is a single musical organization, so it takes the singular possessive 'its'.",
+        "steps": [
+          "Identify the antecedent: 'the London Symphony Orchestra' (one collective organization).",
+          "A possessive modifier is needed before the noun phrase 'dynamic and expressive performances'.",
+          "Select the singular possessive pronoun 'its' without an apostrophe."
+        ],
+        "trap": "Thinking of the orchestra as a group of individual musicians and mistakenly selecting the plural pronoun 'their'.",
+        "trapChoice": "C"
+      },
+      "distractors": [
+        {
+          "choice": "B",
+          "why": "\"It's\" is a contraction of \"it is\" or \"it has,\" not a possessive determiner."
+        },
+        {
+          "choice": "C",
+          "why": "\"Their\" is plural, but the antecedent \"the London Symphony Orchestra\" is a singular collective noun."
+        },
+        {
+          "choice": "D",
+          "why": "\"They're\" is a plural contraction of \"they are,\" which is grammatically incorrect before a noun phrase."
+        }
+      ],
+      "explanation": "The antecedent of the missing word is \"the London Symphony Orchestra.\" In Standard English, an organization or musical ensemble is a singular collective noun and must be referred to with a singular pronoun.\n\nBecause the word modifies the noun phrase \"dynamic and expressive performances,\" a possessive determiner is required. \"Its\" is the singular possessive pronoun, making choice A correct.",
+      "verify": null,
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 45,
+      "passage": "During routine maintenance at the hydroelectric facility, engineers inspected several deep-well turbines; each of the machines, despite decades of continuous exposure to sediment-heavy river water, still retained ____ original protective coating.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "their"
+        },
+        {
+          "id": "B",
+          "text": "its"
+        },
+        {
+          "id": "C",
+          "text": "it's"
+        },
+        {
+          "id": "D",
+          "text": "they're"
+        }
+      ],
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "each-is-singular",
+        "trick": "Cross out the prepositional phrase 'of the machines'—the subject is 'each', which is strictly singular.",
+        "steps": [
+          "Locate the antecedent: the indefinite pronoun 'each' heads the subject.",
+          "Ignore 'of the machines'—words after 'of' do not change the number of 'each'.",
+          "Match the singular antecedent 'each' to the singular possessive 'its'."
+        ],
+        "trap": "Matching the pronoun to the nearby plural noun 'machines' (or 'turbines') and picking 'their'.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Agrees with the plural noun \"machines\" inside the prepositional phrase instead of the singular subject \"each.\""
+        },
+        {
+          "choice": "C",
+          "why": "\"It's\" is a contraction of \"it is\" or \"it has,\" but a possessive determiner modifying \"coating\" is needed."
+        },
+        {
+          "choice": "D",
+          "why": "\"They're\" is a plural contraction of \"they are,\" which cannot modify the noun phrase \"original protective coating.\""
+        }
+      ],
+      "explanation": "In the clause following the semicolon, the subject is the indefinite pronoun \"each.\" In formal Standard English, \"each\" is grammatically singular, regardless of the plural noun phrase inside the prepositional phrase (\"of the machines\").\n\nBecause the turbine is an inanimate object, the singular possessive pronoun \"its\" is required to modify \"original protective coating.\" Therefore, choice B is correct.",
+      "verify": null,
+      "newTechnique": null
+    }
+  ]
+}

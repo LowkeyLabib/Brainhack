@@ -1,0 +1,43 @@
+# Blueprint: what the generator should write for this skill.
+exam: sat
+section: math
+domain: algebra
+skill: linear-inequalities
+idPrefix: sat-m-alg-ineq
+description: >-
+  Digital SAT "Linear inequalities in one or two variables": solving and interpreting
+  linear inequalities, translating word constraints, and testing which values or points
+  satisfy an inequality or a system of inequalities.
+subskills:
+  - Solve a one-variable linear inequality, including dividing by a negative
+  - Translate "at least", "at most", "no more than", "fewer than" into an inequality
+  - Word problems with a budget or capacity constraint (find the greatest or least whole-number value)
+  - Decide which ordered pair satisfies a two-variable inequality or a system of two inequalities
+  - Interpret a coefficient or constant in an inequality model
+  - Compound inequalities (a < 2x + 1 < b)
+techniques:
+  - flip-the-sign
+  - translate-limits
+  - test-a-point
+  - backsolve
+  - collect-on-bigger-side
+traps:
+  - Forgetting to flip the sign when multiplying or dividing by a negative
+  - Treating "at least" as < or "at most" as >
+  - Rounding a "greatest whole number" answer up instead of down (or the reverse)
+  - Testing only one inequality of a system
+  - Off-by-one at a strict boundary (x < 5 does not include 5)
+formats:
+  mcq: 7
+  grid: 3
+difficulty:
+  1: 1
+  2: 2
+  3: 3
+  4: 3
+  5: 1
+notes:
+  - No graphs or images. Describe regions in words, or ask about points and equations instead.
+  - Grid-in answers must be a single number (integer, decimal or fraction), never an inequality.
+  - Every item needs a verify predicate. For "which point satisfies" items, give each choice's value as an [x, y] array.
+  - 'For items whose choices are inequalities, make each value a small object such as {"op": ">=", "k": 4}, and have the predicate check it against the true solution.'

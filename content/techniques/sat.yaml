@@ -109,6 +109,36 @@
   whenToUse: Numeric choices and an equation that's messy to solve directly.
   example: 'Which value satisfies $x^2 - 5x + 6 = 0$? Try the choices: 2 works.'
 
+- id: flip-the-sign
+  name: Flip on negatives
+  oneLiner: Multiplying or dividing both sides of an inequality by a negative number flips its direction.
+  whenToUse: 'Any inequality where you divide by a negative coefficient, as in $-3x > 12$.'
+  example: '$-3x > 12 \Rightarrow x < -4$'
+
+- id: translate-limits
+  name: Limits to symbols
+  oneLiner: '"At least" means $\geq$, "at most" or "no more than" means $\leq$, and "fewer than" means $<$.'
+  whenToUse: Word problems with budgets, capacities or minimum requirements.
+  example: '"At most \$50 on 4 tickets": $4t \leq 50$'
+
+- id: test-a-point
+  name: Test a point
+  oneLiner: Plug each candidate point into every inequality. A point must satisfy all of them.
+  whenToUse: '"Which point is a solution to the system?" questions.'
+  example: '$(1, 2)$ in $y > x$ and $y < 3$: $2 > 1$ ✓, $2 < 3$ ✓'
+
+- id: find-the-antecedent
+  name: Find what "it" points to
+  oneLiner: Ask what the pronoun replaces, then match its number. Ignore the nouns in between.
+  whenToUse: A pronoun or possessive (it, its, they, their) comes after a long phrase.
+  example: '"The roots of the old oak spread until **they** cracked the path."'
+
+- id: collective-is-it
+  name: A group is an "it"
+  oneLiner: A company, team, committee, band or species is one unit, so use it / its.
+  whenToUse: The antecedent is a group noun, even one that sounds plural.
+  example: '"The committee released **its** report."'
+
 - id: subject-finder
   name: Find the real subject
   oneLiner: Cross out prepositional phrases and side clauses, then match the verb to what's left.
@@ -150,3 +180,9 @@
   oneLiner: A whole clause used as the subject ("What she wants…", "Whether it works…") takes a singular verb.
   whenToUse: Sentences that start with What, Whether or That and use that clause as the subject.
   example: '"What the players need **is** more rest."'
+
+- id: chain-inequalities
+  name: Chain the inequalities
+  oneLiner: When $A < y$ and $y < B$, chain them into $A < B$ to eliminate $y$.
+  whenToUse: Use when a system gives both upper and lower bounds for the same variable to find a constraint on the other variable.
+  example: If $y > 2x + 1$ and $y < -x + 7$, then $2x + 1 < -x + 7$, so $3x < 6$ and $x < 2$.

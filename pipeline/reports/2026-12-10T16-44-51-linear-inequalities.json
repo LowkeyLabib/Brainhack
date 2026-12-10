@@ -1,0 +1,780 @@
+{
+  "blueprint": {
+    "exam": "sat",
+    "section": "math",
+    "domain": "algebra",
+    "skill": "linear-inequalities",
+    "idPrefix": "sat-m-alg-ineq",
+    "description": "Digital SAT \"Linear inequalities in one or two variables\": solving and interpreting linear inequalities, translating word constraints, and testing which values or points satisfy an inequality or a system of inequalities.",
+    "subskills": [
+      "Solve a one-variable linear inequality, including dividing by a negative",
+      "Translate \"at least\", \"at most\", \"no more than\", \"fewer than\" into an inequality",
+      "Word problems with a budget or capacity constraint (find the greatest or least whole-number value)",
+      "Decide which ordered pair satisfies a two-variable inequality or a system of two inequalities",
+      "Interpret a coefficient or constant in an inequality model",
+      "Compound inequalities (a < 2x + 1 < b)"
+    ],
+    "techniques": [
+      "flip-the-sign",
+      "translate-limits",
+      "test-a-point",
+      "backsolve",
+      "collect-on-bigger-side"
+    ],
+    "traps": [
+      "Forgetting to flip the sign when multiplying or dividing by a negative",
+      "Treating \"at least\" as < or \"at most\" as >",
+      "Rounding a \"greatest whole number\" answer up instead of down (or the reverse)",
+      "Testing only one inequality of a system",
+      "Off-by-one at a strict boundary (x < 5 does not include 5)"
+    ],
+    "formats": {
+      "mcq": 7,
+      "grid": 3
+    },
+    "difficulty": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 3,
+      "5": 1
+    },
+    "notes": [
+      "No graphs or images. Describe regions in words, or ask about points and equations instead.",
+      "Grid-in answers must be a single number (integer, decimal or fraction), never an inequality.",
+      "Every item needs a verify predicate. For \"which point satisfies\" items, give each choice's value as an [x, y] array.",
+      "For items whose choices are inequalities, make each value a small object such as {\"op\": \">=\", \"k\": 4}, and have the predicate check it against the true solution."
+    ]
+  },
+  "usage": {
+    "generate": {
+      "calls": 2,
+      "input": 6545,
+      "output": 9443,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.08063999999999999,
+      "bdt": 10.08
+    },
+    "revise": {
+      "calls": 4,
+      "input": 15180,
+      "output": 4899,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.0595125,
+      "bdt": 7.4390625
+    },
+    "solve": {
+      "calls": 24,
+      "input": 6625,
+      "output": 4332,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.0054039,
+      "bdt": 0.64662625
+    },
+    "critic": {
+      "calls": 12,
+      "input": 19321,
+      "output": 3232,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.0532215,
+      "bdt": 6.652687500000001
+    }
+  },
+  "outcomes": [
+    {
+      "id": "sat-m-alg-ineq-0003",
+      "format": "mcq",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 2,
+      "solves": [
+        "A",
+        "A"
+      ],
+      "key": "A",
+      "flags": [],
+      "stem": "Which of the following is equivalent to the inequality $4x - 9 > 15$?"
+    },
+    {
+      "id": "sat-m-alg-ineq-0004",
+      "format": "grid",
+      "difficulty": 2,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "15",
+        "15"
+      ],
+      "key": "15",
+      "flags": [],
+      "stem": "A catering service prepares trays of appetizers for an event. A flat delivery and setup fee of \\$45 is charged, plus \\$18 per tray. If a client can spend at most \\$320 on appetizers, what is the maximum number of trays the client can purchase?"
+    },
+    {
+      "id": "sat-m-alg-ineq-0005",
+      "format": "mcq",
+      "difficulty": 2,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "B",
+        "B"
+      ],
+      "key": "B",
+      "flags": [],
+      "stem": "Which of the following is equivalent to the inequality $-3x + 14 \\leq 2$?"
+    },
+    {
+      "id": "sat-m-alg-ineq-0006",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "D",
+        "D"
+      ],
+      "key": "D",
+      "flags": [],
+      "stem": "Which of the following ordered pairs $(x, y)$ satisfies the system of inequalities below?\n$$\\begin{cases} y > 2x - 3 \\\\ 3x + 2y \\leq 10 \\end{cases}$$"
+    },
+    {
+      "id": "sat-m-alg-ineq-0007",
+      "format": "grid",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "1",
+        "1"
+      ],
+      "key": "1",
+      "flags": [],
+      "stem": "If $-7 < 3 - 5x \\leq 28$, what is the greatest integer value of $x$ that satisfies the inequality?"
+    },
+    {
+      "id": "sat-m-alg-ineq-0008",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "B",
+        "B"
+      ],
+      "key": "B",
+      "flags": [
+        "minor: critic (5): The question requires two basic steps with a sign flip, matching Difficulty 2 ('two easy steps or one step with a mild trap') more closely than Difficulty 3."
+      ],
+      "stem": "Which of the following inequalities is equivalent to $-5x + 18 < 3$?"
+    },
+    {
+      "id": "sat-m-alg-ineq-0009",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "checked",
+      "attempts": 2,
+      "solves": [],
+      "key": "B",
+      "flags": [
+        "sat-m-alg-ineq-9999: render failed: KaTeX parse error: Unexpected character: '\u0000' at position 11: 15 \\times \u0000̲DOLLAR\u00008 = \u0000DOL…"
+      ],
+      "stem": "A community garden coordinator needs to purchase compost bags that cost \\$8 each and planter boxes that cost \\$26 each. The coordinator must purchase at least 15 items in total, and the total expenditure cannot exceed \\$210. What is the maximum number of planter boxes the coordinator can purchase?"
+    },
+    {
+      "id": "sat-m-alg-ineq-0010",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "ai-verified",
+      "attempts": 2,
+      "solves": [
+        "A",
+        "A"
+      ],
+      "key": "A",
+      "flags": [],
+      "stem": "In the $xy$-plane, the point $(a, b)$ lies in the solution set of the system of inequalities below.\n$$\\begin{cases} y > 3x + 8 \\\\ y < -2x - 7 \\end{cases}$$\nWhich of the following statements must be true?"
+    },
+    {
+      "id": "sat-m-alg-ineq-0011",
+      "format": "grid",
+      "difficulty": 4,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "21",
+        "21"
+      ],
+      "key": "21",
+      "flags": [
+        "minor: critic (The question matches its SAT skill and the labeled difficulty (1–5).): The labeled difficulty of 4 is slightly high for this routine linear inequality word problem; difficulty 3 is more appropriate."
+      ],
+      "stem": "A shipping pallet can carry a maximum weight of 1,450 pounds. The pallet itself weighs 45 pounds. A worker loads the pallet with identical metal containers that each weigh 64 pounds. What is the greatest number of whole containers the worker can load onto the pallet without exceeding the maximum weight?"
+    },
+    {
+      "id": "sat-m-alg-ineq-0012",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 2,
+      "solves": [
+        "B",
+        "B"
+      ],
+      "key": "B",
+      "flags": [],
+      "stem": "If $-11 < 4 - 3x < 25$, what is the difference between the greatest integer value of $x$ and the least integer value of $x$ that satisfy this compound inequality?"
+    }
+  ],
+  "items": [
+    {
+      "format": "mcq",
+      "difficulty": 1,
+      "timeSec": 35,
+      "passage": null,
+      "stem": "Which of the following is equivalent to the inequality $4x - 9 > 15$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$x > 6$"
+        },
+        {
+          "id": "B",
+          "text": "$x > \\frac{3}{2}$"
+        },
+        {
+          "id": "C",
+          "text": "$x < 6$"
+        },
+        {
+          "id": "D",
+          "text": "$x > 24$"
+        }
+      ],
+      "workings": "Solve 4x - 9 > 15:\nAdd 9 to both sides: 4x > 24.\nDivide by 4: x > 6.\nTest choices:\nA: op is \">\", k is 6. Matches.\nB: 15 - 9 = 6, 6/4 = 3/2. Subtracted 9 instead of adding.\nC: Flipped the inequality symbol without dividing by a negative.\nD: Forgot to divide by 4 (4x > 24 -> x > 24).",
+      "answer": "A",
+      "accept": null,
+      "shortcut": {
+        "technique": "collect-on-bigger-side",
+        "trick": "Add 9 to 15, then divide by 4. The inequality sign does not flip because 4 is positive.",
+        "steps": [
+          "$4x > 15 + 9$",
+          "$4x > 24$",
+          "$x > 6$"
+        ],
+        "trap": "Subtracting 9 instead of adding it gives $4x > 6$, leading to $x > \\frac{3}{2}$.",
+        "trapChoice": "B"
+      },
+      "distractors": [
+        {
+          "choice": "B",
+          "why": "Subtracted 9 from 15 instead of adding 9 to both sides."
+        },
+        {
+          "choice": "C",
+          "why": "Flipped the inequality sign even though division was by positive 4."
+        },
+        {
+          "choice": "D",
+          "why": "Added 9 correctly to get 24, but forgot to divide by 4."
+        }
+      ],
+      "explanation": "To solve $4x - 9 > 15$, isolate $x$ using inverse operations.\n\nFirst, add $9$ to both sides of the inequality:\n$$4x > 24$$\n\nNext, divide both sides by $4$. Because $4$ is positive, the inequality sign stays in the same direction:\n$$x > 6$$\n\nThus, the correct choice is **A**.",
+      "verify": {
+        "fn": "obj => obj.op === '>' && obj.k === (15 + 9) / 4",
+        "values": {
+          "A": "{\"op\": \">\", \"k\": 6}",
+          "B": "{\"op\": \">\", \"k\": 1.5}",
+          "C": "{\"op\": \"<\", \"k\": 6}",
+          "D": "{\"op\": \">\", \"k\": 24}"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "grid",
+      "difficulty": 2,
+      "timeSec": 60,
+      "passage": null,
+      "stem": "A catering service prepares trays of appetizers for an event. A flat delivery and setup fee of \\$45 is charged, plus \\$18 per tray. If a client can spend at most \\$320 on appetizers, what is the maximum number of trays the client can purchase?",
+      "choices": null,
+      "workings": "Set up inequality: 45 + 18t <= 320, where t is the number of trays.\nSubtract 45: 18t <= 275.\nDivide by 18: t <= 275 / 18.\n275 / 18 = 15.277...\nSince t must be a whole number of trays and cannot exceed the budget, round down to 15.\nCheck: 45 + 18(15) = 45 + 270 = 315 <= 320.\nIf t = 16: 45 + 18(16) = 45 + 288 = 333 > 320.",
+      "answer": "15",
+      "accept": [
+        "15"
+      ],
+      "shortcut": {
+        "technique": "translate-limits",
+        "trick": "Subtract the flat fee from the budget, then divide by the unit price and round down.",
+        "steps": [
+          "Remaining budget: $320 - 45 = 275$",
+          "Number of trays: $275 / 18 \\approx 15.28$",
+          "At most means round down to 15."
+        ],
+        "trap": "Rounding up to 16 because $15.28$ is close to 15, or rounding normally: 16 trays costs \\$333, exceeding \\$320.",
+        "trapChoice": null
+      },
+      "distractors": null,
+      "explanation": "Let $t$ represent the number of trays of appetizers.\n\nThe total cost is the \\$45 setup fee plus \\$18 per tray: $45 + 18t$.\n\nThe phrase \"at most \\$320\" means the total cost must be less than or equal to \\$320:\n$$45 + 18t \\leq 320$$\n\nSubtract 45 from both sides:\n$$18t \\leq 275$$\n\nDivide both sides by 18:\n$$t \\leq \\frac{275}{18} \\approx 15.28$$\n\nBecause the client cannot purchase a fraction of a tray and must stay within the budget, round down to the nearest whole number, which is $15$.",
+      "verify": {
+        "fn": "ans => ans === Math.floor((320 - 45) / 18)",
+        "values": null
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 2,
+      "timeSec": 50,
+      "passage": null,
+      "stem": "Which of the following is equivalent to the inequality $-3x + 14 \\leq 2$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$x \\leq 4$"
+        },
+        {
+          "id": "B",
+          "text": "$x \\geq 4$"
+        },
+        {
+          "id": "C",
+          "text": "$x \\geq -4$"
+        },
+        {
+          "id": "D",
+          "text": "$x \\leq -4$"
+        }
+      ],
+      "workings": "Solve -3x + 14 <= 2.\n-3x <= 2 - 14\n-3x <= -12\nDivide by -3 and flip the inequality:\nx >= 4.\nCheck choices:\nA: x <= 4 (didn't flip sign).\nB: x >= 4 (correct).\nC: x >= -4 (sign error on division: -12 / -3 = -4).\nD: x <= -4 (didn't flip sign and sign error on division).",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "flip-the-sign",
+        "trick": "When dividing by $-3$, remember to flip $\\leq$ to $\\geq$.",
+        "steps": [
+          "$-3x \\leq 2 - 14 = -12$",
+          "Divide by $-3$ and reverse the symbol: $x \\geq \\frac{-12}{-3}$",
+          "$x \\geq 4$"
+        ],
+        "trap": "Dividing both sides by $-3$ without flipping the $\\leq$ symbol leads to $x \\leq 4$.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Divided by $-3$ but forgot to flip the inequality sign."
+        },
+        {
+          "choice": "C",
+          "why": "Divided $-12$ by $-3$ incorrectly to get $-4$ instead of positive $4$."
+        },
+        {
+          "choice": "D",
+          "why": "Both failed to flip the inequality sign and made a sign error when dividing $-12$ by $-3$."
+        }
+      ],
+      "explanation": "To solve $-3x + 14 \\leq 2$, subtract $14$ from both sides:\n$$-3x \\leq -12$$\n\nNow divide both sides by $-3$. Remember that dividing an inequality by a negative number reverses the inequality symbol:\n$$x \\geq \\frac{-12}{-3}$$\n$$x \\geq 4$$\n\nTherefore, the correct choice is **B**.",
+      "verify": {
+        "fn": "obj => obj.op === '>=' && obj.k === (-12 / -3)",
+        "values": {
+          "A": "{\"op\": \"<=\", \"k\": 4}",
+          "B": "{\"op\": \">=\", \"k\": 4}",
+          "C": "{\"op\": \">=\", \"k\": -4}",
+          "D": "{\"op\": \"<=\", \"k\": -4}"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 60,
+      "passage": null,
+      "stem": "Which of the following ordered pairs $(x, y)$ satisfies the system of inequalities below?\n$$\\begin{cases} y > 2x - 3 \\\\ 3x + 2y \\leq 10 \\end{cases}$$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(1, -2)$"
+        },
+        {
+          "id": "B",
+          "text": "$(4, 0)$"
+        },
+        {
+          "id": "C",
+          "text": "$(0, 6)$"
+        },
+        {
+          "id": "D",
+          "text": "$(1, 2)$"
+        }
+      ],
+      "workings": "Test each candidate (x, y) against both inequalities:\nInequality 1: y > 2x - 3\nInequality 2: 3x + 2y <= 10\n\nA: (1, -2)\nInequality 1: -2 > 2(1) - 3 => -2 > -1 (False).\nFails inequality 1.\n\nB: (4, 0)\nInequality 1: 0 > 2(4) - 3 => 0 > 5 (False).\nInequality 2: 3(4) + 2(0) = 12 <= 10 (False).\n\nC: (0, 6)\nInequality 1: 6 > 2(0) - 3 => 6 > -3 (True).\nInequality 2: 3(0) + 2(6) = 12 <= 10 (False).\n\nD: (1, 2)\nInequality 1: 2 > 2(1) - 3 => 2 > -1 (True).\nInequality 2: 3(1) + 2(2) = 3 + 4 = 7 <= 10 (True).\nBoth hold, so D is correct.",
+      "answer": "D",
+      "accept": null,
+      "shortcut": {
+        "technique": "test-a-point",
+        "trick": "Plug each option into both inequalities; eliminate an option as soon as it fails one.",
+        "steps": [
+          "Test $(1, 2)$: $2 > 2(1) - 3 \\Rightarrow 2 > -1$ (True).",
+          "Test in second: $3(1) + 2(2) = 7 \\leq 10$ (True).",
+          "Both conditions hold for $(1, 2)$."
+        ],
+        "trap": "Testing only the first inequality: $(0, 6)$ gives $6 > -3$, but it fails $3(0) + 2(6) \\leq 10$.",
+        "trapChoice": "C"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Satisfies the second inequality ($3(1) + 2(-2) = -1 \\leq 10$), but fails the first ($-2 > -1$ is false)."
+        },
+        {
+          "choice": "B",
+          "why": "Fails both inequalities ($0 > 5$ is false and $12 \\leq 10$ is false)."
+        },
+        {
+          "choice": "C",
+          "why": "Satisfies the first inequality ($6 > -3$), but fails the second ($12 \\leq 10$ is false)."
+        }
+      ],
+      "explanation": "A solution to a system of inequalities must satisfy all inequalities in the system.\n\nLet's test the choices:\n\nFor **A** $(1, -2)$:\n$y > 2x - 3 \\implies -2 > 2(1) - 3 \\implies -2 > -1$, which is false.\n\nFor **B** $(4, 0)$:\n$y > 2x - 3 \\implies 0 > 2(4) - 3 \\implies 0 > 5$, which is false.\n\nFor **C** $(0, 6)$:\n$y > 2x - 3 \\implies 6 > 2(0) - 3 \\implies 6 > -3$, which is true.\n$3x + 2y \\leq 10 \\implies 3(0) + 2(6) = 12 \\leq 10$, which is false.\n\nFor **D** $(1, 2)$:\n$y > 2x - 3 \\implies 2 > 2(1) - 3 \\implies 2 > -1$, which is true.\n$3x + 2y \\leq 10 \\implies 3(1) + 2(2) = 7 \\leq 10$, which is also true.\n\nOnly **D** satisfies both inequalities.",
+      "verify": {
+        "fn": "([x, y]) => y > 2*x - 3 && 3*x + 2*y <= 10",
+        "values": {
+          "A": "[1, -2]",
+          "B": "[4, 0]",
+          "C": "[0, 6]",
+          "D": "[1, 2]"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "grid",
+      "difficulty": 3,
+      "timeSec": 60,
+      "passage": null,
+      "stem": "If $-7 < 3 - 5x \\leq 28$, what is the greatest integer value of $x$ that satisfies the inequality?",
+      "choices": null,
+      "workings": "Solve compound inequality:\n-7 < 3 - 5x <= 28\nSubtract 3 from all three parts:\n-10 < -5x <= 25\nDivide by -5 (and reverse inequality symbols):\n(-10)/(-5) > x >= 25/(-5)\n2 > x >= -5, or written in standard order:\n-5 <= x < 2\nThe integer solutions are -5, -4, -3, -2, -1, 0, 1.\nNotice x < 2 is a strict inequality, so x cannot be 2.\nThe greatest integer value is 1.",
+      "answer": "1",
+      "accept": [
+        "1"
+      ],
+      "shortcut": {
+        "technique": "flip-the-sign",
+        "trick": "Subtract 3, divide by $-5$, flip the signs, and watch out for the strict inequality.",
+        "steps": [
+          "Subtract 3: $-10 < -5x \\leq 25$",
+          "Divide by $-5$ and flip: $2 > x \\geq -5$, so $-5 \\leq x < 2$",
+          "Since $x < 2$ is strict, the greatest integer is $1$."
+        ],
+        "trap": "Including 2 because $x < 2$ looks like it reaches 2: the strict inequality means the greatest integer is 1, not 2.",
+        "trapChoice": null
+      },
+      "distractors": null,
+      "explanation": "To solve the compound inequality $-7 < 3 - 5x \\leq 28$, isolate $x$:\n\nSubtract $3$ from all parts:\n$$-10 < -5x \\leq 25$$\n\nDivide all parts by $-5$. Remember to reverse the direction of both inequality symbols:\n$$\\frac{-10}{-5} > x \\geq \\frac{25}{-5}$$\n$$2 > x \\geq -5$$\n\nRewriting in standard order from least to greatest gives:\n$$-5 \\leq x < 2$$\n\nThe integer values that satisfy this inequality are $-5, -4, -3, -2, -1, 0,$ and $1$.\n\nBecause $x < 2$ is a strict inequality, $x = 2$ is not included. Thus, the greatest integer value of $x$ is $1$.",
+      "verify": {
+        "fn": "ans => Number.isInteger(ans) && (-7 < 3 - 5*ans) && (3 - 5*ans <= 28) && !(-7 < 3 - 5*(ans + 1) && 3 - 5*(ans + 1) <= 28)",
+        "values": null
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 60,
+      "passage": null,
+      "stem": "Which of the following inequalities is equivalent to $-5x + 18 < 3$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$x < 3$"
+        },
+        {
+          "id": "B",
+          "text": "$x > 3$"
+        },
+        {
+          "id": "C",
+          "text": "$x < -3$"
+        },
+        {
+          "id": "D",
+          "text": "$x > -3$"
+        }
+      ],
+      "workings": "Solve -5x + 18 < 3:\n-5x < 3 - 18\n-5x < -15\nDivide by -5 and flip inequality:\nx > 3.\nCheck choices:\nA: x < 3 (forgot to flip)\nB: x > 3 (correct)\nC: x < -3 (forgot to flip and dropped negative division correctly? -15/-5 = 3, but got -3)\nD: x > -3 (flipped, but had sign error -15/-5 = -3).",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "flip-the-sign",
+        "trick": "Subtract 18 to isolate the $x$-term, then flip the inequality sign when dividing by $-5$.",
+        "steps": [
+          "$-5x < 3 - 18 \\Rightarrow -5x < -15$",
+          "Divide by $-5$ and flip: $x > 3$"
+        ],
+        "trap": "Forgetting to reverse the inequality when dividing by a negative number gives $x < 3$.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Divided both sides by $-5$ without flipping the inequality sign."
+        },
+        {
+          "choice": "C",
+          "why": "Did not flip the inequality sign and made a sign error when dividing $-15$ by $-5$."
+        },
+        {
+          "choice": "D",
+          "why": "Flipped the inequality sign but mistakenly computed $-15 / -5$ as $-3$."
+        }
+      ],
+      "explanation": "Subtract 18 from both sides of the inequality:\n$$-5x < 3 - 18$$\n$$-5x < -15$$\n\nDivide both sides by $-5$. Because you are dividing by a negative number, reverse the direction of the inequality sign:\n$$x > \\frac{-15}{-5}$$\n$$x > 3$$\n\nThus, $x > 3$ is the correct inequality.",
+      "verify": {
+        "fn": "ans => { const trueOp = '>'; const trueK = (-15) / (-5); return ans.op === trueOp && ans.k === trueK; }",
+        "values": {
+          "A": "{\"op\":\"<\",\"k\":3}",
+          "B": "{\"op\":\">\",\"k\":3}",
+          "C": "{\"op\":\"<\",\"k\":-3}",
+          "D": "{\"op\":\">\",\"k\":-3}"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 75,
+      "passage": null,
+      "stem": "A community garden coordinator needs to purchase compost bags that cost \\$8 each and planter boxes that cost \\$26 each. The coordinator must purchase at least 15 items in total, and the total expenditure cannot exceed \\$210. What is the maximum number of planter boxes the coordinator can purchase?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4$"
+        },
+        {
+          "id": "B",
+          "text": "$5$"
+        },
+        {
+          "id": "C",
+          "text": "$7$"
+        },
+        {
+          "id": "D",
+          "text": "$8$"
+        }
+      ],
+      "workings": "Let c be the number of compost bags and b be the number of planter boxes.\nConstraints:\n1) c + b >= 15 => c >= 15 - b\n2) 8c + 26b <= 210\nTo maximize b, minimize c. Set c = 15 - b:\n8(15 - b) + 26b <= 210\n120 - 8b + 26b <= 210\n120 + 18b <= 210\n18b <= 90\nb <= 5.\nTest b = 5: c = 10, total items = 15 >= 15, cost = 8(10) + 26(5) = 80 + 130 = 210 <= 210. Feasible!\nTest b = 6: min c = 9, cost = 8(9) + 26(6) = 72 + 156 = 228 > 210. Not feasible.\nTherefore, the maximum number of planter boxes is 5.\n\nChoice A (4): Feasible but not maximum.\nChoice B (5): Correct maximum.\nChoice C (7): Results from ignoring the item constraint and assuming c >= 1: (210 - 8)/26 = 7.76 -> 7.\nChoice D (8): Results from completely ignoring the item constraint: 210/26 = 8.08 -> 8.",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "assume-all-one-type",
+        "trick": "Pretend every item is the cheaper type, then divide the leftover budget by the price difference.",
+        "steps": [
+          "If all 15 items are compost bags, the cost is $15 \\times \\$8 = \\$120$.",
+          "The leftover budget is $\\$210 - \\$120 = \\$90$.",
+          "Each planter box costs $\\$26 - \\$8 = \\$18$ more: $\\frac{90}{18} = 5$ boxes."
+        ],
+        "trap": "Dividing the entire budget by \\$26 gives $\\approx 8$, but that ignores the requirement to buy at least 15 items.",
+        "trapChoice": "D"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Underestimated the maximum by making an arithmetic error when distributing the remaining budget."
+        },
+        {
+          "choice": "C",
+          "why": "Assumed only 1 compost bag was required instead of at least 15 total items, computing $(210 - 8) / 26 \\approx 7.7$."
+        },
+        {
+          "choice": "D",
+          "why": "Divided the entire \\$210 budget by \\$26 ($210 / 26 \\approx 8.08$), completely ignoring the requirement to buy at least 15 items."
+        }
+      ],
+      "explanation": "Let $c$ represent the number of compost bags and $b$ represent the number of planter boxes. The problem gives two constraints:\n\n1. Item total: $c + b \\geq 15$\n2. Budget: $8c + 26b \\leq 210$\n\nTo find the maximum possible number of planter boxes ($b$), we should purchase as few compost bags ($c$) as allowed. From the first inequality, the minimum number of compost bags is $c = 15 - b$.\n\nSubstitute this minimum into the budget inequality:\n$$8(15 - b) + 26b \\leq 210$$\n$$120 + 18b \\leq 210$$\n$$18b \\leq 90$$\n$$b \\leq 5$$\n\nChecking $b = 5$: the coordinator buys $15 - 5 = 10$ compost bags. The total cost is $8(10) + 26(5) = 80 + 130 = 210$, which is exactly \\$210. Thus, the maximum number of planter boxes is 5.",
+      "verify": {
+        "fn": "b => { const canBuy = n => 8 * Math.max(0, 15 - n) + 26 * n <= 210; return canBuy(b) && !canBuy(b + 1); }",
+        "values": {
+          "A": "4",
+          "B": "5",
+          "C": "7",
+          "D": "8"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 75,
+      "passage": null,
+      "stem": "In the $xy$-plane, the point $(a, b)$ lies in the solution set of the system of inequalities below.\n$$\\begin{cases} y > 3x + 8 \\\\ y < -2x - 7 \\end{cases}$$\nWhich of the following statements must be true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$a < -3$"
+        },
+        {
+          "id": "B",
+          "text": "$a > -3$"
+        },
+        {
+          "id": "C",
+          "text": "$b > -1$"
+        },
+        {
+          "id": "D",
+          "text": "$b < -1$"
+        }
+      ],
+      "workings": "System:\n1) y > 3x + 8\n2) y < -2x - 7\n\nFor any point (a, b) in the solution set:\n3a + 8 < b < -2a - 7\n\nThis requires:\n3a + 8 < -2a - 7\n5a < -15\na < -3\n\nTherefore, a < -3 must be true for all solutions.\n\nNow check b:\nThe boundary lines intersect at:\n3x + 8 = -2x - 7 => 5x = -15 => x = -3\ny = 3(-3) + 8 = -1\nSince a < -3, we can choose:\n- Point (-5, 0): 3(-5) + 8 = -7 < 0, and -2(-5) - 7 = 3 > 0. This point satisfies both inequalities, but b = 0 is not less than -1 (so D is not necessarily true).\n- Point (-5, -5): 3(-5) + 8 = -7 < -5, and -2(-5) - 7 = 3 > -5. This point satisfies both inequalities, but b = -5 is not greater than -1 (so C is not necessarily true).\n\nOnly Choice A must be true.",
+      "answer": "A",
+      "accept": null,
+      "shortcut": {
+        "technique": "chain-inequalities",
+        "trick": "Chain the inequalities together to eliminate $b$ and solve for $a$ directly.",
+        "steps": [
+          "Write $3a + 8 < b < -2a - 7$, which gives $3a + 8 < -2a - 7$.",
+          "Add $2a$ to both sides and subtract 8 to get $5a < -15$.",
+          "Divide by 5 to obtain $a < -3$."
+        ],
+        "trap": "Finding the intersection $(-3, -1)$ and assuming $y > 3x + 8$ means $b > -1$. Points like $(-5, -5)$ lie in the solution set even though $b < -1$.",
+        "trapChoice": "C"
+      },
+      "distractors": [
+        {
+          "choice": "B",
+          "why": "Reverses the inequality direction when solving $5a < -15$, or assumes the solution set extends to the right of the intersection."
+        },
+        {
+          "choice": "C",
+          "why": "Calculates the $y$-value at the boundary intersection $(-3, -1)$ and assumes $y > 3x + 8$ implies $b > -1$, which is false for points like $(-5, -5)$."
+        },
+        {
+          "choice": "D",
+          "why": "Calculates the $y$-value at the boundary intersection $(-3, -1)$ and assumes $y < -2x - 7$ implies $b < -1$, which is false for points like $(-5, 0)$."
+        }
+      ],
+      "explanation": "Because $(a, b)$ satisfies both inequalities, substitute $x = a$ and $y = b$ into the system:\n$$b > 3a + 8 \\quad \\text{and} \\quad b < -2a - 7$$\n\nCombine the two statements into a compound inequality:\n$$3a + 8 < b < -2a - 7$$\n\nBy transitivity, the lower bound must be strictly less than the upper bound:\n$$3a + 8 < -2a - 7$$\n\nAdd $2a$ to both sides:\n$$5a + 8 < -7$$\n\nSubtract 8 from both sides:\n$$5a < -15$$\n\nDivide by 5:\n$$a < -3$$\n\nTherefore, $a < -3$ must be true for any point in the solution set.\n\nTo see why neither $b > -1$ nor $b < -1$ must be true, note that the boundary lines intersect at $(-3, -1)$. Because the region opens to the left as $x$ becomes more negative, the possible values of $y$ widen in both directions. For instance, both $(-5, 0)$ and $(-5, -5)$ satisfy the system, demonstrating that $b$ can be greater than $-1$ or less than $-1$.",
+      "verify": {
+        "fn": "c => { const pts = [[-4, -1], [-5, -5], [-5, 0], [-10, 5]]; return pts.every(([x, y]) => { const v = c.var === 'a' ? x : y; return c.op === '<' ? v < c.val : v > c.val; }); }",
+        "values": {
+          "A": "{\"var\":\"a\",\"op\":\"<\",\"val\":-3}",
+          "B": "{\"var\":\"a\",\"op\":\">\",\"val\":-3}",
+          "C": "{\"var\":\"b\",\"op\":\">\",\"val\":-1}",
+          "D": "{\"var\":\"b\",\"op\":\"<\",\"val\":-1}"
+        }
+      },
+      "newTechnique": {
+        "id": "chain-inequalities",
+        "name": "Chain the inequalities",
+        "oneLiner": "When $A < y$ and $y < B$, chain them into $A < B$ to eliminate $y$.",
+        "whenToUse": "Use when a system gives both upper and lower bounds for the same variable to find a constraint on the other variable.",
+        "example": "If $y > 2x + 1$ and $y < -x + 7$, then $2x + 1 < -x + 7$, so $3x < 6$ and $x < 2$."
+      }
+    },
+    {
+      "format": "grid",
+      "difficulty": 4,
+      "timeSec": 90,
+      "passage": null,
+      "stem": "A shipping pallet can carry a maximum weight of 1,450 pounds. The pallet itself weighs 45 pounds. A worker loads the pallet with identical metal containers that each weigh 64 pounds. What is the greatest number of whole containers the worker can load onto the pallet without exceeding the maximum weight?",
+      "choices": null,
+      "workings": "Let n be the number of whole containers.\nTotal weight = 45 + 64n <= 1450\n64n <= 1450 - 45\n64n <= 1405\nn <= 1405 / 64\n1405 / 64 = 21.953125\nSince n must be a whole number and cannot exceed 21.953125, the greatest whole number is 21.\nCheck: 45 + 64(21) = 45 + 1344 = 1389 <= 1450 (valid)\nCheck n = 22: 45 + 64(22) = 45 + 1408 = 1453 > 1450 (exceeds)",
+      "answer": "21",
+      "accept": [
+        "21"
+      ],
+      "shortcut": {
+        "technique": "translate-limits",
+        "trick": "Subtract the pallet weight from 1,450, divide by 64, and round down to the nearest whole integer.",
+        "steps": [
+          "Available container weight: $1{,}450 - 45 = 1{,}405$",
+          "$1{,}405 \\div 64 \\approx 21.95$",
+          "Greatest whole number is $21$"
+        ],
+        "trap": "Rounding up to 22 because 21.95 is close to 22, but 22 containers would exceed the weight limit.",
+        "trapChoice": null
+      },
+      "distractors": null,
+      "explanation": "Let $n$ represent the number of containers loaded onto the pallet.\n\nThe pallet weighs 45 pounds and each container weighs 64 pounds, so the total weight is $45 + 64n$.\n\nBecause the total weight cannot exceed 1,450 pounds, write the inequality:\n$$45 + 64n \\leq 1{,}450$$\n\nSubtract 45 from both sides:\n$$64n \\leq 1{,}405$$\n\nDivide both sides by 64:\n$$n \\leq \\frac{1{,}405}{64} \\approx 21.953$$\n\nSince $n$ must be a whole number and the total weight cannot exceed the limit, round down to the greatest whole integer less than or equal to $21.953$, which is $21$.",
+      "verify": {
+        "fn": "ans => { const maxVal = Math.floor((1450 - 45) / 64); return ans === maxVal; }",
+        "values": null
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 60,
+      "passage": null,
+      "stem": "If $-11 < 4 - 3x < 25$, what is the difference between the greatest integer value of $x$ and the least integer value of $x$ that satisfy this compound inequality?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$9$"
+        },
+        {
+          "id": "B",
+          "text": "$10$"
+        },
+        {
+          "id": "C",
+          "text": "$11$"
+        },
+        {
+          "id": "D",
+          "text": "$12$"
+        }
+      ],
+      "workings": "Given inequality: -11 < 4 - 3x < 25\nSubtract 4 from all three parts:\n-11 - 4 < -3x < 25 - 4\n-15 < -3x < 21\nDivide all parts by -3 and flip the inequality signs:\n-15 / (-3) > x > 21 / (-3)\n5 > x > -7\nRewrite in standard order:\n-7 < x < 5\n\nPossible integers for x:\nIntegers strictly between -7 and 5 are -6, -5, ..., 3, 4.\nGreatest integer value of x is 4.\nLeast integer value of x is -6.\nDifference = greatest - least = 4 - (-6) = 10.\n\nTrap choices:\n- Including boundaries 5 and -7: 5 - (-7) = 12 (Choice D)\n- Doing 5 - (-6) = 11 (Choice C)\n- Off-by-one on lower bound: 4 - (-5) = 9 (Choice A)\nCorrect answer is 10 (Choice B).",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "flip-the-sign",
+        "trick": "Isolate $x$ across all parts, flip the inequality directions, then pick the strict integer bounds.",
+        "steps": [
+          "Subtract 4: $-15 < -3x < 21$",
+          "Divide by $-3$ and flip: $-7 < x < 5$",
+          "Extremes are integers $4$ and $-6$: difference is $4 - (-6) = 10$"
+        ],
+        "trap": "Using the interval endpoints 5 and $-7$ gives $5 - (-7) = 12$, ignoring that the inequalities are strict.",
+        "trapChoice": "D"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Used $-5$ instead of $-6$ as the least integer, computing $4 - (-5) = 9$."
+        },
+        {
+          "choice": "C",
+          "why": "Included the upper endpoint 5 but excluded the lower, computing $5 - (-6) = 11$."
+        },
+        {
+          "choice": "D",
+          "why": "Used the boundary endpoints 5 and $-7$ directly ($5 - (-7) = 12$) without accounting for strict inequalities."
+        }
+      ],
+      "explanation": "Subtract 4 from each section of the compound inequality:\n$$-11 - 4 < -3x < 25 - 4$$\n$$-15 < -3x < 21$$\n\nDivide every section by $-3$. Because you are dividing by a negative number, reverse the direction of both inequality signs:\n$$\\frac{-15}{-3} > x > \\frac{21}{-3}$$\n$$5 > x > -7$$\n\nWriting this in standard order from least to greatest:\n$$-7 < x < 5$$\n\nSince the inequalities are strict ($<$ rather than $\\leq$):\n- The greatest integer strictly less than 5 is $4$.\n- The least integer strictly greater than $-7$ is $-6$.\n\nThe difference between the greatest and least integer values is:\n$$4 - (-6) = 4 + 6 = 10$$",
+      "verify": {
+        "fn": "ans => { const lowBound = (25 - 4) / (-3); const highBound = (-11 - 4) / (-3); const leastInt = Math.floor(lowBound) + 1; const greatestInt = Math.ceil(highBound) - 1; return Number(ans) === (greatestInt - leastInt); }",
+        "values": {
+          "A": "9",
+          "B": "10",
+          "C": "11",
+          "D": "12"
+        }
+      },
+      "newTechnique": null
+    }
+  ]
+}

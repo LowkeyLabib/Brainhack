@@ -5,6 +5,6 @@
 		"types": ["$app/types", "node"],
 		"noUncheckedIndexedAccess": true
 	},
-	"include": ["src", "test", "scripts", "*"],
+	"include": ["src", "test", "scripts", "pipeline", "*"],
 	"exclude": ["src/service-worker"]
 }
