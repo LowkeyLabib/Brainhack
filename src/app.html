@@ -9,11 +9,12 @@
 		<link rel="icon" href="%sveltekit.assets%/icon-192.png" type="image/png" sizes="192x192" />
 		<link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
 		<script>
-			// Apply the saved theme before first paint to avoid a flash.
+			// Apply the saved theme and motion setting before first paint to avoid a flash.
 			try {
 				var p = JSON.parse(localStorage.getItem('bh:v1') || 'null');
 				var t = p && p.settings && p.settings.theme;
 				if (t === 'light' || t === 'dark' || t === 'system') document.documentElement.dataset.theme = t;
+				if (p && p.settings && p.settings.reducedMotion === true) document.documentElement.dataset.motion = 'reduce';
 			} catch (e) {}
 		</script>
 		%sveltekit.head%
