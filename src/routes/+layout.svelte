@@ -17,6 +17,9 @@
 </script>
 
 <svelte:head>
+	<!-- KaTeX hides math until its fonts load, so fetch the two that nearly every question uses right away. -->
+	<link rel="preload" href={asset('katex/fonts/KaTeX_Main-Regular.woff2')} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link rel="preload" href={asset('katex/fonts/KaTeX_Math-Italic.woff2')} as="font" type="font/woff2" crossorigin="anonymous" />
 	<link rel="stylesheet" href={asset('katex/katex.min.css')} />
 </svelte:head>
 
