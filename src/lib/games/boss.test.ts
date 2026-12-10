@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bossHp, bossUnlock, bossWinXp, pickBoss, BOSS_HEARTS } from './boss.ts';
+import { bossHp, bossUnlock, bossWinXp, pickBoss, BOSS_HEARTS, type TierName } from './boss.ts';
 import { makeRng } from './rng.ts';
 import { gameXp, migrateGames } from './store.svelte.ts';
 
@@ -10,7 +10,7 @@ describe('boss unlock', () => {
 		expect(bossUnlock(['silver', 'bronze', 'gold'])).toMatchObject({ need: 3, met: 2, unlocked: false });
 		expect(bossUnlock(['silver', 'mastered', 'gold'])).toMatchObject({ need: 3, unlocked: true });
 		// 10 skills → 7 needed, not 8 (no floating-point rounding up).
-		const ten = Array.from({ length: 10 }, (_, i) => (i < 7 ? 'gold' : 'none') as const);
+		const ten = Array.from({ length: 10 }, (_, i): TierName => (i < 7 ? 'gold' : 'none'));
 		expect(bossUnlock(ten)).toMatchObject({ need: 7, met: 7, unlocked: true });
 		expect(bossUnlock(['none', 'bronze'])).toMatchObject({ need: 2, met: 0, unlocked: false });
 	});

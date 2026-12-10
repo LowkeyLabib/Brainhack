@@ -211,7 +211,8 @@ export const GENERATORS: Generator[] = [
 		name: 'Powers',
 		minLevel: 2,
 		make(rng, level) {
-			const [base, maxExp] = pick(rng, level === 2 ? ([[2, 6], [3, 3], [10, 3], [5, 2]] as const) : ([[2, 10], [3, 5], [4, 4], [5, 4]] as const));
+			const options: [number, number][] = level === 2 ? [[2, 6], [3, 3], [10, 3], [5, 2]] : [[2, 10], [3, 5], [4, 4], [5, 4]];
+			const [base, maxExp] = pick(rng, options);
 			const e = int(rng, 2, maxExp);
 			return p('powers', `${base}${sup(e)}`, '=', base ** e, 'Know the powers of 2 to 2¹⁰ = 1024 and of 3 to 3⁵ = 243.');
 		}

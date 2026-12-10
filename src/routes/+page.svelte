@@ -6,6 +6,7 @@
 	import { catalog, findWorld } from '#lib/content/load.ts';
 	import { stars, tier } from '#lib/engine/rating.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
+	import GamesEntry from '#lib/games/GamesEntry.svelte'; // M4: games entry block
 
 	const exam = catalog.exams[0]!;
 
@@ -97,6 +98,8 @@
 			<span class="play"><Icon name="play" size={16} /> Play round</span>
 		</a>
 	{/if}
+
+	<GamesEntry />
 
 	{#each sections as section (section.name)}
 		<div class="section-head">

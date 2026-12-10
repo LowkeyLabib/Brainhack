@@ -5,6 +5,9 @@
 	import Stars from '#lib/components/Stars.svelte';
 	import { masteryPct, stars, tier, TIER_LABEL } from '#lib/engine/rating.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
+	import { onMount } from 'svelte';
+	import { games } from '#lib/games/store.svelte.ts';
+	import { worldBossUnlock } from '#lib/games/unlock.ts';
 
 	let { data } = $props();
 	const world = $derived(data.world);
@@ -53,6 +56,11 @@
 		...nodes.slice(1).map((n, k) => ({ d: seg(nodes[k]!.x, nodes[k]!.y, n.x, n.y), lit: n.i <= current || n.stars > 0 })),
 		...(nodes.length ? [{ d: seg(nodes.at(-1)!.x, nodes.at(-1)!.y, 50, bossY), lit: false }] : [])
 	]);
+
+	// Boss node (M4): unlock progress, and the trophy once won.
+	const boss = $derived(worldBossUnlock(world));
+	const trophy = $derived(games.data.trophies[world.id]);
+	onMount(() => games.init());
 
 	const earned = $derived(nodes.filter((n) => n.open).reduce((a, n) => a + n.stars, 0));
 	const maxStars = $derived(nodes.filter((n) => n.open).length * 3);
@@ -123,15 +131,29 @@
 			</li>
 		{/each}
 
-		<li class="stop boss" style:top="{bossY}px" style:--x="50%" style:--d="{nodes.length * 70}ms">
-			<div aria-disabled="true">
-				<span class="node"><Icon name="shield" size={30} stroke={2} /></span>
-				<span class="label">
-					<span class="boss-tag">Boss</span>
-					<strong>{world.name} Gauntlet</strong>
-					<span class="meta">Unlocks at Silver on 70% of this world's skills</span>
-				</span>
-			</div>
+		<li class="stop boss" class:ready={boss.unlocked} class:won={!!trophy} style:top="{bossY}px" style:--x="50%" style:--d="{nodes.length * 70}ms">
+			{#if boss.unlocked}
+				<a href={resolve('/boss/[world]', { world: world.id })}>
+					<span class="node"><Icon name={trophy ? 'trophy' : 'shield'} size={30} stroke={2} /></span>
+					<span class="label">
+						<span class="boss-tag">{trophy ? 'Cleared' : 'Boss ready'}</span>
+						<strong>{world.name} Gauntlet</strong>
+						<span class="meta">{trophy ? 'Trophy won · fight again for XP' : '10 hard questions · 3 hearts'}</span>
+					</span>
+				</a>
+			{:else}
+				<div aria-disabled="true">
+					<span class="node"><Icon name="shield" size={30} stroke={2} /></span>
+					<span class="label">
+						<span class="boss-tag">Boss</span>
+						<strong>{world.name} Gauntlet</strong>
+						<span class="meta">
+							{#if boss.total}Silver on {boss.met} of {boss.need} skills to unlock{:else}Unlocks at Silver on 70% of this world's skills{/if}
+						</span>
+						{#if boss.total}<span class="boss-bar" aria-hidden="true"><span style:width="{(boss.met / boss.need) * 100}%"></span></span>{/if}
+					</span>
+				</div>
+			{/if}
 		</li>
 	</ol>
 </main>
@@ -333,7 +355,8 @@
 		align-self: flex-end;
 	}
 
-	.boss > div {
+	.boss > div,
+	.boss > a {
 		left: 0;
 		right: 0;
 		flex-direction: column;
@@ -357,5 +380,50 @@
 		align-self: center;
 		background: var(--bad);
 		color: #fff;
+	}
+	.boss-bar {
+		display: block;
+		width: 140px;
+		height: 6px;
+		margin-top: 4px;
+		border-radius: 999px;
+		background: var(--surface-2);
+		overflow: hidden;
+	}
+	.boss-bar span {
+		display: block;
+		height: 100%;
+		background: var(--silver);
+	}
+	.boss.ready .node {
+		border-style: solid;
+		background: var(--bad);
+		color: #fff;
+		box-shadow: 0 6px 0 color-mix(in srgb, var(--bad) 55%, black);
+		animation: boss-pulse 1.9s ease-out infinite;
+	}
+	.boss.won .node {
+		background: var(--gold);
+		border-color: color-mix(in srgb, var(--gold) 70%, white);
+		color: #3a2600;
+		box-shadow: 0 6px 0 color-mix(in srgb, var(--gold) 55%, black);
+		animation: none;
+	}
+	.boss.won .boss-tag {
+		background: var(--gold);
+		color: #3a2600;
+	}
+	@keyframes boss-pulse {
+		0% {
+			box-shadow:
+				0 6px 0 color-mix(in srgb, var(--bad) 55%, black),
+				0 0 0 0 color-mix(in srgb, var(--bad) 55%, transparent);
+		}
+		70%,
+		100% {
+			box-shadow:
+				0 6px 0 color-mix(in srgb, var(--bad) 55%, black),
+				0 0 0 16px color-mix(in srgb, var(--bad) 0%, transparent);
+		}
 	}
 </style>
