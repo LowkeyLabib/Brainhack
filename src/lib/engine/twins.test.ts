@@ -18,8 +18,10 @@ describe('twins', () => {
 		const now = T0 + DAY;
 		let items: Record<string, ItemState> = { a: missed() };
 		expect(pickReview(pool, items, 10, now)).toEqual([{ item: pool[1], twinOf: 'a' }]);
-		items = { a: serveTwin(items.a!) };
-		expect(pickReview(pool, items, 10, now)).toEqual([{ item: pool[0], twinOf: null }]);
+		items = { a: serveTwin(items.a!, now) };
+		// The original waits a day after its twin, then comes back itself.
+		expect(pickReview(pool, items, 10, now)).toEqual([]);
+		expect(pickReview(pool, items, 10, now + DAY)).toEqual([{ item: pool[0], twinOf: null }]);
 	});
 	it('serves the original when no twin exists, and nothing before it is due', () => {
 		const items = { c: missed() };
@@ -34,7 +36,7 @@ describe('twins', () => {
 		expect(picks.every((p) => p.twinOf === null)).toBe(true);
 	});
 	it('a new miss clears twinServed', () => {
-		const s = recordReview(serveTwin(missed()), 1, false, T0 + DAY);
+		const s = recordReview(serveTwin(missed(), T0 + DAY), 1, false, T0 + DAY);
 		expect(s.twinServed).toBe(false);
 		expect(newItemState(1).twinServed).toBe(false);
 	});

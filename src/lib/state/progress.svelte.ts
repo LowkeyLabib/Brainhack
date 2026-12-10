@@ -6,7 +6,7 @@ import type { QuestionItem } from '#lib/content/types.ts';
 import { dayKey } from '#lib/engine/dates.ts';
 import { levelFromXp } from '#lib/engine/levels.ts';
 import { newSkill, updateSkill, type SkillState } from '#lib/engine/rating.ts';
-import { isInReview, recordReview, type ItemState } from '#lib/engine/review.ts';
+import { isDue, isInReview, recordReview, serveTwin, type ItemState } from '#lib/engine/review.ts';
 import { meetGoal, newStreak, settleStreak, type DailyGoal, type StreakState } from '#lib/engine/streak.ts';
 
 export const STORAGE_KEY = 'bh:v1';
@@ -29,6 +29,10 @@ export interface Progress {
 	cards: string[];
 	lastPlayed: { world: string; skill: string } | null;
 	settings: { timerMode: TimerMode; sound: boolean; theme: Theme };
+	/** Day key the Daily Brainhack was last completed (optional; older saves lack it). */
+	brainhackDay?: string;
+	/** Longest streak reached (optional; older saves lack it, so read with a fallback). */
+	bestStreak?: number;
 }
 
 export function defaultProgress(now = Date.now()): Progress {
@@ -135,8 +139,42 @@ class ProgressStore {
 		this.data.daily.xp += n;
 		if (before < this.data.dailyGoal && this.data.daily.xp >= this.data.dailyGoal) {
 			this.data.streak = meetGoal(this.data.streak, this.data.daily.day);
+			this.data.bestStreak = Math.max(this.bestStreak, this.data.streak.count);
 		}
 		this.save();
+	}
+
+	/** Longest streak so far. Saves from before this field existed fall back to the current streak. */
+	get bestStreak(): number {
+		const best = this.data.bestStreak;
+		return Math.max(typeof best === 'number' && Number.isFinite(best) ? best : 0, this.data.streak.count);
+	}
+
+	get brainhackDoneToday(): boolean {
+		return this.data.brainhackDay === dayKey();
+	}
+
+	/** Mark today's Daily Brainhack done. Returns true the first time today (bonus earned). */
+	completeBrainhack(): boolean {
+		if (this.brainhackDoneToday) return false;
+		this.data.brainhackDay = dayKey();
+		this.save();
+		return true;
+	}
+
+	/** A twin stood in for this due item; the original comes back tomorrow. */
+	markTwinServed(itemId: string, now = Date.now()) {
+		const s = this.data.items[itemId];
+		if (!s) return;
+		this.data.items[itemId] = serveTwin(s, now);
+		this.save();
+	}
+
+	/** Items due now (by saved state only; content revisions are checked where the pool is loaded). */
+	dueCount(now = Date.now()): number {
+		let n = 0;
+		for (const s of Object.values(this.data.items)) if (isDue(s, now)) n++;
+		return n;
 	}
 
 	isReview(item: QuestionItem): boolean {

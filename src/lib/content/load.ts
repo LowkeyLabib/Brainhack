@@ -24,3 +24,22 @@ export async function loadWorld(id: string): Promise<WorldData> {
 export function isQuestion(item: WorldData['items'][number]): item is QuestionItem {
 	return item.format === 'mcq' || item.format === 'grid';
 }
+
+let allQuestions: Promise<QuestionItem[]> | undefined;
+
+/** Every playable question across all worlds (for review and the Daily Brainhack). Loaded once. */
+export function loadAllQuestions(): Promise<QuestionItem[]> {
+	allQuestions ??= Promise.all(allWorlds().filter((w) => w.itemCount > 0).map((w) => loadWorld(w.id))).then(
+		(worlds) => worlds.flatMap((w) => w.items.filter(isQuestion)),
+		(err) => {
+			allQuestions = undefined;
+			throw err;
+		}
+	);
+	return allQuestions;
+}
+
+/** Display name of a skill inside a world. */
+export function skillName(world: string, skill: string): string {
+	return findWorld(world)?.skills.find((s) => s.id === skill)?.name ?? skill;
+}
