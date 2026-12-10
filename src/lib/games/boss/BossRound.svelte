@@ -142,7 +142,9 @@
 		}
 	}
 
+	let fightBtn = $state<HTMLButtonElement>();
 	onMount(() => {
+		tick().then(() => fightBtn?.focus());
 		clock = setInterval(() => {
 			if (phase !== 'question') return;
 			elapsed = performance.now() - shownAt;
@@ -172,7 +174,7 @@
 			<li><Icon name="timer" size={18} stroke={2} /> <span>{#if timed}<strong>{world.secPerQuestion} s</strong> per question, real exam pace.{:else}Relaxed mode: no clock.{/if}</span></li>
 			<li><Icon name="trophy" size={18} stroke={2} /> <span>Win for a trophy and <strong>+{bossWinXp(0)} XP</strong>, plus {bossWinXp(1) - bossWinXp(0)} per heart left.</span></li>
 		</ul>
-		<button class="btn btn-accent btn-block" onclick={start}><Icon name="play" size={18} /> Fight</button>
+		<button class="btn btn-accent btn-block" bind:this={fightBtn} onclick={start}><Icon name="play" size={18} /> Fight</button>
 	</main>
 {:else if phase === 'won' || phase === 'lost'}
 	<main class="wrap end" bind:this={endEl}>

@@ -48,7 +48,7 @@
 	const duration = $derived(progress.data.settings.timerMode === 'relaxed' ? 180 : 90);
 
 	function loadBoard() {
-		if (boardNo % order.length === 0) order = shuffle(rng, MATCH_BOARDS);
+		if (order.length === 0 || boardNo % order.length === 0) order = shuffle(rng, MATCH_BOARDS);
 		const b = order[boardNo % order.length]!;
 		board = b;
 		wordOrder = shuffle(rng, [0, 1, 2, 3]);
