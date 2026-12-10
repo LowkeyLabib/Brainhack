@@ -1,0 +1,152 @@
+# Technique cards: reusable tricks referenced by question shortcuts (shortcut.technique).
+# Players collect a card the first time they open a shortcut that uses it.
+
+- id: collect-on-bigger-side
+  name: Bigger side wins
+  oneLiner: Move the variable terms to the side with the bigger coefficient, so you never juggle negatives.
+  whenToUse: A linear equation with the variable on both sides.
+  example: '$5x + 2 = 3x + 10 \Rightarrow 2x = 8 \Rightarrow x = 4$'
+
+- id: divide-first
+  name: Divide first
+  oneLiner: If a number multiplies a whole bracket, divide it away before distributing.
+  whenToUse: 'Equations like $4(x - 3) = 28$.'
+  example: '$4(x - 3) = 28 \Rightarrow x - 3 = 7 \Rightarrow x = 10$'
+
+- id: reciprocal-multiply
+  name: Flip the fraction
+  oneLiner: Clear a fractional coefficient by multiplying both sides by its reciprocal.
+  whenToUse: 'The variable is multiplied by a fraction, like $\frac{3}{4}x$.'
+  example: '$\frac{3}{4}x = 12 \Rightarrow x = 12 \cdot \frac{4}{3} = 16$'
+
+- id: target-the-ask
+  name: Solve for the ask
+  oneLiner: When they ask for an expression, look for a way to get it in one move instead of solving for x.
+  whenToUse: 'The question asks for something like $2x + 3$ or $x + y$.'
+  example: 'If $6x + 9 = 21$, then $2x + 3 = 21 \div 3 = 7$.'
+
+- id: no-solution-check
+  name: Slopes and intercepts decide
+  oneLiner: Same x-coefficient with a different constant means no solution. Everything the same means infinitely many.
+  whenToUse: Questions asking for no solution, one solution or infinitely many solutions.
+  example: '$2x + 1 = 2x + 5$ has no solution; $2x + 1 = 2x + 1$ has infinitely many.'
+
+- id: cross-multiply
+  name: Cross-multiply
+  oneLiner: When a fraction equals a fraction, multiply diagonally to clear both denominators at once.
+  whenToUse: 'Proportions like $\frac{a}{b} = \frac{c}{d}$.'
+  example: '$\frac{x}{4} = \frac{9}{6} \Rightarrow 6x = 36 \Rightarrow x = 6$'
+
+- id: distribute-the-sign
+  name: The minus goes everywhere
+  oneLiner: A minus sign in front of a bracket flips the sign of every term inside.
+  whenToUse: 'Expressions like $-3(2x - 4)$ or $a - (b - c)$.'
+  example: '$-3(2x - 4) = -6x + 12$'
+
+- id: read-intercepts
+  name: Read it off
+  oneLiner: 'In $y = mx + b$, the slope is $m$ and the y-intercept is the point $(0, b)$. No algebra needed.'
+  whenToUse: A line in slope-intercept form.
+  example: '$y = 4x - 1$: slope 4, y-intercept $(0, -1)$.'
+
+- id: slope-from-two-points
+  name: Rise over run
+  oneLiner: 'Slope is the change in $y$ divided by the change in $x$. Keep the points in the same order on top and bottom.'
+  whenToUse: Any question giving two points on a line.
+  example: '$(1, 3)$ and $(4, 9)$: $\frac{9 - 3}{4 - 1} = 2$'
+
+- id: input-vs-output
+  name: Input or output?
+  oneLiner: '$f(a) = 15$ tells you an output. Set the rule equal to 15 and solve for the input.'
+  whenToUse: Function questions that give a value of f and ask for x.
+  example: '$f(x) = 2x + 1$ and $f(a) = 9 \Rightarrow 2a + 1 = 9 \Rightarrow a = 4$'
+
+- id: slope-is-rate
+  name: Slope is the rate
+  oneLiner: In a linear model, the number multiplying the variable is the rate per unit; the constant is the starting amount.
+  whenToUse: '"What does the number 45 represent?" questions.'
+  example: 'In $C = 3m + 10$, 3 is the cost per mile and 10 is the fixed fee.'
+
+- id: point-slope-plug
+  name: Plug the point
+  oneLiner: 'Know the slope and one point? Plug the point into $y = mx + b$ and solve for $b$.'
+  whenToUse: Finding the equation of a line from a slope and a point.
+  example: 'Slope 2 through $(1, 5)$: $5 = 2(1) + b \Rightarrow b = 3$'
+
+- id: constant-steps
+  name: Equal steps
+  oneLiner: In a linear function, equal steps in x always give equal steps in y.
+  whenToUse: Tables or pairs of values of a linear function.
+  example: 'If $f(0) = 4$ and $f(2) = 10$, each +2 in x adds 6, so $f(4) = 16$.'
+
+- id: perpendicular-flip
+  name: Flip and negate
+  oneLiner: 'Perpendicular slopes are negative reciprocals: flip the fraction and change the sign.'
+  whenToUse: Perpendicular line questions.
+  example: 'Slope $\frac{2}{3}$ is perpendicular to slope $-\frac{3}{2}$.'
+
+- id: elimination-add
+  name: Add to eliminate
+  oneLiner: Add or subtract the equations so one variable cancels.
+  whenToUse: Systems where a variable has matching or opposite coefficients.
+  example: '$x + y = 9$ and $x - y = 3$: adding gives $2x = 12$, so $x = 6$.'
+
+- id: substitute-the-solved
+  name: Plug the solved one
+  oneLiner: If one equation is already solved for a variable, substitute it straight into the other.
+  whenToUse: 'One equation looks like $y = \ldots$ or $x = \ldots$.'
+  example: '$y = 3x$ and $x + y = 8$: $4x = 8$, so $x = 2$.'
+
+- id: assume-all-one-type
+  name: Assume all cheap
+  oneLiner: Pretend every item is the cheaper type, then divide the leftover by the price difference.
+  whenToUse: Two-item mixture or ticket problems.
+  example: '10 items at \$2 or \$5 totalling \$32: all at \$2 is \$20, leftover \$12, and $12 \div 3 = 4$ items at \$5.'
+
+- id: backsolve
+  name: Backsolve
+  oneLiner: Plug the answer choices into the question; start with a middle value.
+  whenToUse: Numeric choices and an equation that's messy to solve directly.
+  example: 'Which value satisfies $x^2 - 5x + 6 = 0$? Try the choices: 2 works.'
+
+- id: subject-finder
+  name: Find the real subject
+  oneLiner: Cross out prepositional phrases and side clauses, then match the verb to what's left.
+  whenToUse: A long phrase sits between the subject and the verb.
+  example: '"The box [of old letters] **is** heavy."'
+
+- id: each-is-singular
+  name: Each is one
+  oneLiner: 'Each, every, either, neither, one: always singular, whatever follows "of".'
+  whenToUse: Subjects that start with each, every, one of or either of.
+  example: '"Each of the runners **has** a number."'
+
+- id: closer-subject-rule
+  name: Closer one wins
+  oneLiner: With or, nor, either…or and neither…nor, the verb agrees with the subject nearest to it.
+  whenToUse: Two subjects joined by or or nor.
+  example: '"Neither the teacher nor the students **were** ready."'
+
+- id: flip-inverted
+  name: Flip it back
+  oneLiner: When the verb comes before the subject, flip the sentence into normal order to hear the agreement.
+  whenToUse: Sentences starting with "There", "Among", "Here" or a place phrase.
+  example: '"Among the papers **were** two letters" becomes "Two letters **were** among the papers."'
+
+- id: along-with-is-not-and
+  name: '"Along with" is not "and"'
+  oneLiner: Phrases like along with, as well as and together with don't make the subject plural.
+  whenToUse: A singular subject followed by "along with…" or "as well as…".
+  example: '"The captain, along with her crew, **is** on deck."'
+
+- id: number-vs-a-number
+  name: The number vs a number
+  oneLiner: '"The number of" is singular; "a number of" is plural.'
+  whenToUse: Subjects starting with "the number of", "the amount of" or "a number of".
+  example: '"The number of cars **has** grown." / "A number of cars **have** stalled."'
+
+- id: clause-subject-singular
+  name: A clause is one thing
+  oneLiner: A whole clause used as the subject ("What she wants…", "Whether it works…") takes a singular verb.
+  whenToUse: Sentences that start with What, Whether or That and use that clause as the subject.
+  example: '"What the players need **is** more rest."'

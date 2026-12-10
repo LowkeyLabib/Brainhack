@@ -1,0 +1,230 @@
+exam: sat
+section: math
+domain: algebra
+skill: linear-functions
+items:
+  - id: sat-m-alg-linf-0001
+    rev: 1
+    difficulty: 1
+    timeSec: 30
+    format: mcq
+    stem: 'What is the $y$-intercept of the graph of $y = -3x + 7$ in the $xy$-plane?'
+    choices:
+      - { id: A, text: '$(0, -3)$' }
+      - { id: B, text: '$(0, 7)$' }
+      - { id: C, text: '$(7, 0)$' }
+      - { id: D, text: '$(-3, 7)$' }
+    answer: B
+    shortcut:
+      technique: read-intercepts
+      trick: 'In $y = mx + b$, the y-intercept is $(0, b)$.'
+      steps:
+        - '$b = 7$, so the intercept is $(0, 7)$'
+      trap: '$-3$ is the slope, not the intercept.'
+      trapChoice: A
+    distractors:
+      A: 'Used the slope as the intercept.'
+      C: 'Swapped the coordinates.'
+      D: 'Combined the slope and intercept into one point.'
+    explanation: |-
+      The y-intercept is where $x = 0$: $y = -3(0) + 7 = 7$. So the point is $(0, 7)$.
+    verify:
+      fn: 'p => p[0] === 0 && p[1] === -3*0 + 7'
+      values: { A: [0, -3], B: [0, 7], C: [7, 0], D: [-3, 7] }
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }
+
+  - id: sat-m-alg-linf-0002
+    rev: 1
+    difficulty: 1
+    timeSec: 45
+    format: mcq
+    stem: 'A line passes through the points $(2, 5)$ and $(6, 13)$. What is the slope of the line?'
+    choices:
+      - { id: A, text: '$\frac{1}{2}$' }
+      - { id: B, text: '$2$' }
+      - { id: C, text: '$4$' }
+      - { id: D, text: '$8$' }
+    answer: B
+    shortcut:
+      technique: slope-from-two-points
+      trick: 'Change in $y$ over change in $x$.'
+      steps:
+        - '$\frac{13 - 5}{6 - 2} = \frac{8}{4} = 2$'
+      trap: '$\frac{1}{2}$ is run over rise: $x$ belongs on the bottom.'
+      trapChoice: A
+    distractors:
+      A: 'Divided the change in $x$ by the change in $y$.'
+      C: 'Used only the change in $x$.'
+      D: 'Used only the change in $y$.'
+    explanation: |-
+      Slope $= \frac{y_2 - y_1}{x_2 - x_1} = \frac{13 - 5}{6 - 2} = \frac{8}{4} = 2$.
+    verify:
+      fn: 'm => approx(m, (13 - 5)/(6 - 2))'
+      values: { A: 0.5, B: 2, C: 4, D: 8 }
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }
+
+  - id: sat-m-alg-linf-0003
+    rev: 1
+    difficulty: 2
+    timeSec: 50
+    format: mcq
+    stem: 'The function $f$ is defined by $f(x) = 4x - 9$. If $f(a) = 15$, what is the value of $a$?'
+    choices:
+      - { id: A, text: '$51$' }
+      - { id: B, text: '$6$' }
+      - { id: C, text: '$\frac{3}{2}$' }
+      - { id: D, text: '$24$' }
+    answer: B
+    shortcut:
+      technique: input-vs-output
+      trick: '15 is the output. Set $4a - 9 = 15$ and solve for the input.'
+      steps:
+        - '$4a = 24$'
+        - '$a = 6$'
+      trap: '$51$ is $f(15)$: that treats 15 as the input.'
+      trapChoice: A
+    distractors:
+      A: 'Plugged in 15 as $x$.'
+      C: 'Subtracted 9 from 15 instead of adding.'
+      D: 'Stopped at $4a = 24$.'
+    explanation: |-
+      $f(a) = 15$ means $4a - 9 = 15$. Add 9: $4a = 24$. Divide by 4: $a = 6$.
+    verify:
+      fn: 'a => approx(4*a - 9, 15)'
+      values: { A: 51, B: 6, C: 1.5, D: 24 }
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }
+
+  - id: sat-m-alg-linf-0004
+    rev: 1
+    difficulty: 2
+    timeSec: 45
+    format: mcq
+    stem: 'A plumber charges a fixed fee plus an hourly rate. The total charge $C$, in dollars, for a job that takes $h$ hours is given by $C = 45h + 80$. What does 45 represent in this equation?'
+    choices:
+      - { id: A, text: 'The fixed fee, in dollars' }
+      - { id: B, text: 'The hourly rate, in dollars per hour' }
+      - { id: C, text: 'The total charge, in dollars, for a 1-hour job' }
+      - { id: D, text: 'The number of hours the job takes' }
+    answer: B
+    shortcut:
+      technique: slope-is-rate
+      trick: 'The number attached to $h$ grows with every hour, so it is the hourly rate.'
+      steps:
+        - 'Coefficient of $h$ = rate per hour = 45'
+        - 'Constant 80 = fixed fee'
+      trap: 'The fixed fee is the constant (80), the part that does not change with $h$.'
+      trapChoice: A
+    distractors:
+      A: 'Mixed up the constant and the coefficient.'
+      C: 'A 1-hour job costs $45 + 80 = 125$ dollars, not 45.'
+      D: 'The variable $h$ is the number of hours.'
+    explanation: |-
+      Each extra hour adds 45 dollars to $C$, so 45 is the hourly rate. The 80 is charged no matter how long the job takes, so it is the fixed fee.
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }
+
+  - id: sat-m-alg-linf-0005
+    rev: 1
+    difficulty: 3
+    timeSec: 70
+    format: mcq
+    stem: 'Line $\ell$ has a slope of 3 and passes through the point $(-1, 4)$. Which equation defines line $\ell$?'
+    choices:
+      - { id: A, text: '$y = 3x + 4$' }
+      - { id: B, text: '$y = 3x + 7$' }
+      - { id: C, text: '$y = 3x + 1$' }
+      - { id: D, text: '$y = -x + 4$' }
+    answer: B
+    shortcut:
+      technique: point-slope-plug
+      trick: 'Plug the point into $y = 3x + b$ and solve for $b$.'
+      steps:
+        - '$4 = 3(-1) + b$'
+        - '$b = 4 + 3 = 7$'
+      trap: '$y = 3x + 1$ comes from $b = 4 - 3$: but $3(-1)$ is $-3$, so you add 3.'
+      trapChoice: C
+    distractors:
+      A: 'Used the $y$-coordinate of the point as the intercept.'
+      C: 'Sign error with $3 \cdot (-1)$.'
+      D: 'Used the $x$-coordinate as the slope.'
+    explanation: |-
+      Substitute $(-1, 4)$ into $y = 3x + b$: $4 = -3 + b$, so $b = 7$. The line is $y = 3x + 7$.
+    verify:
+      fn: 'p => approx(p[0], 3) && approx(4, p[0]*(-1) + p[1])'
+      values: { A: [3, 4], B: [3, 7], C: [3, 1], D: [-1, 4] }
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }
+
+  - id: sat-m-alg-linf-0006
+    rev: 1
+    difficulty: 3
+    timeSec: 70
+    format: grid
+    stem: 'For the linear function $f$, $f(2) = 7$ and $f(6) = 19$. What is the value of $f(10)$?'
+    answer: { value: '31', accept: ['31'] }
+    shortcut:
+      technique: constant-steps
+      trick: 'From 2 to 6 is +4 in $x$ and +12 in $y$. From 6 to 10 is another +4.'
+      steps:
+        - '+4 in $x$ adds 12 to $f$'
+        - '$f(10) = 19 + 12 = 31$'
+      trap: 'The slope is 3, but the answer is $f(10)$, not the slope.'
+    explanation: |-
+      Slope $= \frac{19 - 7}{6 - 2} = 3$. Going from $x = 6$ to $x = 10$ adds $4 \cdot 3 = 12$, so $f(10) = 19 + 12 = 31$.
+    verify:
+      fn: 'v => approx(v, 19 + (19 - 7)/(6 - 2) * 4)'
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }
+
+  - id: sat-m-alg-linf-0007
+    rev: 1
+    difficulty: 4
+    timeSec: 80
+    format: mcq
+    stem: 'Line $k$ is defined by $2x + 5y = 10$. Line $j$ is perpendicular to line $k$. What is the slope of line $j$?'
+    choices:
+      - { id: A, text: '$-\frac{2}{5}$' }
+      - { id: B, text: '$\frac{2}{5}$' }
+      - { id: C, text: '$-\frac{5}{2}$' }
+      - { id: D, text: '$\frac{5}{2}$' }
+    answer: D
+    shortcut:
+      technique: perpendicular-flip
+      trick: 'Slope of $Ax + By = C$ is $-\frac{A}{B}$. Then flip it and change the sign.'
+      steps:
+        - 'Slope of $k$: $-\frac{2}{5}$'
+        - 'Flip and negate: $\frac{5}{2}$'
+      trap: '$-\frac{5}{2}$ flips the fraction but forgets to change the sign.'
+      trapChoice: C
+    distractors:
+      A: 'This is the slope of line $k$ itself.'
+      B: 'Changed the sign but did not flip.'
+      C: 'Flipped but did not change the sign.'
+    explanation: |-
+      Solve for $y$: $5y = -2x + 10$, so $y = -\frac{2}{5}x + 2$. Line $k$ has slope $-\frac{2}{5}$.
+
+      Perpendicular slopes multiply to $-1$, so the slope of $j$ is $\frac{5}{2}$.
+    verify:
+      fn: 'm => approx(m * (-2/5), -1)'
+      values: { A: -0.4, B: 0.4, C: -2.5, D: 2.5 }
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }
+
+  - id: sat-m-alg-linf-0008
+    rev: 1
+    difficulty: 4
+    timeSec: 90
+    format: grid
+    stem: 'A line in the $xy$-plane passes through the points $(3, k)$ and $(k, 12)$ and has a slope of 2. What is the value of $k$?'
+    answer: { value: '6', accept: ['6'] }
+    shortcut:
+      technique: slope-from-two-points
+      trick: 'Write the slope formula with $k$ in it and set it equal to 2.'
+      steps:
+        - '$\frac{12 - k}{k - 3} = 2$'
+        - '$12 - k = 2k - 6$'
+        - '$3k = 18 \Rightarrow k = 6$'
+      trap: 'Writing run over rise, $\frac{k - 3}{12 - k} = 2$, gives $k = 9$.'
+    explanation: |-
+      Slope $= \frac{12 - k}{k - 3} = 2$. Multiply both sides by $k - 3$: $12 - k = 2k - 6$, so $3k = 18$ and $k = 6$.
+
+      Check: the points are $(3, 6)$ and $(6, 12)$, and $\frac{12 - 6}{6 - 3} = 2$.
+    verify:
+      fn: 'k => approx((12 - k)/(k - 3), 2)'
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }

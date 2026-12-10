@@ -1,0 +1,16 @@
+node_modules/
+/build/
+/.svelte-kit/
+/src/lib/generated/
+/static/katex/
+/test-results/
+/playwright-report/
+
+# secrets: authoring keys never leave this machine
+.env
+.env.*
+!.env.example
+
+.DS_Store
+Thumbs.db
+*.log

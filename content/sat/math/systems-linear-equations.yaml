@@ -1,0 +1,271 @@
+exam: sat
+section: math
+domain: algebra
+skill: systems-linear-equations
+items:
+  - id: sat-m-alg-sys-0001
+    rev: 1
+    difficulty: 1
+    timeSec: 45
+    format: mcq
+    stem: |-
+      $x + y = 10$
+
+      $x - y = 4$
+
+      What is the value of $x$ in the solution to the system above?
+    choices:
+      - { id: A, text: '$3$' }
+      - { id: B, text: '$7$' }
+      - { id: C, text: '$14$' }
+      - { id: D, text: '$6$' }
+    answer: B
+    shortcut:
+      technique: elimination-add
+      trick: 'Add the equations: the $y$-terms cancel.'
+      steps:
+        - '$2x = 14$'
+        - '$x = 7$'
+      trap: '$3$ is the value of $y$, not $x$.'
+      trapChoice: A
+    distractors:
+      A: 'Solved for $y$ instead.'
+      C: 'Stopped at $2x = 14$.'
+      D: 'Subtracted the equations and halved 10 − 4.'
+    explanation: |-
+      Adding the equations gives $2x = 14$, so $x = 7$. Then $y = 10 - 7 = 3$. Check: $7 - 3 = 4$.
+    verify:
+      fn: 'x => { const y = 10 - x; return approx(x - y, 4); }'
+      values: { A: 3, B: 7, C: 14, D: 6 }
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }
+
+  - id: sat-m-alg-sys-0002
+    rev: 1
+    difficulty: 1
+    timeSec: 45
+    format: mcq
+    stem: |-
+      $y = 2x$
+
+      $x + y = 12$
+
+      What is the value of $y$ in the solution to the system above?
+    choices:
+      - { id: A, text: '$4$' }
+      - { id: B, text: '$6$' }
+      - { id: C, text: '$8$' }
+      - { id: D, text: '$12$' }
+    answer: C
+    shortcut:
+      technique: substitute-the-solved
+      trick: '$y$ is already $2x$, so swap it in.'
+      steps:
+        - '$x + 2x = 12 \Rightarrow x = 4$'
+        - '$y = 2(4) = 8$'
+      trap: '$4$ is $x$. The question asks for $y$.'
+      trapChoice: A
+    distractors:
+      A: 'Found $x$ and stopped.'
+      B: 'Split 12 in half.'
+      D: 'Used the total as $y$.'
+    explanation: |-
+      Substitute $y = 2x$ into $x + y = 12$: $3x = 12$, so $x = 4$ and $y = 8$.
+    verify:
+      fn: 'y => { const x = y / 2; return approx(x + y, 12); }'
+      values: { A: 4, B: 6, C: 8, D: 12 }
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }
+
+  - id: sat-m-alg-sys-0003
+    rev: 1
+    difficulty: 2
+    timeSec: 55
+    format: mcq
+    stem: |-
+      $3x + 2y = 16$
+
+      $x + 2y = 8$
+
+      What is the value of $x$ in the solution to the system above?
+    choices:
+      - { id: A, text: '$2$' }
+      - { id: B, text: '$4$' }
+      - { id: C, text: '$8$' }
+      - { id: D, text: '$12$' }
+    answer: B
+    shortcut:
+      technique: elimination-add
+      trick: 'Both equations have $2y$, so subtract them.'
+      steps:
+        - '$(3x + 2y) - (x + 2y) = 16 - 8$'
+        - '$2x = 8 \Rightarrow x = 4$'
+      trap: '$2$ is $y$, not $x$.'
+      trapChoice: A
+    distractors:
+      A: 'Solved for $y$.'
+      C: 'Stopped at $2x = 8$.'
+      D: 'Added the equations instead of subtracting.'
+    explanation: |-
+      Subtract the second equation from the first: $2x = 8$, so $x = 4$. Then $4 + 2y = 8$ gives $y = 2$.
+    verify:
+      fn: 'x => { const y = (8 - x) / 2; return approx(3*x + 2*y, 16); }'
+      values: { A: 2, B: 4, C: 8, D: 12 }
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }
+
+  - id: sat-m-alg-sys-0004
+    rev: 1
+    difficulty: 2
+    timeSec: 55
+    format: mcq
+    stem: |-
+      $2x + y = 9$
+
+      $x + 2y = 6$
+
+      If $(x, y)$ is the solution to the system above, what is the value of $x + y$?
+    choices:
+      - { id: A, text: '$3$' }
+      - { id: B, text: '$5$' }
+      - { id: C, text: '$15$' }
+      - { id: D, text: '$4$' }
+    answer: B
+    shortcut:
+      technique: target-the-ask
+      trick: 'Adding the equations gives $3x + 3y$, which is 3 times what they ask for.'
+      steps:
+        - '$3x + 3y = 15$'
+        - '$x + y = 5$'
+      trap: '$15$ is $3x + 3y$. Divide by 3.'
+      trapChoice: C
+    distractors:
+      A: 'Subtracted the equations: $x - y = 3$.'
+      C: 'Forgot to divide by 3.'
+      D: 'Solved for $x$ only.'
+    explanation: |-
+      Add the equations: $3x + 3y = 15$. Divide by 3: $x + y = 5$.
+
+      (The full solution is $x = 4$, $y = 1$.)
+    verify:
+      fn: 'v => { const d = 2*2 - 1*1; const x = (9*2 - 1*6) / d; const y = (2*6 - 1*9) / d; return approx(v, x + y); }'
+      values: { A: 3, B: 5, C: 15, D: 4 }
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }
+
+  - id: sat-m-alg-sys-0005
+    rev: 1
+    difficulty: 3
+    timeSec: 85
+    format: mcq
+    stem: 'A theater sold 200 tickets for one show. Adult tickets cost \$12 each and child tickets cost \$8 each. The theater collected \$2,080 from these tickets. How many adult tickets were sold?'
+    choices:
+      - { id: A, text: '$80$' }
+      - { id: B, text: '$100$' }
+      - { id: C, text: '$120$' }
+      - { id: D, text: '$160$' }
+    answer: C
+    shortcut:
+      technique: assume-all-one-type
+      trick: 'Pretend all 200 are child tickets, then each adult ticket adds \$4.'
+      steps:
+        - '$200 \times 8 = 1600$; leftover $2080 - 1600 = 480$'
+        - '$480 \div 4 = 120$ adult tickets'
+      trap: '$80$ is the number of child tickets.'
+      trapChoice: A
+    distractors:
+      A: 'Found the number of child tickets.'
+      B: 'Assumed an even split.'
+      D: 'Divided the leftover by 3 instead of 4.'
+    explanation: |-
+      Let $a$ be adult tickets and $c$ child tickets: $a + c = 200$ and $12a + 8c = 2080$.
+
+      Substitute $c = 200 - a$: $12a + 1600 - 8a = 2080$, so $4a = 480$ and $a = 120$.
+    verify:
+      fn: 'a => { const c = 200 - a; return approx(12*a + 8*c, 2080); }'
+      values: { A: 80, B: 100, C: 120, D: 160 }
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }
+
+  - id: sat-m-alg-sys-0006
+    rev: 1
+    difficulty: 3
+    timeSec: 75
+    format: grid
+    stem: |-
+      $6x - 4y = 10$
+
+      $3x - ky = 7$
+
+      In the system above, $k$ is a constant. If the system has no solution, what is the value of $k$?
+    answer: { value: '2', accept: ['2'] }
+    shortcut:
+      technique: no-solution-check
+      trick: 'No solution means parallel lines: the $x$ and $y$ coefficients are in the same ratio.'
+      steps:
+        - '$6 \div 3 = 2$, so $4 \div k$ must also be 2'
+        - '$k = 2$ (and $10 \div 7 \neq 2$, so the lines are not identical)'
+      trap: 'Matching the constants or the plain numbers (giving $k = 4$) misses that the ratios must match.'
+    explanation: |-
+      For no solution, the lines must be parallel and different. The second equation's coefficients must be the first equation's divided by the same number: $\frac{6}{3} = \frac{4}{k}$, so $k = 2$.
+
+      Then the first equation is $2 \times (3x - 2y) = 10$, that is, $3x - 2y = 5$, while the second says $3x - 2y = 7$. Since $5 \neq 7$, there is no solution.
+    verify:
+      fn: 'k => approx(6/3, 4/k) && !approx(10/7, 6/3)'
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }
+
+  - id: sat-m-alg-sys-0007
+    rev: 1
+    difficulty: 4
+    timeSec: 70
+    format: mcq
+    stem: |-
+      $y = 3x - 2$
+
+      $6x - 2y = 4$
+
+      How many solutions does the system above have?
+    choices:
+      - { id: A, text: 'Zero' }
+      - { id: B, text: 'Exactly one' }
+      - { id: C, text: 'Exactly two' }
+      - { id: D, text: 'Infinitely many' }
+    answer: D
+    shortcut:
+      technique: no-solution-check
+      trick: 'Rewrite the second equation in $y = mx + b$ form and compare.'
+      steps:
+        - '$2y = 6x - 4 \Rightarrow y = 3x - 2$'
+        - 'Same slope and same intercept: the same line'
+      trap: '"Same slope means parallel, so zero": only if the intercepts differ. Here they match.'
+      trapChoice: A
+    distractors:
+      A: 'Saw equal slopes and stopped checking.'
+      B: 'Assumed two different lines cross once.'
+      C: 'Two lines can never meet exactly twice.'
+    explanation: |-
+      Solve the second equation for $y$: $2y = 6x - 4$, so $y = 3x - 2$. That is exactly the first equation. Every point on the line is a solution, so there are infinitely many.
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }
+
+  - id: sat-m-alg-sys-0008
+    rev: 1
+    difficulty: 4
+    timeSec: 90
+    format: grid
+    stem: |-
+      $4x - 3y = 5$
+
+      $2x + y = 25$
+
+      If $(x, y)$ is the solution to the system above, what is the value of $xy$?
+    answer: { value: '72', accept: ['72'] }
+    shortcut:
+      technique: substitute-the-solved
+      trick: 'Solve the second equation for $y$ (it has no coefficient) and substitute.'
+      steps:
+        - '$y = 25 - 2x$, so $4x - 75 + 6x = 5$'
+        - '$x = 8$, $y = 9$'
+        - '$xy = 72$'
+      trap: 'Stopping at $x = 8$: the question asks for the product $xy$.'
+    explanation: |-
+      From the second equation, $y = 25 - 2x$. Substitute: $4x - 3(25 - 2x) = 5$, so $10x - 75 = 5$ and $x = 8$.
+
+      Then $y = 25 - 16 = 9$, and $xy = 72$.
+    verify:
+      fn: 'v => { const x = 8, y = 9; return approx(4*x - 3*y, 5) && approx(2*x + y, 25) && approx(v, x*y); }'
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }

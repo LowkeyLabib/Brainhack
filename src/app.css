@@ -1,0 +1,217 @@
+/* Design tokens. Light by default, dark via OS preference or the theme setting. */
+:root {
+	--bg: #f6f4ff;
+	--surface: #ffffff;
+	--surface-2: #efebff;
+	--text: #17132b;
+	--text-dim: #5d5878;
+	--border: #e0dbf5;
+	--primary: #5b3df5;
+	--primary-strong: #4527e0;
+	--on-primary: #ffffff;
+	--accent: #c6f432;
+	--on-accent: #1d2400;
+	--good: #12855a;
+	--good-bg: #e3f7ee;
+	--bad: #d0204a;
+	--bad-bg: #fde8ee;
+	--warn: #b45309;
+	--warn-bg: #fff4dd;
+	--gold: #e5a50a;
+	--silver: #8f99a8;
+	--bronze: #b8743b;
+	--shadow: 0 1px 2px rgb(23 19 43 / 0.06), 0 4px 16px rgb(23 19 43 / 0.06);
+	--radius: 16px;
+	--radius-sm: 10px;
+	--gutter: 16px;
+	--max: 640px;
+	--font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	--mono: ui-monospace, 'SF Mono', Consolas, monospace;
+	color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) {
+		--bg: #0f0d1a;
+		--surface: #1a1730;
+		--surface-2: #242046;
+		--text: #f1eeff;
+		--text-dim: #a9a3c8;
+		--border: #332e5c;
+		--primary: #8b74ff;
+		--primary-strong: #a593ff;
+		--on-primary: #0f0d1a;
+		--good: #3ddc97;
+		--good-bg: #12392b;
+		--bad: #ff6b8b;
+		--bad-bg: #43172a;
+		--warn: #fbbf24;
+		--warn-bg: #3a2b0c;
+		--shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+		color-scheme: dark;
+	}
+}
+:root[data-theme='dark'] {
+	--bg: #0f0d1a;
+	--surface: #1a1730;
+	--surface-2: #242046;
+	--text: #f1eeff;
+	--text-dim: #a9a3c8;
+	--border: #332e5c;
+	--primary: #8b74ff;
+	--primary-strong: #a593ff;
+	--on-primary: #0f0d1a;
+	--good: #3ddc97;
+	--good-bg: #12392b;
+	--bad: #ff6b8b;
+	--bad-bg: #43172a;
+	--warn: #fbbf24;
+	--warn-bg: #3a2b0c;
+	--shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+	color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: var(--font);
+	font-size: 17px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+	line-height: 1.2;
+	margin: 0;
+}
+
+a {
+	color: var(--primary);
+}
+
+button {
+	font: inherit;
+	color: inherit;
+}
+
+:focus-visible {
+	outline: 3px solid var(--primary);
+	outline-offset: 2px;
+}
+
+.wrap {
+	max-width: var(--max);
+	margin: 0 auto;
+	padding: 0 var(--gutter);
+}
+
+.card {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 48px;
+	padding: 0 20px;
+	border-radius: 999px;
+	border: 2px solid transparent;
+	font-weight: 700;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		transform 0.08s ease,
+		background 0.15s ease;
+}
+.btn:active:not(:disabled) {
+	transform: scale(0.97);
+}
+.btn:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+.btn-primary {
+	background: var(--primary);
+	color: var(--on-primary);
+}
+.btn-primary:hover:not(:disabled) {
+	background: var(--primary-strong);
+}
+.btn-accent {
+	background: var(--accent);
+	color: var(--on-accent);
+}
+.btn-ghost {
+	background: transparent;
+	border-color: var(--border);
+	color: var(--text);
+}
+.btn-block {
+	width: 100%;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.dim {
+	color: var(--text-dim);
+}
+
+/* Rich content rendered at build time */
+.rich p {
+	margin: 0 0 0.75em;
+}
+.rich p:last-child {
+	margin-bottom: 0;
+}
+.rich .blank {
+	display: inline-block;
+	width: 4.5em;
+	border-bottom: 2px solid currentColor;
+	vertical-align: -0.15em;
+}
+.katex {
+	font-size: 1.08em;
+}
+.katex-display {
+	margin: 0.5em 0;
+	overflow-x: auto;
+	overflow-y: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

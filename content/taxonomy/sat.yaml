@@ -1,0 +1,67 @@
+# SAT skill map, based on the digital SAT's published content domains.
+# Each domain is a "world" in the app; each skill is a node on that world's map.
+exam: sat
+name: SAT
+disclaimer: "SAT is a trademark of College Board, which is not affiliated with Brainhack."
+sections:
+  - id: math
+    name: Math
+    secPerQuestion: 95
+    domains:
+      - id: algebra
+        name: Algebra
+        blurb: Linear equations, functions, systems and inequalities.
+        skills:
+          - { id: linear-equations-one-var, name: Linear equations }
+          - { id: linear-functions, name: Linear functions }
+          - { id: linear-equations-two-var, name: Two-variable equations }
+          - { id: systems-linear-equations, name: Systems of equations }
+          - { id: linear-inequalities, name: Linear inequalities }
+      - id: advanced-math
+        name: Advanced Math
+        blurb: Equivalent expressions, quadratics, exponentials and nonlinear equations.
+        skills:
+          - { id: equivalent-expressions, name: Equivalent expressions }
+          - { id: nonlinear-equations, name: Nonlinear equations }
+          - { id: quadratic-functions, name: Quadratic functions }
+          - { id: exponential-functions, name: Exponential functions }
+      - id: problem-solving-data
+        name: Problem Solving & Data
+        blurb: Ratios, percentages, statistics and probability.
+        skills:
+          - { id: ratios-rates-units, name: "Ratios, rates and units" }
+          - { id: percentages, name: Percentages }
+          - { id: one-variable-data, name: One-variable data }
+          - { id: two-variable-data, name: Scatterplots and models }
+          - { id: probability, name: Probability }
+          - { id: sample-inference, name: Samples and margin of error }
+          - { id: study-design, name: Studies and experiments }
+      - id: geometry-trig
+        name: Geometry & Trig
+        blurb: Area and volume, angles, triangles, trigonometry and circles.
+        skills:
+          - { id: area-volume, name: Area and volume }
+          - { id: lines-angles-triangles, name: "Lines, angles and triangles" }
+          - { id: right-triangles-trig, name: Right triangles and trig }
+          - { id: circles, name: Circles }
+  - id: rw
+    name: Reading & Writing
+    secPerQuestion: 71
+    domains:
+      - id: conventions
+        name: Grammar & Punctuation
+        blurb: Standard English conventions, the fastest points on the test.
+        skills:
+          - { id: subject-verb-agreement, name: Subject–verb agreement }
+          - { id: pronoun-agreement, name: Pronoun agreement }
+          - { id: verb-tense-form, name: Verb tense and form }
+          - { id: plurals-possessives, name: Plurals and possessives }
+          - { id: modifier-placement, name: Modifier placement }
+          - { id: sentence-boundaries, name: Sentence boundaries }
+          - { id: semicolons-colons, name: Semicolons and colons }
+          - { id: comma-usage, name: Commas }
+      - id: vocabulary
+        name: Words in Context
+        blurb: "Pick the precise word: vocab that actually shows up."
+        skills:
+          - { id: words-in-context, name: Words in context }

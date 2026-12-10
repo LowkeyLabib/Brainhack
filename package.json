@@ -1,0 +1,39 @@
+{
+  "name": "brainhack",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Free, game-like exam prep. Static site, progress saved in the browser.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "imports": {
+    "#lib": "./src/lib",
+    "#lib/*": "./src/lib/*"
+  },
+  "scripts": {
+    "prepare": "svelte-kit sync || echo ''",
+    "content": "node scripts/build-content.ts",
+    "dev": "npm run content && vite dev",
+    "build": "npm run content && vite build",
+    "preview": "vite preview",
+    "check": "npm run content && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.5.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/katex": "^0.16.8",
+    "@types/node": "^24.19.5",
+    "katex": "^0.19.1",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  }
+}

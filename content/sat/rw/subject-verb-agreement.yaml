@@ -1,0 +1,236 @@
+exam: sat
+section: rw
+domain: conventions
+skill: subject-verb-agreement
+items:
+  - id: sat-rw-con-sva-0001
+    rev: 1
+    difficulty: 1
+    timeSec: 45
+    format: mcq
+    passage: "The collection of rare maps at the city library ____ visitors from across the region every summer."
+    stem: "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    choices:
+      - { id: A, text: "attract" }
+      - { id: B, text: "attracts" }
+      - { id: C, text: "are attracting" }
+      - { id: D, text: "have attracted" }
+    answer: B
+    shortcut:
+      technique: subject-finder
+      trick: 'Cross out "of rare maps at the city library". The subject is "collection".'
+      steps:
+        - "The collection ... ____ visitors"
+        - "One collection → attracts"
+      trap: '"Attract" agrees with "maps", but "maps" sits inside a prepositional phrase.'
+      trapChoice: A
+    distractors:
+      A: 'Agrees with "maps" instead of "collection".'
+      C: "Plural verb."
+      D: "Plural verb."
+    explanation: |-
+      The subject is the singular noun "collection"; "of rare maps at the city library" only describes it. A singular subject needs the singular verb "attracts".
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }
+
+  - id: sat-rw-con-sva-0002
+    rev: 1
+    difficulty: 2
+    timeSec: 50
+    format: mcq
+    passage: "Each of the volunteers who signed up for the coastal cleanup ____ a pair of gloves and a trash grabber at the check-in table."
+    stem: "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    choices:
+      - { id: A, text: "receive" }
+      - { id: B, text: "were receiving" }
+      - { id: C, text: "receives" }
+      - { id: D, text: "have received" }
+    answer: C
+    shortcut:
+      technique: each-is-singular
+      trick: '"Each" is the subject, and "each" is always singular.'
+      steps:
+        - "Each ... ____ a pair of gloves"
+        - "Each → receives"
+      trap: '"Receive" matches "volunteers", which is inside "of the volunteers".'
+      trapChoice: A
+    distractors:
+      A: 'Agrees with "volunteers".'
+      B: "Plural verb."
+      D: "Plural verb."
+    explanation: |-
+      The subject is "each", which is singular even when it is followed by "of the volunteers". The singular verb "receives" is correct.
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }
+
+  - id: sat-rw-con-sva-0003
+    rev: 1
+    difficulty: 2
+    timeSec: 50
+    format: mcq
+    passage: "Neither the coach nor the players ____ aware that the championship game had been moved to a later time because of the storm."
+    stem: "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    choices:
+      - { id: A, text: "was" }
+      - { id: B, text: "is" }
+      - { id: C, text: "were" }
+      - { id: D, text: "has been" }
+    answer: C
+    shortcut:
+      technique: closer-subject-rule
+      trick: 'With "neither ... nor", match the verb to the closer subject: "players".'
+      steps:
+        - "Closer subject: the players (plural)"
+        - "Players were"
+      trap: '"Was" agrees with "the coach", but "the coach" is the farther subject.'
+      trapChoice: A
+    distractors:
+      A: 'Agrees with "coach", the farther subject.'
+      B: "Singular, and in the wrong tense."
+      D: "Singular verb."
+    explanation: |-
+      When two subjects are joined by "neither ... nor", the verb agrees with the subject closer to it. "The players" is plural, so "were" is correct. The past tense also matches "had been moved".
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }
+
+  - id: sat-rw-con-sva-0004
+    rev: 1
+    difficulty: 3
+    timeSec: 55
+    format: mcq
+    passage: "Among the artifacts that divers recovered from the eighteenth-century shipwreck ____ a bronze navigational compass and two silver coins."
+    stem: "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    choices:
+      - { id: A, text: "was" }
+      - { id: B, text: "is" }
+      - { id: C, text: "were" }
+      - { id: D, text: "has been" }
+    answer: C
+    shortcut:
+      technique: flip-inverted
+      trick: 'Flip it: "A compass and two coins ____ among the artifacts."'
+      steps:
+        - "Subject: a compass AND two coins (plural)"
+        - "Compass and coins were"
+      trap: '"Was" sounds right after "shipwreck", but the subject comes after the verb.'
+      trapChoice: A
+    distractors:
+      A: "Treats the subject as singular."
+      B: "Singular, and in the wrong tense."
+      D: "Singular verb."
+    explanation: |-
+      In this inverted sentence the subject follows the verb: "a bronze navigational compass and two silver coins". Two things joined by "and" make a plural subject, so "were" is correct.
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }
+
+  - id: sat-rw-con-sva-0005
+    rev: 1
+    difficulty: 3
+    timeSec: 60
+    format: mcq
+    passage: "The findings of the research team, which spent three winters measuring ice thickness in Antarctica, ____ that the ice shelf is thinning faster than earlier models predicted."
+    stem: "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    choices:
+      - { id: A, text: "suggests" }
+      - { id: B, text: "suggest" }
+      - { id: C, text: "has suggested" }
+      - { id: D, text: "is suggesting" }
+    answer: B
+    shortcut:
+      technique: subject-finder
+      trick: 'Remove "of the research team" and the "which" clause. The subject is "findings".'
+      steps:
+        - "The findings ... ____ that"
+        - "Findings suggest"
+      trap: '"Suggests" agrees with "team", the noun right before the clause.'
+      trapChoice: A
+    distractors:
+      A: 'Agrees with "team".'
+      C: "Singular verb."
+      D: "Singular verb."
+    explanation: |-
+      The subject is the plural noun "findings". Both "of the research team" and the "which" clause just describe it. A plural subject takes "suggest".
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }
+
+  - id: sat-rw-con-sva-0006
+    rev: 1
+    difficulty: 3
+    timeSec: 55
+    format: mcq
+    passage: "The orchestra's principal cellist, along with two senior violinists, ____ every audition for new members of the string section."
+    stem: "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    choices:
+      - { id: A, text: "judge" }
+      - { id: B, text: "judges" }
+      - { id: C, text: "are judging" }
+      - { id: D, text: "have judged" }
+    answer: B
+    shortcut:
+      technique: along-with-is-not-and
+      trick: '"Along with two senior violinists" is extra information. The subject is still one cellist.'
+      steps:
+        - "The cellist ... ____ every audition"
+        - "Cellist judges"
+      trap: '"Judge" treats "along with" as if it meant "and".'
+      trapChoice: A
+    distractors:
+      A: 'Treats "along with" like "and".'
+      C: "Plural verb."
+      D: "Plural verb."
+    explanation: |-
+      Phrases like "along with", "as well as" and "together with" do not make a subject plural. The subject is the singular "cellist", so the verb is "judges".
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }
+
+  - id: sat-rw-con-sva-0007
+    rev: 1
+    difficulty: 4
+    timeSec: 55
+    format: mcq
+    passage: "The number of bee species documented in the valley ____ risen sharply since researchers began using motion-triggered cameras."
+    stem: "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    choices:
+      - { id: A, text: "have" }
+      - { id: B, text: "has" }
+      - { id: C, text: "were" }
+      - { id: D, text: "are" }
+    answer: B
+    shortcut:
+      technique: number-vs-a-number
+      trick: '"The number of" is one number, so it is singular.'
+      steps:
+        - "The number ... ____ risen"
+        - "Number has"
+      trap: '"Have" agrees with "species", which is inside "of bee species".'
+      trapChoice: A
+    distractors:
+      A: 'Agrees with "species".'
+      C: 'Plural, and "were risen" is not standard.'
+      D: 'Plural, and "are risen" is not standard.'
+    explanation: |-
+      The subject is "the number", a single quantity, so it takes the singular "has". (Compare: "A number of species have arrived", where "a number of" means "several" and is plural.)
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }
+
+  - id: sat-rw-con-sva-0008
+    rev: 1
+    difficulty: 4
+    timeSec: 60
+    format: mcq
+    passage: "What the museum's curators value most in a donated painting ____ not its price but the story of how it was made and who has owned it."
+    stem: "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    choices:
+      - { id: A, text: "are" }
+      - { id: B, text: "were" }
+      - { id: C, text: "is" }
+      - { id: D, text: "have been" }
+    answer: C
+    shortcut:
+      technique: clause-subject-singular
+      trick: 'The whole clause "What the curators value most" is the subject, and a clause counts as one thing.'
+      steps:
+        - "[What the curators value most] ____ not its price"
+        - "One clause → is"
+      trap: '"Are" agrees with "curators", but they are inside the subject clause, not the subject itself.'
+      trapChoice: A
+    distractors:
+      A: 'Agrees with "curators".'
+      B: "Plural, and in the wrong tense."
+      D: "Plural verb."
+    explanation: |-
+      The subject is the noun clause "What the museum's curators value most in a donated painting". A clause used as a subject is singular, so the verb is "is". The present tense matches "value".
+    meta: { author: 'ai:claude-opus-5-5', status: ai-verified, reviewedBy: null }

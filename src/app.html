@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="description" content="Brainhack: free, game-like SAT prep. Short rounds, shortcut tricks, spaced review." />
+		<meta name="theme-color" content="#5b3df5" />
+		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
+		<script>
+			// Apply the saved theme before first paint to avoid a flash.
+			try {
+				var p = JSON.parse(localStorage.getItem('bh:v1') || 'null');
+				var t = p && p.settings && p.settings.theme;
+				if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+			} catch (e) {}
+		</script>
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>
