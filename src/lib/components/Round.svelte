@@ -38,6 +38,7 @@
 	let levelBefore = $state(1);
 	let tierBefore = $state<Tier>('none');
 	let tierAfter = $state<Tier>('none');
+	let reported = $state<string | null>(null);
 
 	let shownAt = 0;
 	let elapsed = $state(0);
@@ -151,6 +152,22 @@
 			window.scrollTo({ top: 0 });
 			resultsEl?.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
 		});
+	}
+
+	/** Report: hide the question from this player for good; skip it if it hasn't been answered. */
+	function report() {
+		if (!item) return;
+		progress.hideItem(item.id);
+		if (phase === 'question') {
+			reported = null;
+			items.splice(idx, 1);
+			if (idx >= items.length) return finish();
+			showQuestion();
+			announce = 'Reported and skipped. You won’t see that question again.';
+		} else {
+			reported = item.id;
+			tick().then(() => feedbackBtn?.focus());
+		}
 	}
 
 	function onKey(e: KeyboardEvent) {
@@ -336,6 +353,13 @@
 					<button class="btn btn-primary btn-block" disabled={!canCheck} onclick={check}>Check</button>
 				</div>
 			{/if}
+			<div class="report-row">
+				{#if reported === item.id}
+					<p class="reported" role="status"><Icon name="check" size={15} stroke={3} /> Reported. You won’t see this question again.</p>
+				{:else}
+					<button class="report" onclick={report}><Icon name="flag" size={14} /> Report question</button>
+				{/if}
+			</div>
 		</main>
 	{:else}
 		<main class="wrap q"><p class="dim">Loading questions…</p></main>
@@ -391,7 +415,7 @@
 		animation: bh-pop 0.35s ease;
 	}
 	.segments .bad {
-		background: var(--bad);
+		background: repeating-linear-gradient(-45deg, var(--bad) 0 4px, color-mix(in srgb, var(--bad) 45%, transparent) 4px 7px);
 		animation: bh-pop 0.35s ease;
 	}
 	.combo {
@@ -560,7 +584,7 @@
 	}
 	.choice.correct .letter {
 		background: var(--good);
-		color: #06261a;
+		color: var(--on-good);
 	}
 	.choice.correct .mark {
 		color: var(--good);
@@ -573,7 +597,7 @@
 	}
 	.choice.wrong .letter {
 		background: var(--bad);
-		color: #fff;
+		color: var(--on-bad);
 	}
 	.choice.wrong .mark {
 		color: var(--bad);
@@ -653,11 +677,11 @@
 	}
 	.good .burst {
 		background: var(--good);
-		color: #06261a;
+		color: var(--on-good);
 	}
 	.bad .burst {
 		background: var(--bad);
-		color: #fff;
+		color: var(--on-bad);
 	}
 	.big {
 		flex: 1;
@@ -714,6 +738,32 @@
 	.got-it.waiting {
 		background: color-mix(in srgb, var(--accent) 35%, var(--surface-2));
 		cursor: wait;
+	}
+	.report-row {
+		display: flex;
+		justify-content: center;
+	}
+	.report,
+	.reported {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		min-height: 40px;
+		margin: 0;
+		padding: 0 10px;
+		font-size: 0.85rem;
+		font-weight: 600;
+		color: var(--text-dim);
+	}
+	.report {
+		background: none;
+		border: 0;
+		border-radius: 10px;
+		cursor: pointer;
+	}
+	.report:hover {
+		color: var(--text);
+		text-decoration: underline;
 	}
 	.done {
 		padding-top: 24px;

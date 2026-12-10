@@ -7,11 +7,12 @@
 		<meta name="theme-color" content="#0f0b24" />
 		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
 		<script>
-			// Apply the saved theme before first paint to avoid a flash.
+			// Apply the saved theme and motion setting before first paint to avoid a flash.
 			try {
 				var p = JSON.parse(localStorage.getItem('bh:v1') || 'null');
 				var t = p && p.settings && p.settings.theme;
 				if (t === 'light' || t === 'dark' || t === 'system') document.documentElement.dataset.theme = t;
+				if (p && p.settings && p.settings.reducedMotion === true) document.documentElement.dataset.motion = 'reduce';
 			} catch (e) {}
 		</script>
 		%sveltekit.head%

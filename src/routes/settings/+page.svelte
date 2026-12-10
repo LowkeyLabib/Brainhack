@@ -1,11 +1,96 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { tick } from 'svelte';
 	import TopBar from '#lib/components/TopBar.svelte';
 	import { catalog } from '#lib/content/load.ts';
+	import Icon from '#lib/components/Icon.svelte';
+	import { dayKey } from '#lib/engine/dates.ts';
+	import { levelFromXp } from '#lib/engine/levels.ts';
 	import { DAILY_GOALS, type DailyGoal } from '#lib/engine/streak.ts';
-	import { progress, type Theme, type TimerMode } from '#lib/state/progress.svelte.ts';
+	import {
+		cleanGoalScore,
+		GOAL_SCORE_MAX,
+		GOAL_SCORE_MIN,
+		parseImport,
+		progress,
+		type Progress,
+		type Theme,
+		type TimerMode
+	} from '#lib/state/progress.svelte.ts';
 
 	let confirmReset = $state(false);
+
+	// Export / import
+	let fileInput = $state<HTMLInputElement>();
+	let pending = $state<{ progress: Progress; extra: Record<string, string>; name: string } | null>(null);
+	let importError = $state('');
+	let status = $state('');
+	let confirmBtn = $state<HTMLButtonElement>();
+	let importBtn = $state<HTMLButtonElement>();
+
+	function summary(p: Progress) {
+		const skills = Object.values(p.skills).filter((s) => s.attempts > 0).length;
+		return [
+			`Level ${levelFromXp(p.xp)}`,
+			`${p.xp.toLocaleString()} XP`,
+			`${p.streak.count}-day streak`,
+			`${skills} skill${skills === 1 ? '' : 's'} practised`,
+			`${p.cards.length} card${p.cards.length === 1 ? '' : 's'}`
+		].join(' · ');
+	}
+
+	function exportProgress() {
+		const blob = new Blob([JSON.stringify(progress.exportFile(), null, 2)], { type: 'application/json' });
+		const url = URL.createObjectURL(blob);
+		const a = document.createElement('a');
+		a.href = url;
+		a.download = `brainhack-progress-${dayKey()}.json`;
+		document.body.append(a);
+		a.click();
+		a.remove();
+		setTimeout(() => URL.revokeObjectURL(url), 1000);
+		status = 'Progress file downloaded.';
+	}
+
+	async function pickFile(e: Event) {
+		const input = e.currentTarget as HTMLInputElement;
+		const file = input.files?.[0];
+		input.value = '';
+		importError = '';
+		status = '';
+		if (!file) return;
+		if (file.size > 5_000_000) {
+			importError = 'That file is too big to be a Brainhack progress export.';
+			return;
+		}
+		const r = parseImport(await file.text());
+		if (!r.ok) {
+			importError = r.error;
+			return;
+		}
+		pending = { progress: r.progress, extra: r.extra, name: file.name };
+		await tick();
+		confirmBtn?.focus();
+	}
+
+	function applyImport() {
+		if (!pending) return;
+		progress.replaceWith(pending.progress, pending.extra);
+		pending = null;
+		status = 'Progress imported. Welcome back!';
+		importBtn?.focus();
+	}
+
+	// Test date & goal score
+	let scoreDraft = $state('');
+	$effect(() => {
+		scoreDraft = progress.data.profile.goalScore?.toString() ?? '';
+	});
+	function saveScore() {
+		const n = cleanGoalScore(scoreDraft.trim() === '' ? NaN : Number(scoreDraft));
+		progress.setProfile({ goalScore: n });
+		scoreDraft = n?.toString() ?? '';
+	}
 
 	const goalLabels: Record<DailyGoal, string> = { 50: 'Casual', 100: 'Regular', 200: 'Serious' };
 </script>
@@ -57,6 +142,34 @@
 	</section>
 
 	<section class="card group">
+		<h2>Your test</h2>
+		<div class="fields">
+			<label class="field">
+				<span>Test date</span>
+				<input
+					type="date"
+					value={progress.data.profile.testDate ?? ''}
+					onchange={(e) => progress.setProfile({ testDate: e.currentTarget.value || null })}
+				/>
+			</label>
+			<label class="field">
+				<span>Goal score <span class="dim small">({GOAL_SCORE_MIN}–{GOAL_SCORE_MAX})</span></span>
+				<input
+					type="number"
+					inputmode="numeric"
+					min={GOAL_SCORE_MIN}
+					max={GOAL_SCORE_MAX}
+					step="10"
+					placeholder="Not set"
+					bind:value={scoreDraft}
+					onchange={saveScore}
+				/>
+			</label>
+		</div>
+		<p class="dim small">Leave either blank if you haven’t decided yet.</p>
+	</section>
+
+	<section class="card group">
 		<fieldset>
 			<legend>Theme</legend>
 			{#each [['dark', 'Neon (dark)'], ['light', 'Daylight'], ['system', 'Match device']] as [value, label] (value)}
@@ -75,10 +188,78 @@
 	</section>
 
 	<section class="card group">
+		<h2>Motion</h2>
+		<label class="opt toggle">
+			<input
+				type="checkbox"
+				role="switch"
+				checked={progress.data.settings.reducedMotion}
+				onchange={(e) => progress.setSetting('reducedMotion', e.currentTarget.checked)}
+			/>
+			<span
+				><strong>Reduce motion</strong><span class="dim small"
+					>Turns off bounces, shakes and confetti, even if your device doesn’t ask for it.</span
+				></span
+			>
+		</label>
+	</section>
+
+	<section class="card group">
 		<h2>Your progress</h2>
 		<p class="dim small">
-			Saved in this browser only. Clearing site data or using a private window starts you from scratch.
+			Saved in this browser only. Clearing site data or using a private window starts you from scratch, so download a
+			backup now and then. A backup also moves your progress to another device.
 		</p>
+		<div class="row">
+			<button class="btn btn-primary" onclick={exportProgress}><Icon name="download" size={18} /> Download backup</button>
+			<button class="btn btn-ghost" bind:this={importBtn} onclick={() => fileInput?.click()}
+				><Icon name="upload" size={18} /> Import backup…</button
+			>
+			<input
+				bind:this={fileInput}
+				class="sr-only"
+				type="file"
+				accept="application/json,.json"
+				tabindex="-1"
+				aria-hidden="true"
+				onchange={pickFile}
+			/>
+		</div>
+		{#if importError}<p class="msg bad" role="alert"><Icon name="warn" size={16} /> {importError}</p>{/if}
+		{#if pending}
+			<div class="confirm" role="group" aria-labelledby="import-title">
+				<p id="import-title"><strong>Replace your progress with “{pending.name}”?</strong></p>
+				<dl>
+					<dt>Now</dt>
+					<dd>{summary(progress.data)}</dd>
+					<dt>From file</dt>
+					<dd>{summary(pending.progress)}</dd>
+				</dl>
+				<p class="small">
+					Everything in this browser (XP, streak, mastery, review history, cards, reported questions and settings) is
+					replaced by the file. This can’t be undone, so download a backup first if you might want it back.
+				</p>
+				<div class="row">
+					<button
+						class="btn btn-ghost"
+						onclick={() => {
+							pending = null;
+							importBtn?.focus();
+						}}>Cancel</button
+					>
+					<button class="btn btn-accent" bind:this={confirmBtn} onclick={applyImport}>Replace progress</button>
+				</div>
+			</div>
+		{/if}
+		<p class="sr-only" role="status">{status}</p>
+		{#if status}<p class="msg good" aria-hidden="true"><Icon name="check" size={16} stroke={3} /> {status}</p>{/if}
+		{#if progress.data.hidden.length}
+			<p class="small">
+				You’ve reported {progress.data.hidden.length} question{progress.data.hidden.length === 1 ? '' : 's'}, so
+				{progress.data.hidden.length === 1 ? 'it’s' : 'they’re'} left out of your rounds.
+				<button class="linkish" onclick={() => progress.unhideAll()}>Bring them back</button>
+			</p>
+		{/if}
 		{#if confirmReset}
 			<p><strong>Erase all XP, streaks, mastery and review history?</strong> This can't be undone.</p>
 			<div class="row">
@@ -96,7 +277,7 @@
 		{/if}
 	</section>
 
-	<p class="dim small about">{catalog.exams[0]?.disclaimer} Questions are original and checked automatically: each one is solved blind by AI and must match its answer key. Spot a mistake? A report button is coming soon.</p>
+	<p class="dim small about">{catalog.exams[0]?.disclaimer} Questions are original and checked automatically: each one is solved blind by AI and must match its answer key. Spot a mistake? Tap “Report question” under it and it won’t come up for you again. Reports stay on your device.</p>
 </main>
 
 <style>
@@ -173,10 +354,87 @@
 		gap: 10px;
 		flex-wrap: wrap;
 	}
+	.fields {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+		gap: 12px;
+	}
+	.field {
+		display: grid;
+		gap: 6px;
+		font-weight: 700;
+	}
+	.field input {
+		font: inherit;
+		font-weight: 700;
+		min-height: 48px;
+		padding: 6px 12px;
+		border-radius: var(--radius-sm);
+		border: 2px solid var(--border);
+		background: var(--bg);
+		color: var(--text);
+		width: 100%;
+	}
+	.field input:focus-visible {
+		border-color: var(--primary);
+		outline-offset: 2px;
+	}
+	.group > p {
+		margin: 8px 0 0;
+	}
+	.group > h2 + p {
+		margin: 0 0 12px;
+	}
+	.msg {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-weight: 700;
+	}
+	.msg.bad {
+		color: var(--bad);
+	}
+	.msg.good {
+		color: var(--good);
+	}
+	.confirm {
+		margin-top: 12px;
+		padding: 14px;
+		border-radius: var(--radius-sm);
+		border: 2px solid var(--warn);
+		background: var(--warn-bg);
+		animation: bh-rise 0.3s ease;
+	}
+	.confirm p {
+		margin: 0 0 8px;
+	}
+	dl {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 4px 12px;
+		margin: 0 0 10px;
+		font-size: 0.92rem;
+	}
+	dt {
+		font-weight: 800;
+	}
+	dd {
+		margin: 0;
+	}
+	.linkish {
+		background: none;
+		border: 0;
+		padding: 0;
+		color: var(--primary-soft);
+		font-weight: 700;
+		text-decoration: underline;
+		cursor: pointer;
+		min-height: 32px;
+	}
 	.danger {
 		--edge: #a8203d;
 		background: var(--bad);
-		color: #fff;
+		color: var(--on-bad);
 	}
 	.about {
 		margin: 0;

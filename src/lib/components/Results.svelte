@@ -17,6 +17,7 @@
 	import { catalog } from '#lib/content/load.ts';
 	import type { SkillInfo, WorldInfo } from '#lib/content/types.ts';
 	import { stars, TIER_LABEL, type Tier } from '#lib/engine/rating.ts';
+	import { progress } from '#lib/state/progress.svelte.ts';
 
 	let {
 		world,
@@ -57,7 +58,8 @@
 	// XP counts up once the screen appears.
 	const shown = new Tween(0, { duration: 900, easing: cubicOut });
 	onMount(() => {
-		shown.set(xp, { duration: prefersReducedMotion.current ? 0 : 900, delay: prefersReducedMotion.current ? 0 : 350 });
+		const still = prefersReducedMotion.current || progress.data.settings.reducedMotion;
+		shown.set(xp, { duration: still ? 0 : 900, delay: still ? 0 : 350 });
 	});
 
 	const CONFETTI = Array.from({ length: 26 }, (_, k) => ({

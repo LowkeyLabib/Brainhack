@@ -13,6 +13,9 @@
 		arrow: { stroke: 'M5 12h14M13 6l6 6-6 6' },
 		shield: { stroke: 'M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z' },
 		refresh: { stroke: 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5' },
+		download: { stroke: 'M12 4v11M7 10l5 5 5-5M5 20h14' },
+		upload: { stroke: 'M12 15V4M7 9l5-5 5 5M5 20h14' },
+		flag: { stroke: 'M5 21V4M5 4h11l-2 4 2 4H5' },
 		cards: { stroke: 'M4 3h13v17H4zM8 7h5M8 11h5M20 7v15H8' },
 		gear: {
 			stroke:
