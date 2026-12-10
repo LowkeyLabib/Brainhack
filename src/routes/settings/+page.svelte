@@ -96,7 +96,7 @@
 		{/if}
 	</section>
 
-	<p class="dim small about">{catalog.exams[0]?.disclaimer} Questions are original and checked by AI and by people; spot a mistake? A report button is coming soon.</p>
+	<p class="dim small about">{catalog.exams[0]?.disclaimer} Questions are original and checked automatically: each one is solved blind by AI and must match its answer key. Spot a mistake? A report button is coming soon.</p>
 </main>
 
 <style>

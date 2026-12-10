@@ -2,7 +2,7 @@
 
 A free, game-like exam prep website. Short timed rounds grouped into worlds, a Shortcut card on every miss, spaced repetition for weak spots, and a game layer (XP, streaks, levels, combos, bosses, skill map). It keeps examveda-level depth but plays like a game.
 
-**Status:** plan approved. Nothing gets built until the owner says "start development".
+**Status:** in development. Everything runs on its own: no step anywhere waits for a person to review, approve or edit content.
 
 ## Constraints
 
@@ -282,17 +282,12 @@ WORLD MAP                       RESULTS                        SKILL MAP
    - KaTeX compiles.
 4. **Blind solve, run twice.** A fresh call gets the question without the key, shortcut or trap and must arrive at the key. If keys from another AI provider are available, one of the two solves uses that model for extra independence.
 5. **Critic.** A rubric review returns a structured verdict. A failing question gets up to 2 revision attempts and is otherwise rejected.
-6. **Owner review.** A dev-only page at `/dev/review`, left out of the production build, with keyboard shortcuts to approve, edit or reject. It holds:
-   - the flagged questions,
-   - a random 10% sample of the ones that passed,
-   - every boss question.
+6. **Auto-publish, no human step.** A question that passes every check above is published automatically. One that still fails after its revisions is rejected automatically and never shown. Boss questions need a third blind solve that also agrees with the key. Nothing is queued for a person.
+7. **After launch.** The "Report question" button removes that question from the player's own rotation straight away. Nobody reads reports by hand.
 
-   The estimate is about 150–200 questions in total.
-7. **After launch.** The "Report question" button opens a pre-filled GitHub issue. A question is retired when it gets 2 or more valid reports.
+**Cost estimate:** roughly $60–120 for about 600 items at Opus 5.5 batch pricing. A 20-item pilot runs first to measure the real cost. The pipeline enforces a hard spending cap from its config and stops by itself when it reaches it.
 
-**Cost estimate:** roughly $60–120 for about 600 items at Opus 5.5 batch pricing. A 20-item pilot runs first to measure the real cost, and only with the owner's OK.
-
-### Review checklist (applied by the critic and the owner)
+### Quality checklist (applied automatically by the critic)
 
 - [ ] The key is correct and exactly one answer can be defended.
 - [ ] Each distractor matches a real, common mistake.
@@ -362,7 +357,7 @@ Each milestone ends when its listed things work.
 
 ## Defaults (change any of these)
 
-- Questions are published once AI-verified, with the owner reviewing a sample rather than every one.
+- Questions are published automatically once they pass every AI check. There is no human review step, not even a sample.
 - No hearts outside boss rounds.
 - English only.
 - Leitner boxes for review in v1; FSRS in v2.
