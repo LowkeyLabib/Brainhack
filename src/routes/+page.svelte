@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import TopBar from '#lib/components/TopBar.svelte';
+	import Icon from '#lib/components/Icon.svelte';
 	import Stars from '#lib/components/Stars.svelte';
 	import { catalog, findWorld } from '#lib/content/load.ts';
 	import { stars, tier } from '#lib/engine/rating.ts';
@@ -8,7 +9,18 @@
 
 	const exam = catalog.exams[0]!;
 
+	const GLYPHS: Record<string, string> = {
+		algebra: 'x²',
+		'advanced-math': 'f(x)',
+		'problem-solving-data': '%',
+		'geometry-trig': 'π',
+		conventions: 'Aa',
+		vocabulary: 'Ww'
+	};
+	const glyph = (domain: string, name: string) => GLYPHS[domain] ?? name.slice(0, 2);
+
 	const goalPct = $derived(Math.min(1, progress.dailyXp / progress.data.dailyGoal));
+	const toGo = $derived(Math.max(0, progress.data.dailyGoal - progress.dailyXp));
 
 	const next = $derived.by(() => {
 		const lp = progress.data.lastPlayed;
@@ -23,6 +35,7 @@
 		}
 		return null;
 	});
+	const nextStars = $derived(next ? stars(tier(progress.skill(next.world.exam, next.skill.id))) : 0);
 
 	function worldStars(worldId: string) {
 		const w = findWorld(worldId)!;
@@ -33,10 +46,10 @@
 	}
 
 	const sections = $derived(
-		[...new Set(exam.worlds.map((w) => w.sectionName))].map((name) => ({
-			name,
-			worlds: exam.worlds.filter((w) => w.sectionName === name)
-		}))
+		[...new Set(exam.worlds.map((w) => w.sectionName))].map((name) => {
+			const worlds = exam.worlds.filter((w) => w.sectionName === name);
+			return { name, worlds, open: worlds.filter((w) => w.itemCount > 0).length };
+		})
 	);
 </script>
 
@@ -50,7 +63,7 @@
 	<section class="card goal" aria-label="Daily goal">
 		<div class="goal-row">
 			<strong>Daily goal</strong>
-			<span class="dim">{progress.dailyXp} / {progress.data.dailyGoal} XP</span>
+			<span class="goal-num">{progress.dailyXp} / {progress.data.dailyGoal} XP</span>
 		</div>
 		<div
 			class="bar"
@@ -60,46 +73,54 @@
 			aria-valuemax={progress.data.dailyGoal}
 			aria-valuenow={progress.dailyXp}
 		>
-			<span style:width="{goalPct * 100}%"></span>
+			<span class="shine" style:width="{Math.max(goalPct, 0.03) * 100}%"></span>
 		</div>
-		{#if progress.goalMetToday}
-			<p class="met">Goal met. Your streak is safe today. 🔥</p>
-		{/if}
+		<p class="goal-note">
+			{#if progress.goalMetToday}
+				<Icon name="flame" size={15} /> Goal met. Your {progress.streak.count}-day streak is safe today.
+			{:else if progress.streak.count > 0}
+				{toGo} XP more keeps your {progress.streak.count}-day streak alive.
+			{:else}
+				Hit {progress.data.dailyGoal} XP today to start a streak.
+			{/if}
+		</p>
 	</section>
 
 	{#if next}
-		<a class="card hero" href={resolve('/play/[world]/[skill]', { world: next.world.id, skill: next.skill.id })}>
-			<div>
-				<span class="eyebrow">{next.label}</span>
-				<h1>{next.skill.name}</h1>
-				<span class="dim">{next.world.sectionName} · {next.world.name}</span>
-			</div>
-			<span class="play" aria-hidden="true">
-				<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+		<a class="hero" href={resolve('/play/[world]/[skill]', { world: next.world.id, skill: next.skill.id })}>
+			<span class="hero-bolt" aria-hidden="true"><Icon name="bolt" size={110} /></span>
+			<span class="eyebrow">{next.label}</span>
+			<h1>{next.skill.name}</h1>
+			<span class="hero-meta">
+				{next.world.name} · <Stars count={nextStars} size={15} /> · {next.skill.itemCount} questions
 			</span>
+			<span class="play"><Icon name="play" size={16} /> Play round</span>
 		</a>
 	{/if}
 
 	{#each sections as section (section.name)}
-		<h2 class="section-title">{exam.name} {section.name}</h2>
+		<div class="section-head">
+			<h2>{exam.name} {section.name}</h2>
+			<span class="dim small">{section.open} of {section.worlds.length} open</span>
+		</div>
 		<ul class="worlds">
 			{#each section.worlds as w (w.id)}
 				{@const ws = worldStars(w.id)}
 				<li>
-					<a class="card world" class:soon={w.itemCount === 0} href={resolve('/world/[world]', { world: w.id })}>
-						<div>
-							<h3>{w.name}</h3>
-							<p class="dim">{w.blurb}</p>
-						</div>
-						<div class="meta">
-							{#if w.itemCount === 0}
-								<span class="tag">Coming soon</span>
-							{:else}
-								<span class="dim small">{ws.earned}/{ws.max} ★</span>
-								<span class="dim small">{w.itemCount} questions</span>
-							{/if}
-						</div>
-					</a>
+					{#if w.itemCount === 0}
+						<a class="world soon" href={resolve('/world/[world]', { world: w.id })}>
+							<span class="glyph locked"><Icon name="lock" size={18} stroke={2} /></span>
+							<strong>{w.name}</strong>
+							<span class="small">Coming soon</span>
+						</a>
+					{:else}
+						<a class="world" href={resolve('/world/[world]', { world: w.id })}>
+							<span class="glyph">{glyph(w.domain, w.name)}</span>
+							<strong>{w.name}</strong>
+							<span class="mini-bar"><span style:width="{ws.max ? (ws.earned / ws.max) * 100 : 0}%"></span></span>
+							<span class="small dim">{ws.earned}/{ws.max} ★ · {w.itemCount} Qs</span>
+						</a>
+					{/if}
 				</li>
 			{/each}
 		</ul>
@@ -107,8 +128,10 @@
 
 	<footer class="dim small foot">
 		<p>{exam.disclaimer}</p>
-		<p>Your progress is saved in this browser only.{#if !progress.storageOk}
-				<strong> Saving is blocked in this browser, so progress will be lost when you leave.</strong>{/if}</p>
+		<p>
+			Your progress is saved in this browser only.{#if !progress.storageOk}
+				<strong> Saving is blocked in this browser, so progress will be lost when you leave.</strong>{/if}
+		</p>
 	</footer>
 </main>
 
@@ -119,15 +142,22 @@
 		padding-bottom: 48px;
 	}
 	.goal {
-		padding: 16px;
+		padding: 14px 16px;
+		display: grid;
+		gap: 10px;
 	}
 	.goal-row {
 		display: flex;
 		justify-content: space-between;
-		margin-bottom: 8px;
+		align-items: baseline;
+	}
+	.goal-num {
+		font-weight: 800;
+		font-size: 0.95rem;
+		color: var(--accent-ink);
 	}
 	.bar {
-		height: 12px;
+		height: 14px;
 		border-radius: 999px;
 		background: var(--surface-2);
 		overflow: hidden;
@@ -135,107 +165,161 @@
 	.bar span {
 		display: block;
 		height: 100%;
-		background: linear-gradient(90deg, var(--primary), #b14dff);
 		border-radius: inherit;
-		transition: width 0.4s ease;
+		background-color: var(--accent);
+		transition: width 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 	}
-	.met {
-		margin: 8px 0 0;
-		color: var(--good);
-		font-weight: 600;
-	}
-	.hero {
+	.goal-note {
+		margin: 0;
+		font-size: 0.9rem;
+		color: var(--text-dim);
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		gap: 12px;
+		gap: 6px;
+	}
+	.goal-note :global(svg) {
+		color: var(--flame);
+	}
+
+	.hero {
+		position: relative;
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
 		padding: 20px;
-		background: linear-gradient(135deg, var(--primary), #8a3dff);
-		border: none;
+		border-radius: 24px;
+		background: var(--primary);
+		box-shadow: 0 6px 0 var(--primary-edge);
 		color: #fff;
 		text-decoration: none;
+		margin-bottom: 6px;
+		transition: transform 0.12s ease;
 	}
-	.hero .dim {
-		color: rgb(255 255 255 / 0.8);
+	.hero:hover {
+		transform: translateY(-2px);
 	}
-	.hero h1 {
-		font-size: 1.6rem;
-		margin: 2px 0 4px;
+	.hero-bolt {
+		position: absolute;
+		right: -14px;
+		top: -12px;
+		color: rgb(255 255 255 / 0.16);
+		animation: bh-float 3.4s ease-in-out infinite;
 	}
 	.eyebrow {
-		font-size: 0.8rem;
+		font-size: 0.75rem;
 		font-weight: 800;
+		letter-spacing: 0.14em;
 		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		color: var(--accent);
+		color: #e3dbff;
+	}
+	.hero h1 {
+		font-size: 2rem;
+		max-width: 80%;
+		margin: 2px 0;
+	}
+	.hero-meta {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		flex-wrap: wrap;
+		font-size: 0.92rem;
+		color: #e3dbff;
 	}
 	.play {
-		flex: none;
-		display: grid;
-		place-items: center;
-		width: 56px;
-		height: 56px;
-		border-radius: 50%;
+		margin-top: 12px;
+		align-self: flex-start;
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 12px 22px;
+		border-radius: 14px;
 		background: var(--accent);
+		color: var(--on-accent);
+		font-weight: 800;
+		box-shadow: 0 4px 0 var(--accent-edge);
+		animation: bh-ring 1.9s ease-out infinite;
 	}
-	.play svg {
-		width: 26px;
-		height: 26px;
-		fill: var(--on-accent);
+
+	.section-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		margin-top: 6px;
 	}
-	.section-title {
-		font-size: 1rem;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		color: var(--text-dim);
-		margin-top: 8px;
+	.section-head h2 {
+		font-size: 1.3rem;
 	}
 	.worlds {
 		list-style: none;
 		margin: 0;
 		padding: 0;
 		display: grid;
-		gap: 10px;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px;
 	}
 	.world {
-		display: flex;
-		justify-content: space-between;
-		gap: 12px;
-		padding: 14px 16px;
-		color: var(--text);
-		text-decoration: none;
-	}
-	.world:hover {
-		border-color: var(--primary);
-	}
-	.world.soon {
-		opacity: 0.6;
-	}
-	.world h3 {
-		font-size: 1.05rem;
-	}
-	.world p {
-		margin: 2px 0 0;
-		font-size: 0.9rem;
-	}
-	.meta {
+		height: 100%;
 		display: flex;
 		flex-direction: column;
-		align-items: flex-end;
-		justify-content: center;
-		flex: none;
-		text-align: right;
+		gap: 8px;
+		padding: 14px;
+		border-radius: 18px;
+		background: var(--surface);
+		border: 2px solid var(--border);
+		color: var(--text);
+		text-decoration: none;
+		transition:
+			transform 0.12s ease,
+			border-color 0.15s ease;
 	}
-	.small {
-		font-size: 0.85rem;
+	.world:not(.soon):hover {
+		transform: translateY(-3px);
+		border-color: var(--accent);
 	}
-	.tag {
-		font-size: 0.75rem;
-		font-weight: 700;
-		padding: 2px 8px;
-		border-radius: 999px;
+	.world strong {
+		font-size: 1.02rem;
+		line-height: 1.25;
+	}
+	.glyph {
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		border-radius: 12px;
+		background: var(--accent);
+		color: var(--on-accent);
+		font-family: var(--display);
+		font-weight: 800;
+		font-size: 1.05rem;
+	}
+	.world.soon {
+		background: transparent;
+		border-style: dashed;
+		color: var(--text-dim);
+	}
+	.world.soon strong {
+		color: var(--text);
+		opacity: 0.8;
+	}
+	.glyph.locked {
 		background: var(--surface-2);
 		color: var(--text-dim);
+	}
+	.mini-bar {
+		height: 6px;
+		border-radius: 999px;
+		background: var(--surface-2);
+		overflow: hidden;
+	}
+	.mini-bar span {
+		display: block;
+		height: 100%;
+		border-radius: inherit;
+		background: var(--accent);
+	}
+	.small {
+		font-size: 0.82rem;
 	}
 	.foot p {
 		margin: 4px 0;

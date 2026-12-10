@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from './Icon.svelte';
 	import type { QuestionItem, Technique } from '#lib/content/types.ts';
 
 	let {
@@ -15,23 +16,26 @@
 </script>
 
 <section class="shortcut" aria-labelledby="sc-title-{item.id}">
-	<p class="answer"><span class="dim">Answer</span> <strong class="rich">{@html answerHtml}</strong></p>
+	<header class="top">
+		<span class="badge-icon" aria-hidden="true"><Icon name="bolt" size={20} /></span>
+		<h3 id="sc-title-{item.id}">Shortcut{#if technique}: {technique.name}{/if}</h3>
+		{#if newCard}<span class="new">New card</span>{/if}
+	</header>
 
-	<div class="trick">
-		<h3 id="sc-title-{item.id}">
-			<span aria-hidden="true">⚡</span> Shortcut{#if technique}: {technique.name}{/if}
-			{#if newCard}<span class="new">New card!</span>{/if}
-		</h3>
-		<p class="rich">{@html item.shortcut.trickHtml}</p>
-		<ol class="steps">
-			{#each item.shortcut.stepsHtml as step, i (i)}
-				<li class="rich">{@html step}</li>
-			{/each}
-		</ol>
-	</div>
+	<p class="answer"><span>Answer</span> <strong class="rich">{@html answerHtml}</strong></p>
+
+	<div class="rich trick">{@html item.shortcut.trickHtml}</div>
+	<ol class="steps">
+		{#each item.shortcut.stepsHtml as step, i (i)}
+			<li><span class="n" aria-hidden="true">{i + 1}</span><span class="rich">{@html step}</span></li>
+		{/each}
+	</ol>
 
 	<div class="trap">
-		<h3><span aria-hidden="true">⚠</span> Trap{#if item.format === 'mcq' && item.shortcut.trapChoice}: choice {item.shortcut.trapChoice}{/if}</h3>
+		<h4>
+			<Icon name="warn" size={16} />
+			Trap{#if item.format === 'mcq' && item.shortcut.trapChoice}: choice {item.shortcut.trapChoice}{/if}
+		</h4>
 		<p class="rich">{@html item.shortcut.trapHtml}</p>
 	</div>
 
@@ -42,62 +46,123 @@
 </section>
 
 <style>
+	/* A collectible "trick card": cream paper in both themes. */
 	.shortcut {
+		--ink: #1a1438;
+		--ink-dim: #5d5878;
 		display: grid;
 		gap: 12px;
+		padding: 16px;
+		border-radius: 18px;
+		background: var(--paper);
+		color: var(--ink);
+		box-shadow: 0 5px 0 #d9c9a0;
+		animation: bh-rise 0.4s ease;
+	}
+	.top {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+	.badge-icon {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 36px;
+		height: 36px;
+		border-radius: 10px;
+		background: #6c47ff;
+		color: #c6f432;
+		transform: rotate(-6deg);
+	}
+	h3 {
+		flex: 1;
+		font-size: 1.15rem;
+		color: var(--ink);
+	}
+	.new {
+		flex: none;
+		font-size: 0.68rem;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		padding: 4px 9px;
+		border-radius: 999px;
+		background: #c6f432;
+		color: var(--ink);
+		animation: bh-pop 0.5s 0.2s ease both;
 	}
 	.answer {
 		margin: 0;
+		padding: 8px 12px;
+		border-radius: 10px;
+		background: rgb(26 20 56 / 0.06);
 	}
-	h3 {
-		font-size: 0.95rem;
-		margin-bottom: 4px;
+	.answer span {
+		font-size: 0.78rem;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--ink-dim);
+		margin-right: 4px;
+	}
+	.trick {
+		font-weight: 600;
+	}
+	.steps {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 8px;
+	}
+	.steps li {
+		display: flex;
+		gap: 10px;
+		align-items: baseline;
+	}
+	.n {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 24px;
+		height: 24px;
+		border-radius: 50%;
+		background: var(--ink);
+		color: var(--paper);
+		font-size: 0.8rem;
+		font-weight: 800;
+		transform: translateY(-1px);
+	}
+	.trap {
+		padding: 10px 12px;
+		border-radius: 12px;
+		background: #ffe2cc;
+		border: 2px dashed #e8621a;
+	}
+	h4 {
+		margin: 0 0 4px;
 		display: flex;
 		align-items: center;
 		gap: 6px;
-		flex-wrap: wrap;
+		font-size: 0.9rem;
+		color: #a24a06;
 	}
-	.trick,
-	.trap {
-		border-radius: var(--radius-sm);
-		padding: 12px 14px;
-	}
-	.trick {
-		background: var(--surface-2);
-		border-left: 4px solid var(--primary);
-	}
-	.trick p,
 	.trap p {
 		margin: 0;
 	}
-	.trap {
-		background: var(--warn-bg);
-		border-left: 4px solid var(--warn);
-	}
-	.steps {
-		margin: 8px 0 0;
-		padding-left: 1.4em;
-	}
-	.steps li {
-		margin: 4px 0;
-	}
-	.new {
-		font-size: 0.72rem;
-		font-weight: 800;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
-		padding: 2px 8px;
-		border-radius: 999px;
-		background: var(--accent);
-		color: var(--on-accent);
-	}
 	details summary {
 		cursor: pointer;
-		font-weight: 600;
-		color: var(--primary);
+		font-weight: 700;
+		color: #4a2ce8;
 		min-height: 32px;
+		display: flex;
+		align-items: center;
 	}
 	.solution {
-		padding-top: 8px;
+		padding-top: 6px;
+	}
+	:focus-visible {
+		outline-color: #6c47ff;
 	}
 </style>

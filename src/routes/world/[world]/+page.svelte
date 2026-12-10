@@ -1,12 +1,61 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import TopBar from '#lib/components/TopBar.svelte';
+	import Icon from '#lib/components/Icon.svelte';
 	import Stars from '#lib/components/Stars.svelte';
 	import { masteryPct, stars, tier, TIER_LABEL } from '#lib/engine/rating.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 
 	let { data } = $props();
 	const world = $derived(data.world);
+
+	// The path winds between these horizontal positions (percent of the map width).
+	const XS = [24, 62, 76, 38];
+	const ROW = 124;
+	const BOSS_ROW = 190;
+
+	const nodes = $derived(
+		world.skills.map((s, i) => {
+			const st = progress.skill(world.exam, s.id);
+			const t = tier(st);
+			return {
+				skill: s,
+				i,
+				x: XS[i % XS.length]!,
+				y: i * ROW + ROW / 2,
+				open: s.itemCount > 0,
+				tier: t,
+				stars: stars(t),
+				mastery: st ? Math.round(masteryPct(st.rating) * 100) : null
+			};
+		})
+	);
+
+	// "You are here": the last skill played in this world, else the first open skill not yet at Gold.
+	const current = $derived.by(() => {
+		const lp = progress.data.lastPlayed;
+		const open = nodes.filter((n) => n.open);
+		if (lp?.world === world.id) {
+			const n = open.find((o) => o.skill.id === lp.skill);
+			if (n) return n.i;
+		}
+		return (open.find((n) => n.stars < 3) ?? open[0])?.i ?? -1;
+	});
+
+	const bossY = $derived(nodes.length * ROW + 56);
+	const height = $derived(nodes.length * ROW + BOSS_ROW);
+
+	function seg(ax: number, ay: number, bx: number, by: number) {
+		const my = (ay + by) / 2;
+		return `M${ax} ${ay} C${ax} ${my} ${bx} ${my} ${bx} ${by}`;
+	}
+	const segments = $derived([
+		...nodes.slice(1).map((n, k) => ({ d: seg(nodes[k]!.x, nodes[k]!.y, n.x, n.y), lit: n.i <= current || n.stars > 0 })),
+		...(nodes.length ? [{ d: seg(nodes.at(-1)!.x, nodes.at(-1)!.y, 50, bossY), lit: false }] : [])
+	]);
+
+	const earned = $derived(nodes.filter((n) => n.open).reduce((a, n) => a + n.stars, 0));
+	const maxStars = $derived(nodes.filter((n) => n.open).length * 3);
 </script>
 
 <svelte:head>
@@ -16,43 +65,71 @@
 <TopBar />
 
 <main class="wrap">
-	<nav class="crumbs dim"><a href={resolve('/')}>Home</a> › {world.sectionName}</nav>
-	<h1>{world.name}</h1>
-	<p class="dim blurb">{world.blurb}</p>
+	<a class="chip back" href={resolve('/')}><Icon name="back" size={16} /> Home</a>
 
-	<ol class="path">
-		{#each world.skills as s, i (s.id)}
-			{@const st = progress.skill(world.exam, s.id)}
-			{@const t = tier(st)}
-			<li class="node" class:soon={s.itemCount === 0} style:--offset={i % 2 ? '1' : '0'}>
-				{#if s.itemCount > 0}
-					<a class="card node-card" href={resolve('/play/[world]/[skill]', { world: world.id, skill: s.id })}>
-						<span class="badge tier-{t}" aria-hidden="true">{i + 1}</span>
-						<span class="info">
-							<strong>{s.name}</strong>
-							<span class="dim small">
-								{TIER_LABEL[t]}{#if st} · {Math.round(masteryPct(st.rating) * 100)}% mastery{/if} · {s.itemCount} questions
+	<header class="head">
+		<p class="eyebrow">{world.sectionName} world</p>
+		<h1>{world.name}</h1>
+		<p class="dim blurb">{world.blurb}</p>
+		{#if maxStars}
+			<p class="tally">
+				<span class="chip"><Icon name="star" size={15} class="gold" /> {earned} / {maxStars}</span>
+				<span class="chip">{world.itemCount} questions</span>
+			</p>
+		{/if}
+	</header>
+
+	<ol class="map" style:height="{height}px" aria-label="{world.name} skill path">
+		<svg class="trail" viewBox="0 0 100 {height}" preserveAspectRatio="none" aria-hidden="true">
+			{#each segments as s, k (k)}
+				<path d={s.d} class:lit={s.lit} vector-effect="non-scaling-stroke" />
+			{/each}
+		</svg>
+
+		{#each nodes as n (n.skill.id)}
+			{@const side = n.x < 50 ? 'right' : 'left'}
+			{@const here = n.i === current}
+			<li
+				class="stop {side}"
+				class:here
+				class:locked={!n.open}
+				style:top="{n.y}px"
+				style:--x="{n.x}%"
+				style:--d="{n.i * 70}ms"
+			>
+				{#if n.open}
+					<a href={resolve('/play/[world]/[skill]', { world: world.id, skill: n.skill.id })}>
+						<span class="node tier-{n.tier}">
+							{#if n.stars === 3}<Icon name="star" size={28} />{:else}{n.i + 1}{/if}
+						</span>
+						<span class="label">
+							{#if here}<span class="here-tag"><Icon name="play" size={11} /> Play</span>{/if}
+							<strong>{n.skill.name}</strong>
+							<span class="meta">
+								<Stars count={n.stars} size={14} />
+								{TIER_LABEL[n.tier]}{#if n.mastery !== null} · {n.mastery}%{/if}
 							</span>
 						</span>
-						<Stars count={stars(t)} />
 					</a>
 				{:else}
-					<div class="card node-card" aria-disabled="true">
-						<span class="badge" aria-hidden="true">{i + 1}</span>
-						<span class="info">
-							<strong>{s.name}</strong>
-							<span class="dim small">Coming soon</span>
+					<div aria-disabled="true">
+						<span class="node"><Icon name="lock" size={22} stroke={2} /></span>
+						<span class="label">
+							<strong>{n.skill.name}</strong>
+							<span class="meta">Coming soon</span>
 						</span>
 					</div>
 				{/if}
 			</li>
 		{/each}
-		<li class="node boss soon">
-			<div class="card node-card" aria-disabled="true">
-				<span class="badge" aria-hidden="true">👑</span>
-				<span class="info">
-					<strong>Boss round</strong>
-					<span class="dim small">Unlocks at Silver on 70% of this world's skills</span>
+
+		<li class="stop boss" style:top="{bossY}px" style:--x="50%" style:--d="{nodes.length * 70}ms">
+			<div aria-disabled="true">
+				<span class="node"><Icon name="shield" size={30} stroke={2} /></span>
+				<span class="label">
+					<span class="boss-tag">Boss</span>
+					<strong>{world.name} Gauntlet</strong>
+					<span class="meta">Unlocks at Silver on 70% of this world's skills</span>
 				</span>
 			</div>
 		</li>
@@ -61,84 +138,224 @@
 
 <style>
 	main {
-		padding-bottom: 48px;
+		padding-bottom: 32px;
 	}
-	.crumbs {
-		font-size: 0.9rem;
-		margin-bottom: 6px;
+	.back {
+		margin-bottom: 14px;
+		color: var(--text-dim);
 	}
-	.crumbs a {
-		color: inherit;
+	.back:hover {
+		color: var(--text);
+	}
+	.eyebrow {
+		margin: 0;
+		font-size: 0.75rem;
+		font-weight: 800;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--accent-ink);
 	}
 	h1 {
-		font-size: 1.8rem;
+		font-size: 2.3rem;
+		margin: 4px 0 6px;
 	}
 	.blurb {
-		margin: 4px 0 20px;
-	}
-	.path {
-		list-style: none;
 		margin: 0;
+	}
+	.tally {
+		display: flex;
+		gap: 8px;
+		margin: 14px 0 0;
+	}
+	.tally :global(.gold) {
+		color: var(--gold);
+	}
+
+	.map {
+		position: relative;
+		list-style: none;
+		margin: 18px 0 0;
 		padding: 0;
-		display: grid;
-		gap: 12px;
 	}
-	.node {
-		padding-left: calc(var(--offset, 0) * 24px);
-		transition: padding 0.2s;
+	.trail {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
 	}
-	.node-card {
+	.trail path {
+		fill: none;
+		stroke: var(--border);
+		stroke-width: 5;
+		stroke-linecap: round;
+		stroke-dasharray: 2 12;
+	}
+	.trail path.lit {
+		stroke: var(--accent);
+		stroke-dasharray: none;
+		opacity: 0.85;
+	}
+
+	.stop {
+		position: absolute;
+		left: 0;
+		right: 0;
+		height: 0;
+		animation: bh-rise 0.45s ease both;
+		animation-delay: var(--d);
+	}
+	.stop > a,
+	.stop > div {
+		position: absolute;
+		top: 0;
 		display: flex;
 		align-items: center;
 		gap: 12px;
-		padding: 12px 14px;
+		transform: translateY(-50%);
 		color: var(--text);
 		text-decoration: none;
 	}
-	a.node-card:hover {
-		border-color: var(--primary);
-		transform: translateY(-1px);
+	.stop.right > a,
+	.stop.right > div {
+		left: calc(var(--x) - 36px);
+		right: 0;
 	}
-	.soon .node-card {
-		opacity: 0.55;
+	.stop.left > a,
+	.stop.left > div {
+		right: calc(100% - var(--x) - 36px);
+		left: 0;
+		flex-direction: row-reverse;
+		text-align: right;
 	}
-	.badge {
+
+	.node {
 		flex: none;
 		display: grid;
 		place-items: center;
-		width: 44px;
-		height: 44px;
+		width: 72px;
+		height: 72px;
 		border-radius: 50%;
-		font-weight: 800;
 		background: var(--surface-2);
+		border: 4px solid var(--border);
+		box-shadow: 0 6px 0 var(--border);
+		font-family: var(--display);
+		font-weight: 800;
+		font-size: 1.6rem;
 		color: var(--text-dim);
-		border: 3px solid var(--border);
+		transition: transform 0.15s ease;
 	}
-	.tier-bronze {
+	a:hover .node {
+		transform: translateY(-3px) scale(1.04);
+	}
+	.node.tier-none {
+		background: var(--primary);
+		border-color: var(--primary-soft);
+		box-shadow: 0 6px 0 var(--primary-edge);
+		color: #fff;
+	}
+	.node.tier-bronze {
+		background: var(--surface);
 		border-color: var(--bronze);
-		color: var(--text);
+		box-shadow: 0 6px 0 color-mix(in srgb, var(--bronze) 55%, black);
+		color: var(--bronze);
 	}
-	.tier-silver {
+	.node.tier-silver {
+		background: var(--surface);
 		border-color: var(--silver);
-		color: var(--text);
+		box-shadow: 0 6px 0 color-mix(in srgb, var(--silver) 55%, black);
+		color: var(--silver);
 	}
-	.tier-gold,
-	.tier-mastered {
-		border-color: var(--gold);
-		color: var(--text);
+	.node.tier-gold,
+	.node.tier-mastered {
+		background: var(--gold);
+		border-color: color-mix(in srgb, var(--gold) 70%, white);
+		box-shadow: 0 6px 0 color-mix(in srgb, var(--gold) 55%, black);
+		color: #3a2600;
 	}
-	.info {
-		flex: 1;
+	.here .node {
+		background: var(--accent);
+		border-color: color-mix(in srgb, var(--accent) 70%, white);
+		box-shadow: 0 6px 0 var(--accent-edge);
+		color: var(--on-accent);
+		animation: bh-ring 1.9s ease-out infinite;
+	}
+	.locked .node {
+		background: transparent;
+		border-style: dashed;
+		box-shadow: none;
+	}
+
+	.label {
 		display: flex;
 		flex-direction: column;
+		gap: 2px;
 		min-width: 0;
+		max-width: 230px;
 	}
-	.small {
-		font-size: 0.85rem;
+	.left .label {
+		align-items: flex-end;
 	}
-	@media (max-width: 380px) {
-		.node {
-			padding-left: 0;
-		}
+	.label strong {
+		font-size: 1rem;
+		line-height: 1.25;
+	}
+	.meta {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		flex-wrap: wrap;
+		font-size: 0.82rem;
+		color: var(--text-dim);
+	}
+	.left .meta {
+		justify-content: flex-end;
+	}
+	.locked .label strong {
+		color: var(--text-dim);
+	}
+	.here-tag,
+	.boss-tag {
+		align-self: flex-start;
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		padding: 2px 9px;
+		border-radius: 999px;
+		font-size: 0.7rem;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		background: var(--accent);
+		color: var(--on-accent);
+	}
+	.left .here-tag {
+		align-self: flex-end;
+	}
+
+	.boss > div {
+		left: 0;
+		right: 0;
+		flex-direction: column;
+		text-align: center;
+		transform: translateY(-40px);
+	}
+	.boss .node {
+		width: 84px;
+		height: 84px;
+		border-color: var(--bad);
+		border-style: dashed;
+		background: var(--bad-bg);
+		color: var(--bad);
+		box-shadow: none;
+	}
+	.boss .label {
+		align-items: center;
+		max-width: 280px;
+	}
+	.boss-tag {
+		align-self: center;
+		background: var(--bad);
+		color: #fff;
 	}
 </style>

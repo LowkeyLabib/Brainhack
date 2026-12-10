@@ -59,7 +59,7 @@
 	<section class="card group">
 		<fieldset>
 			<legend>Theme</legend>
-			{#each [['system', 'Match device'], ['light', 'Light'], ['dark', 'Dark']] as [value, label] (value)}
+			{#each [['dark', 'Neon (dark)'], ['light', 'Daylight'], ['system', 'Match device']] as [value, label] (value)}
 				<label class="opt">
 					<input
 						type="radio"
@@ -112,7 +112,7 @@
 		color: inherit;
 	}
 	h1 {
-		font-size: 1.8rem;
+		font-size: 2rem;
 	}
 	.group {
 		padding: 14px 16px;
@@ -122,20 +122,38 @@
 		margin: 0;
 		padding: 0;
 		display: grid;
-		gap: 6px;
+		gap: 8px;
 	}
 	legend,
 	h2 {
+		font-family: var(--display);
 		font-weight: 800;
-		font-size: 1.05rem;
-		margin-bottom: 6px;
+		font-size: 1.15rem;
+		margin-bottom: 8px;
 	}
 	.opt {
 		display: flex;
 		gap: 12px;
 		align-items: center;
-		min-height: 48px;
+		min-height: 52px;
+		padding: 8px 12px;
+		border-radius: var(--radius-sm);
+		border: 2px solid var(--border);
 		cursor: pointer;
+		transition:
+			border-color 0.15s,
+			background 0.15s;
+	}
+	.opt:hover {
+		border-color: var(--primary-soft);
+	}
+	.opt:has(input:checked) {
+		border-color: var(--primary);
+		background: var(--surface-2);
+	}
+	.opt:has(input:focus-visible) {
+		outline: 3px solid var(--accent);
+		outline-offset: 2px;
 	}
 	.opt input {
 		width: 20px;
@@ -156,6 +174,7 @@
 		flex-wrap: wrap;
 	}
 	.danger {
+		--edge: #a8203d;
 		background: var(--bad);
 		color: #fff;
 	}

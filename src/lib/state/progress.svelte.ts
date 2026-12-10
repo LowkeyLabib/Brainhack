@@ -43,7 +43,7 @@ export function defaultProgress(now = Date.now()): Progress {
 		items: {},
 		cards: [],
 		lastPlayed: null,
-		settings: { timerMode: 'normal', sound: false, theme: 'system' }
+		settings: { timerMode: 'normal', sound: false, theme: 'dark' }
 	};
 }
 

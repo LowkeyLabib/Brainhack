@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import Icon from './Icon.svelte';
 	import { levelProgress } from '#lib/engine/levels.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 
@@ -9,33 +10,24 @@
 
 <header class="top wrap">
 	<a class="brand" href={resolve('/')} aria-label="Brainhack home">
-		<svg viewBox="0 0 64 64" aria-hidden="true"
-			><rect width="64" height="64" rx="16" fill="var(--primary)" /><path
-				d="M36 8 18 36h12l-4 20 20-30H34z"
-				fill="var(--accent)"
-			/></svg
-		>
-		<span>Brainhack</span>
+		<span class="logo"><Icon name="bolt" size={18} /></span>
+		<span class="word">Brainhack</span>
 	</a>
 	<div class="stats" class:loading={!progress.ready}>
-		<span class="pill streak" title="Day streak{streak.freezes ? ` · ${streak.freezes} freeze(s)` : ''}">
-			<span aria-hidden="true">🔥</span>
-			<span class="sr-only">Streak:</span>{streak.count}
+		<span
+			class="chip streak"
+			class:lit={streak.count > 0}
+			title="Day streak{streak.freezes ? ` · ${streak.freezes} freeze(s)` : ''}"
+		>
+			<Icon name="flame" size={16} class="flame" />
+			<span class="sr-only">Day streak:</span>{streak.count}
 		</span>
-		<span class="pill level" title="{lp.into} / {lp.needed} XP to level {lp.level + 1}">
+		<span class="chip level" title="{lp.into} / {lp.needed} XP to level {lp.level + 1}">
 			<span class="sr-only">Level</span><span aria-hidden="true">Lv</span>
 			{lp.level}
 		</span>
-		<a class="pill icon" href={resolve('/settings')} aria-label="Settings">
-			<svg viewBox="0 0 24 24" aria-hidden="true"
-				><path
-					d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm7.4-2.5.1-1-.1-1 2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7 7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6-.1 1 .1 1-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7 7 0 0 0 1.7-1l2.4 1 2-3.4z"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.6"
-					stroke-linejoin="round"
-				/></svg
-			>
+		<a class="chip icon" href={resolve('/settings')} aria-label="Settings">
+			<Icon name="gear" size={19} stroke={1.8} />
 		</a>
 	</div>
 </header>
@@ -45,22 +37,36 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding-top: 14px;
+		gap: 8px;
+		padding-top: 16px;
 		padding-bottom: 14px;
 	}
 	.brand {
 		display: flex;
 		align-items: center;
-		gap: 8px;
-		font-weight: 800;
-		font-size: 1.15rem;
+		gap: 9px;
 		color: var(--text);
 		text-decoration: none;
-		letter-spacing: -0.01em;
 	}
-	.brand svg {
-		width: 30px;
-		height: 30px;
+	.logo {
+		display: grid;
+		place-items: center;
+		width: 34px;
+		height: 34px;
+		border-radius: 10px;
+		background: var(--primary);
+		color: var(--accent);
+		box-shadow: 0 3px 0 var(--primary-edge);
+		transition: transform 0.2s;
+	}
+	.brand:hover .logo {
+		transform: rotate(-8deg) scale(1.05);
+	}
+	.word {
+		font-family: var(--display);
+		font-weight: 800;
+		font-size: 1.3rem;
+		letter-spacing: -0.03em;
 	}
 	.stats {
 		display: flex;
@@ -70,25 +76,32 @@
 	.stats.loading {
 		opacity: 0;
 	}
-	.pill {
-		display: inline-flex;
-		align-items: center;
-		gap: 4px;
-		min-height: 36px;
-		padding: 0 12px;
-		border-radius: 999px;
-		background: var(--surface);
-		border: 1px solid var(--border);
-		font-weight: 700;
-		font-size: 0.95rem;
-		color: var(--text);
-		text-decoration: none;
+	.streak {
+		color: var(--text-dim);
+	}
+	.streak.lit {
+		color: var(--warn);
+	}
+	.streak.lit :global(.flame) {
+		color: var(--flame);
+		transform-origin: 50% 90%;
+		animation: bh-flicker 1.3s ease-in-out infinite;
+	}
+	.level {
+		color: var(--accent-ink);
 	}
 	.icon {
-		padding: 0 8px;
+		width: 40px;
+		padding: 0;
+		justify-content: center;
+		color: var(--text-dim);
 	}
-	.icon svg {
-		width: 20px;
-		height: 20px;
+	.icon:hover {
+		color: var(--text);
+	}
+	@media (max-width: 360px) {
+		.word {
+			display: none;
+		}
 	}
 </style>

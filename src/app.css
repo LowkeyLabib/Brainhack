@@ -1,74 +1,118 @@
-/* Design tokens. Light by default, dark via OS preference or the theme setting. */
-:root {
-	--bg: #f6f4ff;
-	--surface: #ffffff;
-	--surface-2: #efebff;
-	--text: #17132b;
-	--text-dim: #5d5878;
-	--border: #e0dbf5;
-	--primary: #5b3df5;
-	--primary-strong: #4527e0;
-	--on-primary: #ffffff;
-	--accent: #c6f432;
-	--on-accent: #1d2400;
-	--good: #12855a;
-	--good-bg: #e3f7ee;
-	--bad: #d0204a;
-	--bad-bg: #fde8ee;
-	--warn: #b45309;
-	--warn-bg: #fff4dd;
-	--gold: #e5a50a;
-	--silver: #8f99a8;
-	--bronze: #b8743b;
-	--shadow: 0 1px 2px rgb(23 19 43 / 0.06), 0 4px 16px rgb(23 19 43 / 0.06);
-	--radius: 16px;
-	--radius-sm: 10px;
-	--gutter: 16px;
-	--max: 640px;
-	--font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-	--mono: ui-monospace, 'SF Mono', Consolas, monospace;
-	color-scheme: light;
+/* Brainhack "Arcade Neon" theme.
+   Dark is the default look. Light ("Daylight") applies when the player picks it,
+   or picks "Match device" on a device set to light. */
+
+@font-face {
+	font-family: 'Bricolage Grotesque';
+	src: url('/fonts/bricolage-grotesque-latin-wght.woff2') format('woff2');
+	font-weight: 200 800;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Inter';
+	src: url('/fonts/inter-latin-wght.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
 }
 
-@media (prefers-color-scheme: dark) {
-	:root:not([data-theme='light']) {
-		--bg: #0f0d1a;
-		--surface: #1a1730;
-		--surface-2: #242046;
-		--text: #f1eeff;
-		--text-dim: #a9a3c8;
-		--border: #332e5c;
-		--primary: #8b74ff;
-		--primary-strong: #a593ff;
-		--on-primary: #0f0d1a;
-		--good: #3ddc97;
-		--good-bg: #12392b;
-		--bad: #ff6b8b;
-		--bad-bg: #43172a;
-		--warn: #fbbf24;
-		--warn-bg: #3a2b0c;
-		--shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
-		color-scheme: dark;
-	}
-}
-:root[data-theme='dark'] {
-	--bg: #0f0d1a;
-	--surface: #1a1730;
-	--surface-2: #242046;
-	--text: #f1eeff;
-	--text-dim: #a9a3c8;
-	--border: #332e5c;
-	--primary: #8b74ff;
-	--primary-strong: #a593ff;
-	--on-primary: #0f0d1a;
+:root {
+	--bg: #0f0b24;
+	--bg-raised: #140f2e;
+	--surface: #1a1438;
+	--surface-2: #241b4a;
+	--border: #2e2560;
+	--text: #f4f1ff;
+	--text-dim: #a9a3c9;
+	--primary: #6c47ff;
+	--primary-strong: #7d5cff;
+	--primary-edge: #3d22b8;
+	--primary-soft: #8f72ff;
+	--on-primary: #ffffff;
+	--accent: #c6f432;
+	--accent-edge: #8db01a;
+	--accent-ink: #c6f432;
+	--on-accent: #1a1438;
 	--good: #3ddc97;
-	--good-bg: #12392b;
-	--bad: #ff6b8b;
-	--bad-bg: #43172a;
-	--warn: #fbbf24;
-	--warn-bg: #3a2b0c;
-	--shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+	--good-edge: #1fa877;
+	--good-bg: #10291f;
+	--bad: #ff5c7a;
+	--bad-bg: #2a1730;
+	--warn: #ffb547;
+	--warn-bg: #33240c;
+	--flame: #ff8a3d;
+	--gold: #ffcb47;
+	--silver: #b9c2d3;
+	--bronze: #d98c4e;
+	--paper: #fff8e6;
+	--ink: #1a1438;
+	--shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+	--radius: 20px;
+	--radius-sm: 14px;
+	--gutter: 18px;
+	--max: 640px;
+	--display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+	--font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+	--mono: ui-monospace, 'SF Mono', Consolas, monospace;
 	color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+	--bg: #f4f1ff;
+	--bg-raised: #ece7ff;
+	--surface: #ffffff;
+	--surface-2: #ece6ff;
+	--border: #dcd3fa;
+	--text: #17132b;
+	--text-dim: #5d5878;
+	--primary: #5b3df5;
+	--primary-strong: #4a2ce8;
+	--primary-edge: #3a1fb8;
+	--primary-soft: #8f72ff;
+	--accent-ink: #4d6a00;
+	--good: #0e7f53;
+	--good-edge: #0a5f3e;
+	--good-bg: #e1f7ec;
+	--bad: #d0204a;
+	--bad-bg: #fde8ee;
+	--warn: #a24a06;
+	--warn-bg: #fff1d6;
+	--flame: #e8621a;
+	--gold: #d99a00;
+	--silver: #8f99a8;
+	--bronze: #b8743b;
+	--shadow: 0 8px 24px rgb(40 24 120 / 0.12);
+	color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+	:root[data-theme='system'] {
+		--bg: #f4f1ff;
+		--bg-raised: #ece7ff;
+		--surface: #ffffff;
+		--surface-2: #ece6ff;
+		--border: #dcd3fa;
+		--text: #17132b;
+		--text-dim: #5d5878;
+		--primary: #5b3df5;
+		--primary-strong: #4a2ce8;
+		--primary-edge: #3a1fb8;
+		--primary-soft: #8f72ff;
+		--accent-ink: #4d6a00;
+		--good: #0e7f53;
+		--good-edge: #0a5f3e;
+		--good-bg: #e1f7ec;
+		--bad: #d0204a;
+		--bad-bg: #fde8ee;
+		--warn: #a24a06;
+		--warn-bg: #fff1d6;
+		--flame: #e8621a;
+		--gold: #d99a00;
+		--silver: #8f99a8;
+		--bronze: #b8743b;
+		--shadow: 0 8px 24px rgb(40 24 120 / 0.12);
+		color-scheme: light;
+	}
 }
 
 *,
@@ -79,10 +123,12 @@
 
 html {
 	-webkit-text-size-adjust: 100%;
+	background: var(--bg);
 }
 
 body {
 	margin: 0;
+	min-height: 100dvh;
 	background: var(--bg);
 	color: var(--text);
 	font-family: var(--font);
@@ -94,12 +140,15 @@ body {
 h1,
 h2,
 h3 {
-	line-height: 1.2;
+	font-family: var(--display);
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -0.015em;
 	margin: 0;
 }
 
 a {
-	color: var(--primary);
+	color: var(--primary-soft);
 }
 
 button {
@@ -108,8 +157,8 @@ button {
 }
 
 :focus-visible {
-	outline: 3px solid var(--primary);
-	outline-offset: 2px;
+	outline: 3px solid var(--accent);
+	outline-offset: 3px;
 }
 
 .wrap {
@@ -122,50 +171,86 @@ button {
 	background: var(--surface);
 	border: 1px solid var(--border);
 	border-radius: var(--radius);
-	box-shadow: var(--shadow);
 }
 
+.display {
+	font-family: var(--display);
+	font-weight: 800;
+	letter-spacing: -0.015em;
+}
+
+/* Chunky arcade buttons: a solid edge underneath that the button presses into. */
 .btn {
+	--edge: transparent;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	gap: 8px;
-	min-height: 48px;
-	padding: 0 20px;
-	border-radius: 999px;
+	min-height: 52px;
+	padding: 0 22px;
+	border-radius: var(--radius-sm);
 	border: 2px solid transparent;
-	font-weight: 700;
+	font-weight: 800;
+	font-size: 1rem;
 	text-decoration: none;
 	cursor: pointer;
+	box-shadow: 0 5px 0 var(--edge);
+	transform: translateY(0);
 	transition:
 		transform 0.08s ease,
-		background 0.15s ease;
+		box-shadow 0.08s ease,
+		background 0.15s ease,
+		filter 0.15s ease;
 }
-.btn:active:not(:disabled) {
-	transform: scale(0.97);
+.btn:hover:not(:disabled):not([aria-disabled='true']) {
+	filter: brightness(1.08);
+}
+.btn:active:not(:disabled):not([aria-disabled='true']) {
+	transform: translateY(4px);
+	box-shadow: 0 1px 0 var(--edge);
 }
 .btn:disabled {
 	opacity: 0.45;
 	cursor: not-allowed;
 }
 .btn-primary {
+	--edge: var(--primary-edge);
 	background: var(--primary);
 	color: var(--on-primary);
 }
-.btn-primary:hover:not(:disabled) {
-	background: var(--primary-strong);
-}
 .btn-accent {
+	--edge: var(--accent-edge);
 	background: var(--accent);
 	color: var(--on-accent);
 }
+.btn-good {
+	--edge: var(--good-edge);
+	background: var(--good);
+	color: #06261a;
+}
 .btn-ghost {
-	background: transparent;
+	--edge: var(--border);
+	background: var(--surface);
 	border-color: var(--border);
 	color: var(--text);
 }
 .btn-block {
 	width: 100%;
+}
+
+.chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	min-height: 36px;
+	padding: 0 12px;
+	border-radius: 999px;
+	background: var(--surface-2);
+	font-weight: 700;
+	font-size: 0.9rem;
+	color: var(--text);
+	text-decoration: none;
+	white-space: nowrap;
 }
 
 .sr-only {
@@ -204,6 +289,78 @@ button {
 	margin: 0.5em 0;
 	overflow-x: auto;
 	overflow-y: hidden;
+}
+
+/* Shared motion */
+@keyframes bh-shimmer {
+	from {
+		background-position: -140px 0;
+	}
+	to {
+		background-position: calc(100% + 140px) 0;
+	}
+}
+@keyframes bh-flicker {
+	0%,
+	100% {
+		transform: scale(1) rotate(-4deg);
+	}
+	50% {
+		transform: scale(1.15) rotate(4deg);
+	}
+}
+@keyframes bh-float {
+	0%,
+	100% {
+		transform: translateY(0) rotate(-8deg);
+	}
+	50% {
+		transform: translateY(-8px) rotate(4deg);
+	}
+}
+@keyframes bh-ring {
+	0% {
+		box-shadow: 0 0 0 0 rgb(198 244 50 / 0.55);
+	}
+	70%,
+	100% {
+		box-shadow: 0 0 0 14px rgb(198 244 50 / 0);
+	}
+}
+@keyframes bh-pop {
+	0% {
+		transform: scale(0.6);
+		opacity: 0;
+	}
+	70% {
+		transform: scale(1.1);
+		opacity: 1;
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+@keyframes bh-rise {
+	from {
+		opacity: 0;
+		transform: translateY(24px);
+	}
+}
+@keyframes bh-shake {
+	20%,
+	60% {
+		transform: translateX(-6px);
+	}
+	40%,
+	80% {
+		transform: translateX(6px);
+	}
+}
+.shine {
+	background-image: linear-gradient(100deg, transparent 0, rgb(255 255 255 / 0.55) 50%, transparent 100%);
+	background-size: 120px 100%;
+	background-repeat: no-repeat;
+	animation: bh-shimmer 2.6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
