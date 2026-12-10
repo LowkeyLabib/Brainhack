@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import Icon from './Icon.svelte';
+	import Logo from './Logo.svelte';
 	import { levelProgress } from '#lib/engine/levels.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 
@@ -10,7 +11,7 @@
 
 <header class="top wrap">
 	<a class="brand" href={resolve('/')} aria-label="Brainhack home">
-		<span class="logo"><Icon name="bolt" size={18} /></span>
+		<span class="mark"><Logo size={38} /></span>
 		<span class="word">Brainhack</span>
 	</a>
 	<div class="stats" class:loading={!progress.ready}>
@@ -48,19 +49,12 @@
 		color: var(--text);
 		text-decoration: none;
 	}
-	.logo {
+	.mark {
 		display: grid;
-		place-items: center;
-		width: 34px;
-		height: 34px;
-		border-radius: 10px;
-		background: var(--primary);
-		color: var(--accent);
-		box-shadow: 0 3px 0 var(--primary-edge);
 		transition: transform 0.2s;
 	}
-	.brand:hover .logo {
-		transform: rotate(-8deg) scale(1.05);
+	.brand:hover .mark {
+		transform: rotate(-6deg) scale(1.06);
 	}
 	.word {
 		font-family: var(--display);

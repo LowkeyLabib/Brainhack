@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import TopBar from '#lib/components/TopBar.svelte';
-	import Icon from '#lib/components/Icon.svelte';
+	import Logo from '#lib/components/Logo.svelte';
 </script>
 
 <svelte:head>
@@ -12,7 +12,7 @@
 <TopBar />
 
 <main class="wrap err">
-	<span class="bolt" aria-hidden="true"><Icon name="bolt" size={64} /></span>
+	<span class="bolt"><Logo size={92} /></span>
 	<p class="code">{page.status}</p>
 	<h1>{page.status === 404 ? 'This level doesn’t exist' : 'Something glitched'}</h1>
 	<p class="dim">{page.error?.message ?? 'Unknown error'}</p>
@@ -31,12 +31,6 @@
 	.bolt {
 		display: grid;
 		place-items: center;
-		width: 104px;
-		height: 104px;
-		border-radius: 28px;
-		background: var(--primary);
-		color: var(--accent);
-		box-shadow: 0 6px 0 var(--primary-edge);
 		animation: bh-float 3.4s ease-in-out infinite;
 	}
 	.code {
