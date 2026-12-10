@@ -46,3 +46,12 @@ export function recordReview(prev: ItemState | undefined, rev: number, correct: 
 	if (next > MAX_BOX) return { ...base, box: 0, due: null, last: 'right' };
 	return { ...base, box: next, due: startOfDayPlus(now, BOX_DAYS[next - 1]!), last: 'right' };
 }
+
+/**
+ * A due item's twin was served instead of the item itself (PLAN.md §4 "Spaced repetition").
+ * The original stays in its box and comes back the next day, so the twin isn't followed
+ * straight away by the question it stands in for.
+ */
+export function serveTwin(s: ItemState, now: number): ItemState {
+	return { ...s, twinServed: true, due: s.box > 0 ? startOfDayPlus(now, 1) : s.due };
+}

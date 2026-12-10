@@ -6,7 +6,7 @@ import type { QuestionItem } from '#lib/content/types.ts';
 import { dayKey } from '#lib/engine/dates.ts';
 import { levelFromXp } from '#lib/engine/levels.ts';
 import { newSkill, updateSkill, type SkillState } from '#lib/engine/rating.ts';
-import { isInReview, recordReview, type ItemState } from '#lib/engine/review.ts';
+import { isDue, isInReview, recordReview, serveTwin, type ItemState } from '#lib/engine/review.ts';
 import { DAILY_GOALS, meetGoal, newStreak, settleStreak, type DailyGoal, type StreakState } from '#lib/engine/streak.ts';
 
 // The key keeps its original name; the format version lives inside the saved object.
@@ -34,6 +34,9 @@ export interface Progress {
 	profile: Profile;
 	/** v2: item ids the player reported; never served to them again. */
 	hidden: string[];
+	/** Day key the Daily Brainhack was last completed. */
+	brainhackDay: string | null;
+	bestStreak: number;
 }
 
 export interface Settings {
@@ -72,7 +75,9 @@ export function defaultProgress(now = Date.now()): Progress {
 		lastPlayed: null,
 		settings: { timerMode: 'normal', sound: false, theme: 'dark', reducedMotion: false },
 		profile: { testDate: null, goalScore: null, onboarded: false, placedAt: null },
-		hidden: []
+		hidden: [],
+		brainhackDay: null,
+		bestStreak: 0
 	};
 }
 
@@ -169,7 +174,9 @@ function clean(p: Record<string, unknown>): Progress {
 			onboarded: profile.onboarded === true,
 			placedAt: typeof profile.placedAt === 'string' ? profile.placedAt : null
 		},
-		hidden: strList(p.hidden)
+		hidden: strList(p.hidden),
+		brainhackDay: cleanTestDate(p.brainhackDay),
+		bestStreak: Math.max(0, Math.floor(num(p.bestStreak, 0)), Math.floor(num(streak.count, 0)))
 	};
 }
 
@@ -296,8 +303,41 @@ class ProgressStore {
 		this.data.daily.xp += n;
 		if (before < this.data.dailyGoal && this.data.daily.xp >= this.data.dailyGoal) {
 			this.data.streak = meetGoal(this.data.streak, this.data.daily.day);
+			this.data.bestStreak = Math.max(this.bestStreak, this.data.streak.count);
 		}
 		this.save();
+	}
+
+	/** Longest streak so far. Saves from before this field existed fall back to the current streak. */
+	get bestStreak(): number {
+		return Math.max(this.data.bestStreak, this.data.streak.count);
+	}
+
+	get brainhackDoneToday(): boolean {
+		return this.data.brainhackDay === dayKey();
+	}
+
+	/** Mark today's Daily Brainhack done. Returns true the first time today (bonus earned). */
+	completeBrainhack(): boolean {
+		if (this.brainhackDoneToday) return false;
+		this.data.brainhackDay = dayKey();
+		this.save();
+		return true;
+	}
+
+	/** A twin stood in for this due item; the original comes back tomorrow. */
+	markTwinServed(itemId: string, now = Date.now()) {
+		const s = this.data.items[itemId];
+		if (!s) return;
+		this.data.items[itemId] = serveTwin(s, now);
+		this.save();
+	}
+
+	/** Items due now (by saved state only; content revisions are checked where the pool is loaded). */
+	dueCount(now = Date.now()): number {
+		let n = 0;
+		for (const s of Object.values(this.data.items)) if (isDue(s, now)) n++;
+		return n;
 	}
 
 	isReview(item: QuestionItem): boolean {

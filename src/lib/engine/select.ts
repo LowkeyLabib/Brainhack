@@ -58,3 +58,77 @@ export function pickRound<T extends Selectable>(
 	// Warm up: easier first.
 	return chosen.sort((a, b) => a.difficulty - b.difficulty);
 }
+
+// ── Review rounds with twins (PLAN.md §4 "Spaced repetition") ─────────────────
+// When a missed item comes due, the player first gets its twin: a different item from the
+// same skill and technique. The original is served the next time it is due.
+
+export interface Twinnable extends Selectable {
+	skill: string;
+	shortcut?: { technique: string };
+}
+
+/** A twin for `original`: same skill + technique, not itself due, not excluded. Unseen first. */
+export function findTwin<T extends Twinnable>(
+	original: T,
+	pool: readonly T[],
+	items: Record<string, ItemState | undefined>,
+	now: number,
+	exclude: ReadonlySet<string> = new Set(),
+	rng: Rng = Math.random
+): T | undefined {
+	const tech = original.shortcut?.technique;
+	if (!tech) return undefined;
+	const candidates = pool.filter(
+		(it) =>
+			it.id !== original.id &&
+			it.skill === original.skill &&
+			it.shortcut?.technique === tech &&
+			!exclude.has(it.id) &&
+			!isDue(items[it.id], now)
+	);
+	const seen = (it: T) => {
+		const st = items[it.id];
+		return st && st.rev === it.rev ? st.seen : 0;
+	};
+	return shuffle(candidates, rng).sort((a, b) => seen(a) - seen(b))[0];
+}
+
+export interface ReviewPick<T> {
+	item: T;
+	/** Set when `item` is a twin standing in for this due item id. */
+	twinOf: string | null;
+}
+
+/** Due items across the pool, oldest first, each replaced by its twin when one is owed and exists. */
+export function pickReview<T extends Twinnable>(
+	pool: readonly T[],
+	items: Record<string, ItemState | undefined>,
+	n: number,
+	now: number,
+	rng: Rng = Math.random
+): ReviewPick<T>[] {
+	const due = pool
+		.filter((it) => isDue(items[it.id], now) && items[it.id]!.rev === it.rev)
+		.sort((a, b) => items[a.id]!.due! - items[b.id]!.due!);
+	const used = new Set(due.map((it) => it.id));
+	const out: ReviewPick<T>[] = [];
+	for (const it of due) {
+		if (out.length >= n) break;
+		if (!items[it.id]!.twinServed) {
+			const twin = findTwin(it, pool, items, now, used, rng);
+			if (twin) {
+				used.add(twin.id);
+				out.push({ item: twin, twinOf: it.id });
+				continue;
+			}
+		}
+		out.push({ item: it, twinOf: null });
+	}
+	return out;
+}
+
+/** Count of due items in `pool` (matching content revision). */
+export function countDue<T extends Selectable>(pool: readonly T[], items: Record<string, ItemState | undefined>, now: number): number {
+	return pool.filter((it) => isDue(items[it.id], now) && items[it.id]!.rev === it.rev).length;
+}

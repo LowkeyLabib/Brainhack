@@ -50,6 +50,8 @@ describe('saved progress v1 → v2', () => {
 		p.hidden = ['x'];
 		p.profile = { testDate: '2027-03-13', goalScore: 1450, onboarded: true, placedAt: '2026-12-10T00:00:00.000Z' };
 		p.settings.reducedMotion = true;
+		p.brainhackDay = '2026-12-10';
+		p.bestStreak = 21;
 		expect(migrate(JSON.parse(JSON.stringify(p)))).toEqual(p);
 	});
 	it('repairs mistyped fields instead of trusting them', () => {
@@ -58,11 +60,15 @@ describe('saved progress v1 → v2', () => {
 			xp: 'lots',
 			cards: ['a', 3, 'a'],
 			dailyGoal: 75,
+			brainhackDay: 'yesterday',
+			bestStreak: -1,
 			skills: { ok: { rating: 1000, attempts: 1, correct: 1, lastSeen: 0 }, bad: 'nope' }
 		});
 		expect(p.xp).toBe(0);
 		expect(p.cards).toEqual(['a']);
 		expect(p.dailyGoal).toBe(100);
+		expect(p.brainhackDay).toBeNull();
+		expect(p.bestStreak).toBe(V1.streak.count);
 		expect(Object.keys(p.skills)).toEqual(['ok']);
 	});
 	it('rejects non-saves and future versions', () => {

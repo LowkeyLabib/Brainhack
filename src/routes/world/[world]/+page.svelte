@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import TopBar from '#lib/components/TopBar.svelte';
+	import BottomNav from '#lib/components/BottomNav.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import Stars from '#lib/components/Stars.svelte';
 	import { masteryPct, stars, tier, TIER_LABEL } from '#lib/engine/rating.ts';
@@ -135,6 +136,8 @@
 		</li>
 	</ol>
 </main>
+
+<BottomNav />
 
 <style>
 	main {
