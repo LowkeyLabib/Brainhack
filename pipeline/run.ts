@@ -179,8 +179,10 @@ if (args['dry-run']) {
 }
 
 console.log(keyStatus());
+const startedAt = new Date();
 const budget = openBudget();
 const claude = new Llm(Math.min(budget.runCap, maxCostArg));
+budget.attach(claude, `${startedAt.toISOString().replace(/[:.]/g, '-').slice(0, 19)}-${bp.skill}`);
 console.log(`Budget: $${budget.spent.toFixed(2)} of $${budget.total.toFixed(2)} spent so far; this run may spend up to $${Math.min(budget.runCap, maxCostArg).toFixed(2)}.`);
 try {
 	await claude.init();
@@ -188,7 +190,6 @@ try {
 	fail(describeError(err));
 }
 console.log(`Models: ${(['generate', 'solve', 'critic'] as Role[]).map((r) => `${r} ${modelsFor(r).join(' + ')}`).join('; ')}`);
-const startedAt = new Date();
 const runErrors: string[] = [];
 let budgetHit = false;
 
@@ -343,10 +344,26 @@ async function pool<T, R>(items: T[], limit: number, fn: (x: T, i: number) => Pr
 	return out;
 }
 
+// Each item is written the moment it passes, so a stopped run keeps everything published so far.
+const skillFile = skillFilePath(bp.exam, bp.section, bp.skill);
+let seq = nextSeq(skillFile, bp.idPrefix);
+const ids = new Map<number, string>();
+function publishNow(p: Processed): void {
+	const id = formatId(bp.idPrefix, seq++);
+	ids.set(p.index, id);
+	const t = p.gen.newTechnique;
+	if (t && !knownTechniques.has(t.id)) {
+		appendTechniques(bp.exam, [{ ...t }]);
+		knownTechniques.add(t.id);
+	}
+	appendItems(skillFile, bp, [{ item: toSource(p.gen, id, 'ai-verified'), flags: [] }]);
+}
+
 console.log(`Checking ${generated.length} items (checks → blind solves → critic, up to ${MAX_REVISIONS} revisions)…`);
 const processed = await pool(generated, CONCURRENCY, async (g, i) => {
 	try {
 		const r = await processItem(g, i);
+		if (r.outcome === 'ai-verified') publishNow(r);
 		console.log(`  #${i + 1} ${g.format}/d${g.difficulty}: ${r.outcome === 'ai-verified' ? 'published' : 'rejected'}${r.attempts > 1 ? ` (attempt ${r.attempts})` : ''}`);
 		return r;
 	} catch (err) {
@@ -357,19 +374,10 @@ const processed = await pool(generated, CONCURRENCY, async (g, i) => {
 	}
 });
 
-// 6. Write content, techniques and report
-const skillFile = skillFilePath(bp.exam, bp.section, bp.skill);
-let seq = nextSeq(skillFile, bp.idPrefix);
-const toWrite: { item: SourceDraft; flags: string[] }[] = [];
-const newTech: Record<string, unknown>[] = [];
+// 6. Report (items were already written as they passed)
 const outcomes: ItemOutcome[] = [];
 for (const p of processed) {
-	const id = p.outcome === 'rejected' ? `(rejected #${p.index + 1})` : formatId(bp.idPrefix, seq++);
-	if (p.outcome === 'ai-verified') {
-		toWrite.push({ item: toSource(p.gen, id, 'ai-verified'), flags: [] });
-		const t = p.gen.newTechnique;
-		if (t && !knownTechniques.has(t.id) && !newTech.some((x) => x.id === t.id)) newTech.push({ ...t });
-	}
+	const id = ids.get(p.index) ?? `(rejected #${p.index + 1})`;
 	outcomes.push({
 		id,
 		format: p.gen.format,
@@ -383,8 +391,6 @@ for (const p of processed) {
 	});
 }
 
-appendTechniques(bp.exam, newTech);
-appendItems(skillFile, bp, toWrite);
 
 // Whole-tree compile, exactly as the site build does.
 const after = loadContent();
@@ -409,7 +415,6 @@ fs.writeFileSync(
 	JSON.stringify({ blueprint: bp, usage: claude.usage, outcomes, items: processed.map((p) => p.gen) }, null, 2)
 );
 
-budget.record(claude, `${stamp}-${bp.skill}`);
 
 const verified = outcomes.filter((o) => o.outcome === 'ai-verified').length;
 console.log(

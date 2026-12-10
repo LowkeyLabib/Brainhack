@@ -1,0 +1,656 @@
+{
+  "blueprint": {
+    "exam": "sat",
+    "section": "math",
+    "domain": "advanced-math",
+    "skill": "equivalent-expressions",
+    "idPrefix": "sat-m-adv-eqexpr",
+    "description": "Digital SAT Equivalent Expressions tests manipulating polynomials, rational expressions, and radical expressions into equivalent algebraic forms. Typical questions ask to expand, factor, combine rational expressions, rewrite rational exponents, or match coefficients in identical polynomial equations.",
+    "subskills": [
+      "Expanding and factoring polynomials, including difference of squares and grouping",
+      "Matching coefficients in polynomial identities (e.g., $(ax + b)(cx + d) = 15x^2 + kx + 12$ for all $x$)",
+      "Rewriting expressions with rational exponents and radicals (converting between $\\sqrt[b]{x^a}$ and $x^{a/b}$)",
+      "Adding, subtracting, multiplying, and simplifying rational algebraic expressions",
+      "Rewriting rational expressions in quotient-plus-remainder form: $\\frac{P(x)}{D(x)} = Q(x) + \\frac{R}{D(x)}$",
+      "Identifying which equivalent form reveals a key feature (e.g., zeros, minimum/maximum value, or constant as a coefficient)"
+    ],
+    "techniques": [
+      "distribute-the-sign",
+      "target-the-ask",
+      "backsolve",
+      "match-coefficients",
+      "plug-clean-number"
+    ],
+    "traps": [
+      "Dropping the negative sign when distributing across parentheses in subtraction, especially in numerators of rational expressions",
+      "Confusing fractional exponent rules, such as treating $x^{2/3}$ as $\\sqrt{x^3}$ instead of $\\sqrt[3]{x^2}$",
+      "Cancelling non-factors across addition in rational expressions (e.g., incorrectly simplifying $\\frac{x^2 + 5}{x}$ to $x + 5$)",
+      "Forgetting the linear middle term when squaring binomials (e.g., expanding $(ax + b)^2$ as $a^2x^2 + b^2$)",
+      "Missing that multiple pairs of factors can satisfy a leading coefficient or constant when matching polynomial coefficients"
+    ],
+    "formats": {
+      "mcq": 14,
+      "grid": 6
+    },
+    "difficulty": {
+      "1": 3,
+      "2": 4,
+      "3": 6,
+      "4": 5,
+      "5": 2
+    },
+    "notes": [
+      "Do not overlap with solving nonlinear equations; items in this skill must ask for equivalent expressions or identity coefficients, not solution sets to equations.",
+      "Do not overlap with quadratic functions questions that ask for vertex coordinates, intercepts on a coordinate plane, or discriminants.",
+      "For quotient-plus-remainder questions, write the answer choices in standard form $Q(x) + \\frac{R}{D(x)}$.",
+      "Numeric grid-in questions should focus on coefficient-matching problems where the student solves for an unknown constant (e.g., 'What is the value of $c$?')."
+    ]
+  },
+  "usage": {
+    "generate": {
+      "calls": 2,
+      "input": 11254,
+      "output": 9292,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.08657100000000001,
+      "bdt": 10.821375
+    },
+    "revise": {
+      "calls": 3,
+      "input": 18591,
+      "output": 3751,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.056019000000000006,
+      "bdt": 7.002375
+    },
+    "solve": {
+      "calls": 16,
+      "input": 4491,
+      "output": 3793,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.004371149999999999,
+      "bdt": 0.5236012499999999
+    },
+    "critic": {
+      "calls": 8,
+      "input": 14376,
+      "output": 2267,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.038566500000000004,
+      "bdt": 4.820812500000001
+    }
+  },
+  "outcomes": [
+    {
+      "id": "sat-m-adv-eqexpr-0001",
+      "format": "mcq",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 2,
+      "solves": [
+        "A",
+        "A"
+      ],
+      "key": "A",
+      "flags": [],
+      "stem": "Which of the following is equivalent to the expression $(4x^2 - 3x + 7) - (2x^2 + 5x - 4)$?"
+    },
+    {
+      "id": "sat-m-adv-eqexpr-0002",
+      "format": "grid",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "5",
+        "5"
+      ],
+      "key": "5",
+      "flags": [],
+      "stem": "The equation $(3x + 4)(2x + c) = 6x^2 + 23x + 20$ is true for all values of $x$, where $c$ is a constant. What is the value of $c$?"
+    },
+    {
+      "id": "sat-m-adv-eqexpr-0003",
+      "format": "mcq",
+      "difficulty": 2,
+      "outcome": "ai-verified",
+      "attempts": 2,
+      "solves": [
+        "A",
+        "A"
+      ],
+      "key": "A",
+      "flags": [],
+      "stem": "Which of the following is equivalent to the expression $\\sqrt[4]{x^9}$ for all $x > 0$?"
+    },
+    {
+      "id": "sat-m-adv-eqexpr-0004",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 2,
+      "solves": [
+        "A",
+        "A"
+      ],
+      "key": "A",
+      "flags": [],
+      "stem": "Which of the following expressions is equivalent to $\\frac{4x - 5}{x + 2}$ for all $x \\neq -2$?"
+    },
+    {
+      "id": "sat-m-adv-eqexpr-0005",
+      "format": "grid",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "11",
+        "11"
+      ],
+      "key": "11",
+      "flags": [],
+      "stem": "If $(ax + 3)(bx - 2) = 10x^2 + kx - 6$ for all values of $x$, where $a$, $b$, and $k$ are positive integers and $a + b = 7$, what is the value of $k$?"
+    },
+    {
+      "id": "sat-m-adv-eqexpr-0006",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "D",
+        "D"
+      ],
+      "key": "D",
+      "flags": [],
+      "stem": "Which of the following is equivalent to the expression $\\frac{(9x^2)^{3/2}}{3x^{-1}}$ for all $x > 0$?"
+    },
+    {
+      "id": "sat-m-adv-eqexpr-0007",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "A",
+        "A"
+      ],
+      "key": "A",
+      "flags": [],
+      "stem": "Which of the following is equivalent to the expression $\\frac{x^3 - 4x}{2x^2 - 8x + 8} \\cdot \\frac{x^2 - 4}{x^2 + 2x}$ for all $x > 2$?"
+    },
+    {
+      "id": "sat-m-adv-eqexpr-0008",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "C",
+        "C"
+      ],
+      "key": "C",
+      "flags": [
+        "minor: critic (10. The explanation is correct and complete. For math, the verify predicate really encodes the question (not a hard-coded answer).): In the verify function, `val === a + b` uses strict equality where `val` is passed as a string from `values` (`'8'`). Using `Number(val) === a + b` or loose equality `==` avoids potential type mismatches depending on test harness execution."
+      ],
+      "stem": "In the equation $(2x^2 + ax - 3)(x^2 - 4x + b) = 2x^4 - 5x^3 - 5x^2 + 27x - 15$, $a$ and $b$ are constants. If the equation is true for all values of $x$, what is the value of $a + b$?"
+    }
+  ],
+  "items": [
+    {
+      "format": "mcq",
+      "difficulty": 1,
+      "timeSec": 35,
+      "passage": null,
+      "stem": "Which of the following is equivalent to the expression $(4x^2 - 3x + 7) - (2x^2 + 5x - 4)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2x^2 - 8x + 11$"
+        },
+        {
+          "id": "B",
+          "text": "$2x^2 + 2x + 3$"
+        },
+        {
+          "id": "C",
+          "text": "$2x^2 - 8x + 3$"
+        },
+        {
+          "id": "D",
+          "text": "$6x^2 + 2x + 3$"
+        }
+      ],
+      "workings": "Distribute the negative sign across the second parenthesis:\n(4x^2 - 3x + 7) - (2x^2 + 5x - 4) = 4x^2 - 3x + 7 - 2x^2 - 5x + 4\nCombine like terms:\n(4 - 2)x^2 + (-3 - 5)x + (7 + 4) = 2x^2 - 8x + 11.\nChoice A gives 2x^2 - 8x + 11.\nChoice B fails to distribute the negative to +5x and -4.\nChoice C distributes to +5x but keeps -4.\nChoice D adds the two polynomials instead of subtracting.",
+      "answer": "A",
+      "accept": null,
+      "shortcut": {
+        "technique": "distribute-the-sign",
+        "trick": "Distribute the negative sign to every term in the second group before combining.",
+        "steps": [
+          "Flip signs in the second group: $-(2x^2 + 5x - 4) = -2x^2 - 5x + 4$",
+          "Combine like terms: $4x^2 - 2x^2 = 2x^2$, $-3x - 5x = -8x$, and $7 + 4 = 11$"
+        ],
+        "trap": "Forgetting that $-(-4) = +4$ leads to $7 - 4 = 3$, giving choice C.",
+        "trapChoice": "C"
+      },
+      "distractors": [
+        {
+          "choice": "B",
+          "why": "Failed to distribute the negative sign to either $+5x$ or $-4$, calculating $-3x + 5x = 2x$ and $7 - 4 = 3$."
+        },
+        {
+          "choice": "C",
+          "why": "Distributed the negative sign to $+5x$ but forgot to flip the sign of $-4$, obtaining $7 - 4 = 3$ instead of $7 + 4 = 11$."
+        },
+        {
+          "choice": "D",
+          "why": "Added the polynomials together instead of subtracting them."
+        }
+      ],
+      "explanation": "To simplify the expression, distribute the minus sign to each term inside the second set of parentheses:\n\n$$(4x^2 - 3x + 7) - (2x^2 + 5x - 4) = 4x^2 - 3x + 7 - 2x^2 - 5x + 4$$\n\nNow, group and combine like terms:\n- $x^2$-terms: $4x^2 - 2x^2 = 2x^2$\n- $x$-terms: $-3x - 5x = -8x$\n- Constant terms: $7 + 4 = 11$\n\nPutting them together yields $2x^2 - 8x + 11$.",
+      "verify": {
+        "fn": "([a, b, c]) => [-1, 0, 1].every(x => approx((4*x*x - 3*x + 7) - (2*x*x + 5*x - 4), a*x*x + b*x + c))",
+        "values": {
+          "A": "[2, -8, 11]",
+          "B": "[2, 2, 3]",
+          "C": "[2, -8, 3]",
+          "D": "[6, 2, 3]"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "grid",
+      "difficulty": 1,
+      "timeSec": 40,
+      "passage": null,
+      "stem": "The equation $(3x + 4)(2x + c) = 6x^2 + 23x + 20$ is true for all values of $x$, where $c$ is a constant. What is the value of $c$?",
+      "choices": null,
+      "workings": "Expand left hand side: (3x + 4)(2x + c) = 6x^2 + (3c + 8)x + 4c.\nMatch coefficients with 6x^2 + 23x + 20:\nConstant term: 4c = 20 => c = 5.\nCheck linear term: 3(5) + 8 = 15 + 8 = 23. Matches.\nSo c = 5.",
+      "answer": "5",
+      "accept": [
+        "5"
+      ],
+      "shortcut": {
+        "technique": "match-coefficients",
+        "trick": "Look only at the constant term: $4 \\times c = 20$, so $c = 5$.",
+        "steps": [
+          "Constant term on left is $4 \\cdot c$",
+          "Constant term on right is $20$",
+          "$4c = 20 \\Rightarrow c = 5$"
+        ],
+        "trap": "Expanding the entire linear term first and making an arithmetic error when solving $3c + 8 = 23$.",
+        "trapChoice": null
+      },
+      "distractors": null,
+      "explanation": "Expanding the left side of the equation:\n\n$$(3x + 4)(2x + c) = 6x^2 + 3cx + 8x + 4c = 6x^2 + (3c + 8)x + 4c$$\n\nBecause this equation holds for all values of $x$, the corresponding coefficients on both sides must be equal.\n\nMatching the constant terms:\n\n$$4c = 20 \\implies c = 5$$\n\nWe can verify using the $x$-coefficient:\n\n$$3c + 8 = 3(5) + 8 = 23$$, which matches the given linear coefficient $23$.",
+      "verify": {
+        "fn": "c => { const testX = [0, 1, 2]; return testX.every(x => approx((3*x + 4)*(2*x + c), 6*x*x + 23*x + 20)); }",
+        "values": null
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 2,
+      "timeSec": 45,
+      "passage": null,
+      "stem": "Which of the following is equivalent to the expression $\\sqrt[4]{x^9}$ for all $x > 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$x^2\\sqrt[4]{x}$"
+        },
+        {
+          "id": "B",
+          "text": "$x^2\\sqrt{x}$"
+        },
+        {
+          "id": "C",
+          "text": "$x^4\\sqrt{x}$"
+        },
+        {
+          "id": "D",
+          "text": "$x^5\\sqrt[4]{x}$"
+        }
+      ],
+      "workings": "Simplify $\\sqrt[4]{x^9}$ for $x > 0$:\n1. Convert to rational exponents: $\\sqrt[4]{x^9} = x^{9/4}$.\n2. Divide the power by the root index: $9/4 = 2 + 1/4$.\n3. Split into integer and fractional powers: $x^{2 + 1/4} = x^2 \\cdot x^{1/4} = x^2\\sqrt[4]{x}$.\n\nCheck each choice:\nA: $x^2\\sqrt[4]{x} = x^2 \\cdot x^{1/4} = x^{9/4}$. Equivalent to the original expression. (Correct)\nB: $x^2\\sqrt{x} = x^2 \\cdot x^{1/2} = x^{5/2} = x^{10/4} \\neq x^{9/4}$. (Incorrect)\nC: $x^4\\sqrt{x} = x^4 \\cdot x^{1/2} = x^{9/2} = x^{18/4} \\neq x^{9/4}$. (Incorrect)\nD: $x^5\\sqrt[4]{x} = x^5 \\cdot x^{1/4} = x^{21/4} \\neq x^{9/4}$. (Incorrect)\n\nExactly one choice (A) is correct.",
+      "answer": "A",
+      "accept": null,
+      "shortcut": {
+        "technique": "radical-to-exponent",
+        "trick": "Convert $\\sqrt[b]{x^a}$ to $x^{a/b}$, then divide the exponent to split into whole and fractional parts.",
+        "steps": [
+          "Convert radical to fraction: $\\sqrt[4]{x^9} = x^{9/4}$",
+          "Divide: $\\frac{9}{4} = 2$ with remainder $1$, so $\\frac{9}{4} = 2 + \\frac{1}{4}$",
+          "Separate powers: $x^2 \\cdot x^{1/4} = x^2\\sqrt[4]{x}$"
+        ],
+        "trap": "Forgetting to write the index 4 on the remaining radical, turning $\\sqrt[4]{x}$ into $\\sqrt{x}$.",
+        "trapChoice": "B"
+      },
+      "distractors": [
+        {
+          "choice": "B",
+          "why": "Simplified the exponent correctly ($9 \\div 4 = 2$ remainder $1$), but forgot to keep the index $4$ on the remaining radical, writing a square root instead."
+        },
+        {
+          "choice": "C",
+          "why": "Inverted the index and power, treating the expression as $\\sqrt{x^9} = x^{9/2} = x^4\\sqrt{x}$."
+        },
+        {
+          "choice": "D",
+          "why": "Subtracted $9 - 4 = 5$ to pull $x^5$ out of the radical instead of dividing $9$ by the root index $4$."
+        }
+      ],
+      "explanation": "To simplify $\\sqrt[4]{x^9}$, rewrite the radical expression using a fractional exponent:\n\n$$\\sqrt[4]{x^9} = x^{\\frac{9}{4}}$$\n\nDivide the numerator $9$ by the denominator $4$ to find the integer and remainder parts:\n\n$$\\frac{9}{4} = 2 + \\frac{1}{4}$$\n\nApply the product rule of exponents ($x^{a+b} = x^a \\cdot x^b$):\n\n$$x^{\\frac{9}{4}} = x^2 \\cdot x^{\\frac{1}{4}} = x^2\\sqrt[4]{x}$$\n\nAlternatively, factor the radicand into the greatest multiple of $4$ and the remainder:\n\n$$\\sqrt[4]{x^9} = \\sqrt[4]{x^8 \\cdot x^1} = \\sqrt[4]{x^8} \\cdot \\sqrt[4]{x} = x^2\\sqrt[4]{x}$$",
+      "verify": {
+        "fn": "({ outside, root, inside }) => approx(outside + inside / root, 9 / 4)",
+        "values": {
+          "A": "{\"outside\": 2, \"root\": 4, \"inside\": 1}",
+          "B": "{\"outside\": 2, \"root\": 2, \"inside\": 1}",
+          "C": "{\"outside\": 4, \"root\": 2, \"inside\": 1}",
+          "D": "{\"outside\": 5, \"root\": 4, \"inside\": 1}"
+        }
+      },
+      "newTechnique": {
+        "id": "radical-to-exponent",
+        "name": "Power Over Root",
+        "oneLiner": "Convert $\\sqrt[b]{x^a}$ to $x^{a/b}$, then divide the exponent to split into whole and fractional parts.",
+        "whenToUse": "When simplifying or rewriting expressions with roots and powers of a variable into equivalent forms.",
+        "example": "$\\sqrt[3]{x^7} = x^{7/3} = x^{2 + 1/3} = x^2\\sqrt[3]{x}$"
+      }
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 60,
+      "passage": null,
+      "stem": "Which of the following expressions is equivalent to $\\frac{4x - 5}{x + 2}$ for all $x \\neq -2$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4 - \\frac{13}{x + 2}$"
+        },
+        {
+          "id": "B",
+          "text": "$4 + \\frac{3}{x + 2}$"
+        },
+        {
+          "id": "C",
+          "text": "$4 - \\frac{5}{x + 2}$"
+        },
+        {
+          "id": "D",
+          "text": "$4 - \\frac{3}{x + 2}$"
+        }
+      ],
+      "workings": "Rewrite (4x - 5)/(x + 2) in quotient + remainder form:\n4x - 5 = 4(x + 2) - 8 - 5 = 4(x + 2) - 13.\nSo (4x - 5)/(x + 2) = 4 - 13/(x + 2).\nTesting x = 0:\nOriginal: (0 - 5)/(0 + 2) = -2.5.\nA: 4 - 13/2 = 4 - 6.5 = -2.5 (Correct).\nB: 4 + 3/2 = 5.5 (Incorrect).\nC: 4 - 5/2 = 1.5 (Incorrect).\nD: 4 - 3/2 = 2.5 (Incorrect).\nOnly A matches.",
+      "answer": "A",
+      "accept": null,
+      "shortcut": {
+        "technique": "plug-clean-number",
+        "trick": "Plug in $x = 0$: the original expression evaluates to $\\frac{-5}{2} = -2.5$. Only one choice equals $-2.5$.",
+        "steps": [
+          "Plug $x = 0$ into the original expression: $\\frac{4(0) - 5}{0 + 2} = -\\frac{5}{2} = -2.5$",
+          "Check A: $4 - \\frac{13}{0 + 2} = 4 - 6.5 = -2.5$ (Matches)",
+          "Check B, C, D at $x = 0$: they evaluate to $5.5$, $1.5$, and $2.5$ respectively"
+        ],
+        "trap": "Finding the remainder by calculating $-5 + 8 = 3$ instead of $-5 - 8 = -13$, which incorrectly leads to choice B.",
+        "trapChoice": "B"
+      },
+      "distractors": [
+        {
+          "choice": "B",
+          "why": "Made a sign error when subtracting: calculated $-5 - (-8) = +3$ instead of $-5 - 8 = -13$."
+        },
+        {
+          "choice": "C",
+          "why": "Separated the numerator into $\\frac{4x}{x} - \\frac{5}{x+2}$, incorrectly cancelling $x$ across the addition."
+        },
+        {
+          "choice": "D",
+          "why": "Subtracted $5 - 2 = 3$ to find the remainder instead of multiplying the quotient by the divisor."
+        }
+      ],
+      "explanation": "To rewrite the rational expression $\\frac{4x - 5}{x + 2}$ in quotient-plus-remainder form, rewrite the numerator to include a multiple of $(x + 2)$:\n\n$$4x - 5 = 4(x + 2) - 8 - 5 = 4(x + 2) - 13$$\n\nNow divide each term by $(x + 2)$:\n\n$$\\frac{4x - 5}{x + 2} = \\frac{4(x + 2) - 13}{x + 2} = \\frac{4(x + 2)}{x + 2} - \\frac{13}{x + 2} = 4 - \\frac{13}{x + 2}$$\n\nAlternatively, polynomial long division of $4x - 5$ by $x + 2$ gives a quotient of $4$ with a remainder of $-13$.",
+      "verify": {
+        "fn": "({ q, r }) => [0, 1, 3, -1].every(x => approx((4 * x - 5) / (x + 2), q + r / (x + 2)))",
+        "values": {
+          "A": "{\"q\": 4, \"r\": -13}",
+          "B": "{\"q\": 4, \"r\": 3}",
+          "C": "{\"q\": 4, \"r\": -5}",
+          "D": "{\"q\": 4, \"r\": -3}"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "grid",
+      "difficulty": 3,
+      "timeSec": 75,
+      "passage": null,
+      "stem": "If $(ax + 3)(bx - 2) = 10x^2 + kx - 6$ for all values of $x$, where $a$, $b$, and $k$ are positive integers and $a + b = 7$, what is the value of $k$?",
+      "choices": null,
+      "workings": "Expand left hand side:\n(ax + 3)(bx - 2) = ab*x^2 + (3b - 2a)x - 6.\nEquating coefficients with 10x^2 + kx - 6:\n1) ab = 10\n2) 3b - 2a = k\n3) Constant terms: 3 * (-2) = -6 (matches)\nGiven: a, b are positive integers, and a + b = 7.\nPairs of positive integers that multiply to 10:\nPair 1: {a, b} = {1, 10} -> sum = 11 != 7.\nPair 2: {a, b} = {2, 5} -> sum = 7. Matches!\nSo {a, b} = {2, 5}.\nWhich one is a and which is b?\nk is given as a positive integer:\nIf a = 2, b = 5: k = 3(5) - 2(2) = 15 - 4 = 11 > 0.\nIf a = 5, b = 2: k = 3(2) - 2(5) = 6 - 10 = -4 (not positive, but stem specifies k is a positive integer).\nTherefore, a = 2, b = 5, and k = 11.",
+      "answer": "11",
+      "accept": [
+        "11"
+      ],
+      "shortcut": {
+        "technique": "match-coefficients",
+        "trick": "Find $a$ and $b$ from $ab = 10$ and $a + b = 7$, then calculate $k = 3b - 2a$.",
+        "steps": [
+          "Positive integers multiplying to $10$ with sum $7$ are $2$ and $5$",
+          "Since $k > 0$, assign $b = 5$ and $a = 2$ so that $3b - 2a > 0$",
+          "$k = 3(5) - 2(2) = 15 - 4 = 11$"
+        ],
+        "trap": "Swapping $a$ and $b$ gives $3(2) - 2(5) = -4$, which is not positive.",
+        "trapChoice": null
+      },
+      "distractors": null,
+      "explanation": "Expanding the left side of the equation:\n\n$$(ax + 3)(bx - 2) = abx^2 - 2ax + 3bx - 6 = abx^2 + (3b - 2a)x - 6$$\n\nEquating coefficients on both sides of the identity:\n1. $ab = 10$\n2. $k = 3b - 2a$\n\nWe are given that $a$ and $b$ are positive integers and $a + b = 7$. The factor pairs of $10$ are $(1, 10)$ and $(2, 5)$. The pair that adds to $7$ is $2$ and $5$.\n\nSince $k$ must be a positive integer, test the two possible assignments for $a$ and $b$:\n- If $a = 5$ and $b = 2$: $k = 3(2) - 2(5) = 6 - 10 = -4$ (not positive).\n- If $a = 2$ and $b = 5$: $k = 3(5) - 2(2) = 15 - 4 = 11$ (positive).\n\nTherefore, $k = 11$.",
+      "verify": {
+        "fn": "k => { const a = 2, b = 5; return a*b === 10 && a + b === 7 && k === 3*b - 2*a && k > 0; }",
+        "values": null
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 60,
+      "passage": null,
+      "stem": "Which of the following is equivalent to the expression $\\frac{(9x^2)^{3/2}}{3x^{-1}}$ for all $x > 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3x^2$"
+        },
+        {
+          "id": "B",
+          "text": "$9x^2$"
+        },
+        {
+          "id": "C",
+          "text": "$3x^4$"
+        },
+        {
+          "id": "D",
+          "text": "$9x^4$"
+        }
+      ],
+      "workings": "Simplify the numerator: (9x^2)^(3/2) = 9^(3/2) * (x^2)^(3/2) = (sqrt(9))^3 * x^(2 * 3/2) = 3^3 * x^3 = 27x^3.\nDenominator is 3x^(-1).\nDivide: (27x^3) / (3x^(-1)) = (27/3) * x^(3 - (-1)) = 9 * x^(3 + 1) = 9x^4.\nChoice D is correct. Distractors: A is (9x^3)/(3x) = 3x^2 (dropping power on 9 and subtracting exponents wrong). B is 27x^3 / 3x^1 = 9x^2 (misinterpreting negative exponent). C is 9x^3 / 3x^(-1) = 3x^4 (failing to apply power to 9).",
+      "answer": "D",
+      "accept": null,
+      "shortcut": {
+        "technique": "plug-clean-number",
+        "trick": "Plug in $x = 1$ to quickly eliminate wrong coefficients, then check $x = 2$ if needed.",
+        "steps": [
+          "At $x = 1$, the expression evaluates to $\\frac{9^{3/2}}{3(1)^{-1}} = \\frac{27}{3} = 9$, which eliminates choices A and C.",
+          "At $x = 2$, the expression is $\\frac{(36)^{3/2}}{3(1/2)} = \\frac{216}{1.5} = 144$.",
+          "Evaluate remaining choices at $x = 2$: $9(2^4) = 144$ (Choice D), whereas $9(2^2) = 36$ (Choice B)."
+        ],
+        "trap": "Applying the $3/2$ exponent only to $x$ and not to the coefficient 9 yields $\\frac{9x^3}{3x^{-1}} = 3x^4$.",
+        "trapChoice": "C"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Failed to raise the coefficient 9 to the $3/2$ power and subtracted the exponents as $3 - 1 = 2$ instead of $3 - (-1) = 4$."
+        },
+        {
+          "choice": "B",
+          "why": "Raised 9 to the $3/2$ power correctly but computed the variable exponent as $3 - 1 = 2$ instead of $3 - (-1) = 4$."
+        },
+        {
+          "choice": "C",
+          "why": "Distributed the $3/2$ exponent to $x^2$ but forgot to apply it to 9, leaving $\\frac{9x^3}{3x^{-1}} = 3x^4$."
+        }
+      ],
+      "explanation": "To simplify the expression, apply exponent rules to the numerator and denominator.\n\nFirst, apply the power of a product rule to the numerator:\n$$(9x^2)^{3/2} = 9^{3/2} \\cdot (x^2)^{3/2}$$\n\nEvaluate each factor:\n$$9^{3/2} = (\\sqrt{9})^3 = 3^3 = 27$$\n$$(x^2)^{3/2} = x^{2 \\cdot \\frac{3}{2}} = x^3$$\n\nSo the numerator simplifies to $27x^3$.\n\nNow divide the numerator by the denominator:\n$$\\frac{27x^3}{3x^{-1}} = \\left(\\frac{27}{3}\\right) \\cdot x^{3 - (-1)} = 9x^{3 + 1} = 9x^4$$\n\nThus, the expression is equivalent to $9x^4$.",
+      "verify": {
+        "fn": "val => { const x = 2; const expected = Math.pow(9*x*x, 1.5) / (3/x); const evalChoice = { \"3x^2\": 3*x*x, \"9x^2\": 9*x*x, \"3x^4\": 3*Math.pow(x,4), \"9x^4\": 9*Math.pow(x,4) }; return approx(expected, evalChoice[val]); }",
+        "values": {
+          "A": "\"3x^2\"",
+          "B": "\"9x^2\"",
+          "C": "\"3x^4\"",
+          "D": "\"9x^4\""
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 90,
+      "passage": null,
+      "stem": "Which of the following is equivalent to the expression $\\frac{x^3 - 4x}{2x^2 - 8x + 8} \\cdot \\frac{x^2 - 4}{x^2 + 2x}$ for all $x > 2$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{x + 2}{2}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{x - 2}{2}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{(x + 2)^2}{2(x - 2)}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{x(x + 2)}{2}$"
+        }
+      ],
+      "workings": "Factor each polynomial:\nNumerator 1: x^3 - 4x = x(x^2 - 4) = x(x - 2)(x + 2)\nDenominator 1: 2x^2 - 8x + 8 = 2(x^2 - 4x + 4) = 2(x - 2)^2\nNumerator 2: x^2 - 4 = (x - 2)(x + 2)\nDenominator 2: x^2 + 2x = x(x + 2)\n\nProduct: [x(x - 2)(x + 2) / (2(x - 2)^2)] * [(x - 2)(x + 2) / (x(x + 2))]\n= [x * (x - 2)^2 * (x + 2)^2] / [2x * (x - 2)^2 * (x + 2)]\nCancel x: cancels completely.\nCancel (x - 2)^2: cancels completely.\nCancel (x + 2): one factor in denominator cancels with one factor in numerator, leaving (x + 2) in numerator.\nResult: (x + 2) / 2.\nChoice A is correct.",
+      "answer": "A",
+      "accept": null,
+      "shortcut": {
+        "technique": "plug-clean-number",
+        "trick": "Pick a clean test value like $x = 4$ to evaluate the expression directly and test against the choices.",
+        "steps": [
+          "At $x = 4$, the first fraction is $\\frac{48}{8} = 6$ and the second is $\\frac{12}{24} = \\frac{1}{2}$.",
+          "Multiply the two values: $6 \\cdot \\frac{1}{2} = 3$.",
+          "Evaluate choice A at $x = 4$: $\\frac{4 + 2}{2} = 3$. Choices B, C, and D give 1, 9, and 12."
+        ],
+        "trap": "Factoring and canceling the binomials correctly but forgetting to cancel the common factor of $x$ leaves an extra $x$ in the numerator.",
+        "trapChoice": "D"
+      },
+      "distractors": [
+        {
+          "choice": "B",
+          "why": "Inverted the sign in the remaining binomial factor, leading to $\\frac{x - 2}{2}$ instead of $\\frac{x + 2}{2}$."
+        },
+        {
+          "choice": "C",
+          "why": "Canceled only one factor of $(x - 2)$ from the numerator and denominator instead of both."
+        },
+        {
+          "choice": "D",
+          "why": "Forgot to cancel the monomial factor $x$ from the first numerator and second denominator."
+        }
+      ],
+      "explanation": "Factor each numerator and denominator completely:\n\n1. First numerator: $x^3 - 4x = x(x^2 - 4) = x(x - 2)(x + 2)$\n2. First denominator: $2x^2 - 8x + 8 = 2(x^2 - 4x + 4) = 2(x - 2)^2$\n3. Second numerator: $x^2 - 4 = (x - 2)(x + 2)$\n4. Second denominator: $x^2 + 2x = x(x + 2)$\n\nSubstitute these factored expressions into the product:\n$$\\frac{x(x - 2)(x + 2)}{2(x - 2)^2} \\cdot \\frac{(x - 2)(x + 2)}{x(x + 2)}$$\n\nCombine the numerators and denominators:\n$$\\frac{x(x - 2)^2(x + 2)^2}{2x(x - 2)^2(x + 2)}$$\n\nCancel common factors present in both numerator and denominator:\n- The factor $x$ cancels out.\n- The factor $(x - 2)^2$ cancels out completely.\n- One factor of $(x + 2)$ cancels from the numerator and denominator, leaving $(x + 2)$ in the numerator.\n\nThis leaves:\n$$\\frac{x + 2}{2}$$",
+      "verify": {
+        "fn": "val => { const x = 4; const expected = ((Math.pow(x,3) - 4*x)/(2*x*x - 8*x + 8)) * ((x*x - 4)/(x*x + 2*x)); return approx(expected, val); }",
+        "values": {
+          "A": "3",
+          "B": "1",
+          "C": "9",
+          "D": "12"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 75,
+      "passage": null,
+      "stem": "In the equation $(2x^2 + ax - 3)(x^2 - 4x + b) = 2x^4 - 5x^3 - 5x^2 + 27x - 15$, $a$ and $b$ are constants. If the equation is true for all values of $x$, what is the value of $a + b$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-2$"
+        },
+        {
+          "id": "B",
+          "text": "$2$"
+        },
+        {
+          "id": "C",
+          "text": "$8$"
+        },
+        {
+          "id": "D",
+          "text": "$15$"
+        }
+      ],
+      "workings": "Identity must hold for all x, so matching coefficients:\nConstant term on LHS: (-3) * b = -3b.\nConstant term on RHS: -15.\n-3b = -15 => b = 5.\n\nx^3 term on LHS: (2x^2)(-4x) + (ax)(x^2) = -8x^3 + ax^3 = (a - 8)x^3.\nx^3 term on RHS: -5x^3.\na - 8 = -5 => a = 3.\n\nCheck x^2 term: (2x^2)(b) + (ax)(-4x) + (-3)(x^2) = 2(5) - 4(3) - 3 = 10 - 12 - 3 = -5. Matches -5x^2.\nCheck x term: (ax)(b) + (-3)(-4x) = 3(5) + 12 = 15 + 12 = 27. Matches 27x.\n\nAsk is a + b: 3 + 5 = 8.\nChoice C is correct.",
+      "answer": "C",
+      "accept": null,
+      "shortcut": {
+        "technique": "match-coefficients",
+        "trick": "Match the constant terms to solve for $b$, then match the $x^3$ coefficients to solve for $a$.",
+        "steps": [
+          "Match constant terms: $(-3)(b) = -15 \\implies b = 5$.",
+          "Match $x^3$ coefficients: $(2)(-4) + a = -5 \\implies -8 + a = -5 \\implies a = 3$.",
+          "Add the two values: $a + b = 3 + 5 = 8$."
+        ],
+        "trap": "Multiplying $a$ and $b$ to get $3 \\cdot 5 = 15$ instead of finding their sum $a + b$.",
+        "trapChoice": "D"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Made a sign error when solving $-3b = -15$, obtaining $b = -5$, and then calculated $a + b = 3 + (-5) = -2$."
+        },
+        {
+          "choice": "B",
+          "why": "Subtracted the constants to compute $b - a = 5 - 3 = 2$ instead of their sum $a + b$."
+        },
+        {
+          "choice": "D",
+          "why": "Found $a = 3$ and $b = 5$ correctly, but multiplied them ($a \\cdot b = 15$) instead of adding them ($a + b$)."
+        }
+      ],
+      "explanation": "Because the equation is true for all values of $x$, it is a polynomial identity, meaning the coefficients of corresponding powers of $x$ on both sides must be equal.\n\nFirst, match the constant terms:\n$$(-3)(b) = -15 \\implies b = 5$$\n\nNext, determine which terms produce an $x^3$ term when the left side is expanded:\n$$(2x^2)(-4x) + (ax)(x^2) = -8x^3 + ax^3 = (a - 8)x^3$$\n\nSet this equal to the $x^3$ term on the right side ($-5x^3$):\n$$a - 8 = -5 \\implies a = 3$$\n\nNow compute $a + b$:\n$$a + b = 3 + 5 = 8$$",
+      "verify": {
+        "fn": "val => { const b = -15 / -3; const a = -5 - (2 * -4); return val === a + b; }",
+        "values": {
+          "A": "-2",
+          "B": "2",
+          "C": "8",
+          "D": "15"
+        }
+      },
+      "newTechnique": null
+    }
+  ]
+}

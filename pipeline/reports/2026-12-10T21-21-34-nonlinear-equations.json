@@ -1,0 +1,648 @@
+{
+  "blueprint": {
+    "exam": "sat",
+    "section": "math",
+    "domain": "advanced-math",
+    "skill": "nonlinear-equations",
+    "idPrefix": "sat-m-adv-nonlin",
+    "description": "Digital SAT nonlinear equations questions test solving radical, rational, and absolute value equations, as well as systems combining linear and nonlinear equations. Students must solve for specific coordinates or expressions, check for extraneous solutions, and analyze constants that dictate the number of intersection points.",
+    "subskills": [
+      "Solve radical equations in one variable and identify or reject extraneous solutions",
+      "Solve rational equations by clearing algebraic denominators and checking domain constraints",
+      "Solve systems of equations consisting of one linear equation and one quadratic equation",
+      "Determine the number of solutions to a linear-quadratic system using the discriminant",
+      "Find values of constants such that a linear-quadratic system has zero, one, or two real solutions",
+      "Solve simple absolute value or cubic polynomial equations through factoring and substitution"
+    ],
+    "techniques": [
+      "substitute-the-solved",
+      "backsolve",
+      "cross-multiply",
+      "check-extraneous",
+      "discriminant-for-systems"
+    ],
+    "traps": [
+      "Failing to substitute candidate roots back into radical or rational equations to reject extraneous roots",
+      "Squaring each term individually instead of squaring the entire binomial side (e.g., expanding $(\\sqrt{x} + 2)^2$ as $x + 4$ rather than $x + 4\\sqrt{x} + 4$)",
+      "Solving for $x$ in a system of equations when the stem explicitly asks for $y$, $x + y$, or $xy$",
+      "Dividing both sides of an equation by a variable expression (such as dividing $x^2 = 3x$ by $x$), which inadvertently deletes the root $x = 0$",
+      "Confusing zero intersections ($B^2 - 4AC < 0$) with one tangent intersection ($B^2 - 4AC = 0$)"
+    ],
+    "formats": {
+      "mcq": 14,
+      "grid": 6
+    },
+    "difficulty": {
+      "1": 3,
+      "2": 4,
+      "3": 6,
+      "4": 5,
+      "5": 2
+    },
+    "notes": [
+      "Do not overlap with pure quadratic parabola features (vertex form, axis of symmetry), which belong in Quadratic functions.",
+      "For systems with two solutions, clearly specify which solution is needed (e.g., 'where $x > 0$', or asking for the sum or product of the solutions).",
+      "All figures must be omitted; express geometric relationships purely through equations and points of intersection.",
+      "Ensure grid-in questions for radical/rational equations have unique, well-defined numeric answers with extraneous roots already filtered out."
+    ]
+  },
+  "usage": {
+    "generate": {
+      "calls": 2,
+      "input": 12192,
+      "output": 9142,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.086853,
+      "bdt": 10.856625
+    },
+    "revise": {
+      "calls": 1,
+      "input": 8638,
+      "output": 6378,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.060792,
+      "bdt": 7.599
+    },
+    "solve": {
+      "calls": 16,
+      "input": 4217,
+      "output": 3060,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.0036400499999999993,
+      "bdt": 0.43509125
+    },
+    "critic": {
+      "calls": 8,
+      "input": 14415,
+      "output": 1967,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.036375,
+      "bdt": 4.546875
+    }
+  },
+  "outcomes": [
+    {
+      "id": "sat-m-adv-nonlin-0001",
+      "format": "mcq",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "B",
+        "B"
+      ],
+      "key": "B",
+      "flags": [],
+      "stem": "What value of $x$ satisfies the equation $\\sqrt{3x + 7} = 4$?"
+    },
+    {
+      "id": "sat-m-adv-nonlin-0002",
+      "format": "grid",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "4",
+        "4"
+      ],
+      "key": "4",
+      "flags": [],
+      "stem": "What value of $x$ satisfies the equation $\\frac{45}{2x + 1} = 5$?"
+    },
+    {
+      "id": "sat-m-adv-nonlin-0003",
+      "format": "mcq",
+      "difficulty": 2,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "D",
+        "D"
+      ],
+      "key": "D",
+      "flags": [],
+      "stem": "$$y = x^2 - 5$$  \n$$y = 2x + 3$$  \n\nThe given system of equations has two real solutions $(x, y)$. If $(x, y)$ is a solution for which $x > 0$, what is the value of $y$?"
+    },
+    {
+      "id": "sat-m-adv-nonlin-0004",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "B",
+        "B"
+      ],
+      "key": "B",
+      "flags": [],
+      "stem": "What is the set of all real solutions to the equation $\\sqrt{2x + 11} = x - 2$?"
+    },
+    {
+      "id": "sat-m-adv-nonlin-0005",
+      "format": "grid",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "9",
+        "9"
+      ],
+      "key": "9",
+      "flags": [],
+      "stem": "$$y = x^2 - 6x + c$$  \n$$y = 2x - 7$$  \n\nIn the given system of equations, $c$ is a constant. If the system has exactly one real solution $(x, y)$, what is the value of $c$?"
+    },
+    {
+      "id": "sat-m-adv-nonlin-0006",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 2,
+      "solves": [
+        "A",
+        "A"
+      ],
+      "key": "A",
+      "flags": [],
+      "stem": "Which of the following is the complete set of real solutions to the equation $\\frac{x^2 - 2x}{x - 5} = \\frac{15}{x - 5}$?"
+    },
+    {
+      "id": "sat-m-adv-nonlin-0007",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "B",
+        "B"
+      ],
+      "key": "B",
+      "flags": [],
+      "stem": "$$\\begin{aligned} y &= 2x^2 - 5x + 1 \\\\ 3x - y &= 5 \\end{aligned}$$\n\nIf $(x_1, y_1)$ and $(x_2, y_2)$ are the two distinct solutions to the system of equations above, what is the value of $y_1 + y_2$?"
+    },
+    {
+      "id": "sat-m-adv-nonlin-0008",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "B",
+        "B"
+      ],
+      "key": "B",
+      "flags": [],
+      "stem": "In the system of equations below, $a$ is a positive constant.\n\n$$\\begin{aligned} y &= x^2 - 2x + 4 \\\\ y &= ax - 5 \\end{aligned}$$\n\nIf the system has exactly one real solution, what is the value of $a$?"
+    }
+  ],
+  "items": [
+    {
+      "format": "mcq",
+      "difficulty": 1,
+      "timeSec": 35,
+      "passage": null,
+      "stem": "What value of $x$ satisfies the equation $\\sqrt{3x + 7} = 4$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-1$"
+        },
+        {
+          "id": "B",
+          "text": "$3$"
+        },
+        {
+          "id": "C",
+          "text": "$9$"
+        },
+        {
+          "id": "D",
+          "text": "$16$"
+        }
+      ],
+      "workings": "Equation: sqrt(3x + 7) = 4.\nSquare both sides: 3x + 7 = 16.\nSubtract 7: 3x = 9.\nDivide by 3: x = 3.\nCheck: sqrt(3(3) + 7) = sqrt(9 + 7) = sqrt(16) = 4. True.\nTesting choices:\nA: -1 gives sqrt(3(-1)+7) = sqrt(4) = 2 != 4.\nB: 3 gives sqrt(3(3)+7) = sqrt(16) = 4. Correct.\nC: 9 gives sqrt(3(9)+7) = sqrt(34) != 4.\nD: 16 gives sqrt(3(16)+7) = sqrt(55) != 4.\nExactly choice B is correct.",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "backsolve",
+        "trick": "Plug the choices into $\\sqrt{3x + 7}$ to see which one equals 4.",
+        "steps": [
+          "Test $x = 3$: $\\sqrt{3(3) + 7} = \\sqrt{9 + 7} = \\sqrt{16} = 4$",
+          "Since $4 = 4$, $x = 3$ is immediately confirmed"
+        ],
+        "trap": "Subtracting 7 without squaring 4 first gives $3x = -3 \\implies x = -1$, leading to choice A.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Failed to square the right side of the equation, solving $3x + 7 = 4 \\implies 3x = -3 \\implies x = -1$."
+        },
+        {
+          "choice": "C",
+          "why": "Squared 4 to get 16 and subtracted 7 to reach $3x = 9$, but forgot to divide by 3."
+        },
+        {
+          "choice": "D",
+          "why": "Squared 4 to get 16 and mistook that value for $x$ without solving for the expression under the radical."
+        }
+      ],
+      "explanation": "To solve the equation for $x$, eliminate the radical by squaring both sides:  \n$$\\left(\\sqrt{3x + 7}\\right)^2 = 4^2$$  \n$$3x + 7 = 16$$  \n\nNext, isolate the variable term by subtracting $7$ from both sides:  \n$$3x = 9$$  \n\nFinally, divide both sides by $3$:  \n$$x = 3$$  \n\nChecking this in the original equation: $\\sqrt{3(3) + 7} = \\sqrt{9 + 7} = \\sqrt{16} = 4$, which verifies that $x = 3$ is correct.",
+      "verify": {
+        "fn": "x => Math.sqrt(3 * x + 7) === 4",
+        "values": {
+          "A": "-1",
+          "B": "3",
+          "C": "9",
+          "D": "16"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "grid",
+      "difficulty": 1,
+      "timeSec": 40,
+      "passage": null,
+      "stem": "What value of $x$ satisfies the equation $\\frac{45}{2x + 1} = 5$?",
+      "choices": null,
+      "workings": "Equation: 45 / (2x + 1) = 5.\nMultiply both sides by (2x + 1): 45 = 5(2x + 1).\nDivide both sides by 5: 9 = 2x + 1.\nSubtract 1: 8 = 2x.\nDivide by 2: x = 4.\nCheck: 45 / (2(4) + 1) = 45 / 9 = 5. Correct.",
+      "answer": "4",
+      "accept": [
+        "4"
+      ],
+      "shortcut": {
+        "technique": "cross-multiply",
+        "trick": "Divide 45 by 5 to find the denominator directly: $2x + 1 = 9$.",
+        "steps": [
+          "Recognize that $\\frac{45}{\\text{denominator}} = 5$, so the denominator must be $9$",
+          "Set $2x + 1 = 9$",
+          "Subtract 1 and divide by 2: $2x = 8 \\implies x = 4$"
+        ],
+        "trap": "Multiplying only the numerator by 5 instead of clearing the denominator.",
+        "trapChoice": null
+      },
+      "distractors": null,
+      "explanation": "To solve the rational equation, multiply both sides by the denominator $(2x + 1)$ to clear the fraction:  \n$$45 = 5(2x + 1)$$  \n\nDivide both sides by $5$:  \n$$9 = 2x + 1$$  \n\nSubtract $1$ from both sides:  \n$$8 = 2x$$  \n\nDivide both sides by $2$:  \n$$x = 4$$  \n\nSubstitute $x = 4$ into the original equation to check for division by zero: $\\frac{45}{2(4) + 1} = \\frac{45}{9} = 5$, which confirms the solution.",
+      "verify": {
+        "fn": "x => 45 / (2 * x + 1) === 5",
+        "values": null
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 2,
+      "timeSec": 50,
+      "passage": null,
+      "stem": "$$y = x^2 - 5$$  \n$$y = 2x + 3$$  \n\nThe given system of equations has two real solutions $(x, y)$. If $(x, y)$ is a solution for which $x > 0$, what is the value of $y$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-1$"
+        },
+        {
+          "id": "B",
+          "text": "$4$"
+        },
+        {
+          "id": "C",
+          "text": "$8$"
+        },
+        {
+          "id": "D",
+          "text": "$11$"
+        }
+      ],
+      "workings": "System:\ny = x^2 - 5\ny = 2x + 3\nEquate y: x^2 - 5 = 2x + 3\nx^2 - 2x - 8 = 0\nFactor: (x - 4)(x + 2) = 0\nx = 4 or x = -2\nThe question specifies x > 0, so x = 4.\nThe question asks for the value of y, NOT x!\ny = 2(4) + 3 = 11 (or y = 4^2 - 5 = 11).\nChoices:\nA: -1 (the y-value for x = -2: 2(-2) + 3 = -1)\nB: 4 (the value of x, classic ask trap)\nC: 8 (from the constant term in x^2 - 2x - 8 = 0)\nD: 11 (correct)",
+      "answer": "D",
+      "accept": null,
+      "shortcut": {
+        "technique": "substitute-the-solved",
+        "trick": "Set the equations equal, solve for positive $x$, then plug $x$ into $y = 2x + 3$ to find $y$.",
+        "steps": [
+          "Set $x^2 - 5 = 2x + 3 \\implies x^2 - 2x - 8 = 0$",
+          "Factor: $(x - 4)(x + 2) = 0$, so $x = 4$ since $x > 0$",
+          "Substitute $x = 4$ into $y = 2(4) + 3 = 11$"
+        ],
+        "trap": "Stopping after finding $x = 4$ and choosing 4 when the question asks for $y$.",
+        "trapChoice": "B"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Used the rejected negative root $x = -2$ to compute $y = 2(-2) + 3 = -1$ instead of using $x > 0$."
+        },
+        {
+          "choice": "B",
+          "why": "Solved for $x = 4$ correctly but forgot that the question asks for the value of $y$."
+        },
+        {
+          "choice": "C",
+          "why": "Took the constant magnitude from the standard quadratic form $x^2 - 2x - 8 = 0$ as the answer."
+        }
+      ],
+      "explanation": "Since both equations are already solved for $y$, equate the right-hand sides:  \n$$x^2 - 5 = 2x + 3$$  \n\nRearrange into standard quadratic form:  \n$$x^2 - 2x - 8 = 0$$  \n\nFactor the quadratic equation:  \n$$(x - 4)(x + 2) = 0$$  \n\nThis gives $x = 4$ or $x = -2$. The problem specifies that $x > 0$, so $x = 4$.  \n\nThe question asks for the value of $y$. Substitute $x = 4$ into either original equation:  \n$$y = 2(4) + 3 = 8 + 3 = 11$$  \n\nDouble-checking with the first equation: $y = 4^2 - 5 = 16 - 5 = 11$.",
+      "verify": {
+        "fn": "y => { const x = (y - 3) / 2; return x > 0 && y === x*x - 5 && y === 2*x + 3; }",
+        "values": {
+          "A": "-1",
+          "B": "4",
+          "C": "8",
+          "D": "11"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 60,
+      "passage": null,
+      "stem": "What is the set of all real solutions to the equation $\\sqrt{2x + 11} = x - 2$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\{-1\\}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\{7\\}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\{-1, 7\\}$"
+        },
+        {
+          "id": "D",
+          "text": "There are no real solutions."
+        }
+      ],
+      "workings": "Equation: sqrt(2x + 11) = x - 2\nSquare both sides:\n2x + 11 = (x - 2)^2\n2x + 11 = x^2 - 4x + 4\n0 = x^2 - 6x - 7\n(x - 7)(x + 1) = 0\nCandidate solutions: x = 7, x = -1\nCheck x = 7:\nLHS = sqrt(2(7) + 11) = sqrt(25) = 5\nRHS = 7 - 2 = 5\n5 = 5 (Valid)\nCheck x = -1:\nLHS = sqrt(2(-1) + 11) = sqrt(9) = 3\nRHS = -1 - 2 = -3\n3 != -3 (Extraneous root! Reject x = -1)\nTherefore, the only real solution is {7}.\nChoices:\nA: {-1}\nB: {7}\nC: {-1, 7}\nD: No real solutions\nOnly B is correct.",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "check-extraneous",
+        "trick": "The right side $x - 2$ must be nonnegative because a principal square root is never negative, so $x \\ge 2$.",
+        "steps": [
+          "Notice $\\sqrt{2x + 11} \\ge 0$, which requires $x - 2 \\ge 0 \\implies x \\ge 2$",
+          "Immediately eliminate $x = -1$ without even squaring",
+          "Test $x = 7$: $\\sqrt{2(7) + 11} = 5$ and $7 - 2 = 5$, confirming $\\{7\\}$"
+        ],
+        "trap": "Failing to check candidate roots in the original equation and keeping the extraneous root $x = -1$.",
+        "trapChoice": "C"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Selected only the extraneous root $x = -1$, which yields $\\sqrt{9} = 3 \\neq -3$."
+        },
+        {
+          "choice": "C",
+          "why": "Solved the algebraic quadratic correctly but forgot to test the candidates in the original radical equation to discard the extraneous solution."
+        },
+        {
+          "choice": "D",
+          "why": "Concluded incorrectly that both candidate solutions were extraneous."
+        }
+      ],
+      "explanation": "To solve $\\sqrt{2x + 11} = x - 2$, square both sides:  \n$$2x + 11 = (x - 2)^2$$  \n$$2x + 11 = x^2 - 4x + 4$$  \n\nMove all terms to one side to set the equation to zero:  \n$$x^2 - 6x - 7 = 0$$  \n\nFactor the quadratic equation:  \n$$(x - 7)(x + 1) = 0$$  \n\nThis yields two candidate solutions: $x = 7$ and $x = -1$.  \n\nSquaring both sides can introduce extraneous solutions, so each candidate must be tested in the original equation:  \n- For $x = 7$:  \n  $$\\sqrt{2(7) + 11} = \\sqrt{25} = 5$$  \n  $$7 - 2 = 5$$  \n  Since $5 = 5$, $x = 7$ is a valid solution.  \n\n- For $x = -1$:  \n  $$\\sqrt{2(-1) + 11} = \\sqrt{9} = 3$$  \n  $$-1 - 2 = -3$$  \n  Because the principal square root is non-negative, $3 \\neq -3$. Thus, $x = -1$ is an extraneous solution.  \n\nTherefore, the only real solution is $\\{7\\}$.",
+      "verify": {
+        "fn": "arr => { const sol = [-1, 7].filter(x => Math.sqrt(2*x + 11) === x - 2); return arr.length === sol.length && arr.every((v, i) => v === sol[i]); }",
+        "values": {
+          "A": "[-1]",
+          "B": "[7]",
+          "C": "[-1, 7]",
+          "D": "[]"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "grid",
+      "difficulty": 3,
+      "timeSec": 65,
+      "passage": null,
+      "stem": "$$y = x^2 - 6x + c$$  \n$$y = 2x - 7$$  \n\nIn the given system of equations, $c$ is a constant. If the system has exactly one real solution $(x, y)$, what is the value of $c$?",
+      "choices": null,
+      "workings": "System:\ny = x^2 - 6x + c\ny = 2x - 7\nSet equations equal:\nx^2 - 6x + c = 2x - 7\nx^2 - 8x + (c + 7) = 0\nFor exactly one real solution, discriminant must be 0:\nDelta = B^2 - 4AC = (-8)^2 - 4(1)(c + 7) = 0\n64 - 4(c + 7) = 0\n4(c + 7) = 64\nc + 7 = 16\nc = 9.\nCheck:\nx^2 - 8x + 16 = 0 -> (x - 4)^2 = 0 -> x = 4 (one solution).\nIf x = 4: y = 2(4) - 7 = 1.\nQuadratic: y = 4^2 - 6(4) + 9 = 16 - 24 + 9 = 1. Matches.\nAnswer is 9.",
+      "answer": "9",
+      "accept": [
+        "9"
+      ],
+      "shortcut": {
+        "technique": "discriminant-for-systems",
+        "trick": "Combine into $x^2 - 8x + (c + 7) = 0$ and set $B^2 - 4AC = 0$ for a single intersection point.",
+        "steps": [
+          "Equate: $x^2 - 6x + c = 2x - 7 \\implies x^2 - 8x + (c + 7) = 0$",
+          "Set the discriminant to zero: $(-8)^2 - 4(1)(c + 7) = 0$",
+          "Solve: $64 = 4(c + 7) \\implies 16 = c + 7 \\implies c = 9$"
+        ],
+        "trap": "Forgetting to move $-7$ across the equals sign, setting $(-8)^2 - 4c = 0$ and finding $c = 16$.",
+        "trapChoice": null
+      },
+      "distractors": null,
+      "explanation": "To determine when the system has exactly one real solution, set the two expressions for $y$ equal to each other:  \n$$x^2 - 6x + c = 2x - 7$$  \n\nMove all terms to one side to form a quadratic equation in standard form $Ax^2 + Bx + C = 0$:  \n$$x^2 - 8x + (c + 7) = 0$$  \n\nHere, $A = 1$, $B = -8$, and the constant term is $C = c + 7$.  \n\nA quadratic equation has exactly one real solution if and only if its discriminant equals zero:  \n$$B^2 - 4AC = 0$$  \n$$(-8)^2 - 4(1)(c + 7) = 0$$  \n$$64 - 4(c + 7) = 0$$  \n\nDivide by 4:  \n$$16 - (c + 7) = 0$$  \n$$c + 7 = 16$$  \n$$c = 9$$  \n\nWhen $c = 9$, the equation simplifies to $x^2 - 8x + 16 = 0$, which factors as $(x - 4)^2 = 0$, yielding exactly one intersection point at $x = 4$.",
+      "verify": {
+        "fn": "c => { const B = -8, A = 1, C = c + 7; return B*B - 4*A*C === 0; }",
+        "values": null
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 55,
+      "passage": null,
+      "stem": "Which of the following is the complete set of real solutions to the equation $\\frac{x^2 - 2x}{x - 5} = \\frac{15}{x - 5}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\{-3\\}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\{5\\}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\{-3, 5\\}$"
+        },
+        {
+          "id": "D",
+          "text": "The equation has no real solutions."
+        }
+      ],
+      "workings": "Equation: (x^2 - 2x)/(x - 5) = 15/(x - 5).\n1. Identify domain restriction: denominator cannot be zero, so x - 5 != 0 => x != 5.\n2. Multiply both sides by (x - 5):\n   x^2 - 2x = 15\n   x^2 - 2x - 15 = 0\n   (x - 5)(x + 3) = 0\n   Candidate roots: x = 5 and x = -3.\n3. Test candidate roots in original equation:\n   - For x = 5: Denominator x - 5 = 0, which is undefined. Hence, x = 5 is extraneous.\n   - For x = -3: Denominator is -3 - 5 = -8 != 0. Left side: ((-3)^2 - 2(-3))/(-8) = (9 + 6)/(-8) = -15/8. Right side: 15/(-8) = -15/8. Left = Right.\n4. Complete set of real solutions is {-3}.\n\nEvaluating choices:\n- A: {-3} (Correct)\n- B: {5} (Extraneous root only)\n- C: {-3, 5} (Included extraneous root)\n- D: No real solutions (Incorrect, x = -3 is valid)",
+      "answer": "A",
+      "accept": null,
+      "shortcut": {
+        "technique": "check-extraneous",
+        "trick": "When denominators match, equate numerators to find candidate solutions, then immediately eliminate any that make the denominator zero.",
+        "steps": [
+          "Equating numerators gives $x^2 - 2x = 15$, or $(x - 5)(x + 3) = 0$, yielding candidates $x = 5$ and $x = -3$.",
+          "Substitute into the denominator $x - 5$: candidate $x = 5$ causes division by zero, making it extraneous.",
+          "Only $x = -3$ yields a valid denominator, so the solution set is $\\{-3\\}$."
+        ],
+        "trap": "Solving the quadratic yields $x = 5$ and $x = -3$, and picking both without checking whether either candidate produces division by zero in the original equation.",
+        "trapChoice": "C"
+      },
+      "distractors": [
+        {
+          "choice": "B",
+          "why": "Selected the extraneous root $x = 5$ and discarded or missed the negative root $x = -3$."
+        },
+        {
+          "choice": "C",
+          "why": "Solved the quadratic equation $x^2 - 2x - 15 = 0$ correctly but forgot to check the domain restriction $x \\neq 5$."
+        },
+        {
+          "choice": "D",
+          "why": "Incorrectly assumed both solutions were extraneous or made an arithmetic error when solving the quadratic equation."
+        }
+      ],
+      "explanation": "To solve the equation $\\frac{x^2 - 2x}{x - 5} = \\frac{15}{x - 5}$, first establish the domain: the denominator cannot be zero, which means $x - 5 \\neq 0$, or $x \\neq 5$.\n\nBecause the denominators on both sides are identical, multiply both sides by $(x - 5)$:\n\n$$x^2 - 2x = 15$$\n\nSubtract $15$ from both sides to write the equation in standard quadratic form:\n\n$$x^2 - 2x - 15 = 0$$\n\nFactor the quadratic expression:\n\n$$(x - 5)(x + 3) = 0$$\n\nThis gives two candidate solutions: $x = 5$ and $x = -3$.\n\nNow substitute each candidate back into the original equation to test for extraneous solutions:\n- For $x = 5$: substituting into the denominator yields $5 - 5 = 0$. Since division by zero is undefined, $x = 5$ is an extraneous root.\n- For $x = -3$: the left side is $\\frac{(-3)^2 - 2(-3)}{-3 - 5} = \\frac{9 + 6}{-8} = -\\frac{15}{8}$, and the right side is $\\frac{15}{-3 - 5} = -\\frac{15}{8}$. Both sides are equal and defined.\n\nTherefore, the complete set of real solutions is $\\{-3\\}$.",
+      "verify": {
+        "fn": "sols => { if (!Array.isArray(sols)) return false; const isSol = x => { const d = x - 5; return Math.abs(d) > 1e-6 && approx((x*x - 2*x)/d, 15/d); }; if (!sols.every(isSol)) return false; const actual = [-10, -9, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(isSol); return sols.length === actual.length && sols.every(s => actual.some(a => approx(s, a))); }",
+        "values": {
+          "A": "[-3]",
+          "B": "[5]",
+          "C": "[-3, 5]",
+          "D": "[]"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 75,
+      "passage": null,
+      "stem": "$$\\begin{aligned} y &= 2x^2 - 5x + 1 \\\\ 3x - y &= 5 \\end{aligned}$$\n\nIf $(x_1, y_1)$ and $(x_2, y_2)$ are the two distinct solutions to the system of equations above, what is the value of $y_1 + y_2$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-2$"
+        },
+        {
+          "id": "B",
+          "text": "$2$"
+        },
+        {
+          "id": "C",
+          "text": "$4$"
+        },
+        {
+          "id": "D",
+          "text": "$8$"
+        }
+      ],
+      "workings": "System:\n1) y = 2x^2 - 5x + 1\n2) 3x - y = 5 => y = 3x - 5\nSubstitute y into the quadratic:\n3x - 5 = 2x^2 - 5x + 1\n0 = 2x^2 - 8x + 6\nDivide by 2:\nx^2 - 4x + 3 = 0\n(x - 1)(x - 3) = 0\nSo x_1 = 1, x_2 = 3.\nFind corresponding y-values:\ny_1 = 3(1) - 5 = -2\ny_2 = 3(3) - 5 = 4\nCalculate y_1 + y_2:\ny_1 + y_2 = -2 + 4 = 2.\nChoice B is 2.\nChoice C is 4 (the sum x_1 + x_2 = 1 + 3 = 4, a major trap).\nChoice A is -2 (just y_1).\nChoice D is 8.\nOnly B is correct.",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "substitute-the-solved",
+        "trick": "Isolate $y$ in the linear equation, substitute to find both $x$-values, and remember to plug back in for $y$ before adding.",
+        "steps": [
+          "Rearrange the linear equation to $y = 3x - 5$ and set equal: $2x^2 - 5x + 1 = 3x - 5$.",
+          "Solve $2x^2 - 8x + 6 = 0 \\implies x^2 - 4x + 3 = 0$, giving $x = 1$ and $x = 3$.",
+          "Find each $y$: $y_1 = 3(1) - 5 = -2$ and $y_2 = 3(3) - 5 = 4$. Their sum is $-2 + 4 = 2$."
+        ],
+        "trap": "Finding the $x$-values $1$ and $3$ and calculating their sum $1 + 3 = 4$ instead of finding the sum of the $y$-values.",
+        "trapChoice": "C"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Provided only the first $y$-value ($y_1 = -2$) instead of adding both $y$-values together."
+        },
+        {
+          "choice": "C",
+          "why": "Fell for the coordinate trap: correctly found $x_1 = 1$ and $x_2 = 3$, but calculated $x_1 + x_2 = 4$ instead of $y_1 + y_2$."
+        },
+        {
+          "choice": "D",
+          "why": "Applied Vieta's formula $-\\frac{b}{a}$ to $2x^2 - 8x + 6 = 0$ without dividing by $a = 2$, obtaining $-\\frac{-8}{1} = 8$."
+        }
+      ],
+      "explanation": "To find the solutions to the system, first solve the linear equation for $y$:\n\n$$3x - y = 5 \\implies y = 3x - 5$$\n\nSubstitute this expression for $y$ into the quadratic equation:\n\n$$3x - 5 = 2x^2 - 5x + 1$$\n\nMove all terms to one side to set the equation to zero:\n\n$$2x^2 - 8x + 6 = 0$$\n\nDivide the entire equation by $2$:\n\n$$x^2 - 4x + 3 = 0$$\n\nFactor the quadratic:\n\n$$(x - 1)(x - 3) = 0$$\n\nThis gives $x_1 = 1$ and $x_2 = 3$.\n\nNow find the corresponding $y$-values using $y = 3x - 5$:\n- For $x_1 = 1$: $y_1 = 3(1) - 5 = -2$\n- For $x_2 = 3$: $y_2 = 3(3) - 5 = 4$\n\nThe question asks for $y_1 + y_2$:\n\n$$y_1 + y_2 = -2 + 4 = 2$$",
+      "verify": {
+        "fn": "val => { const y1 = 3 * 1 - 5; const y2 = 3 * 3 - 5; return approx(val, y1 + y2); }",
+        "values": {
+          "A": "-2",
+          "B": "2",
+          "C": "4",
+          "D": "8"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 75,
+      "passage": null,
+      "stem": "In the system of equations below, $a$ is a positive constant.\n\n$$\\begin{aligned} y &= x^2 - 2x + 4 \\\\ y &= ax - 5 \\end{aligned}$$\n\nIf the system has exactly one real solution, what is the value of $a$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$4$"
+        },
+        {
+          "id": "C",
+          "text": "$6$"
+        },
+        {
+          "id": "D",
+          "text": "$8$"
+        }
+      ],
+      "workings": "System:\ny = x^2 - 2x + 4\ny = ax - 5\nEquate:\nx^2 - 2x + 4 = ax - 5\nx^2 - (a + 2)x + 9 = 0\nFor exactly one real solution, discriminant B^2 - 4AC = 0:\n[-(a + 2)]^2 - 4(1)(9) = 0\n(a + 2)^2 - 36 = 0\n(a + 2)^2 = 36\nSince a is a positive constant, a + 2 > 0:\na + 2 = 6\na = 4.\nCheck:\nIf a = 4: x^2 - 6x + 9 = 0 => (x - 3)^2 = 0 => x = 3 (one solution).\nIf a = 2: (4)^2 - 36 = -20 < 0 (no solution).\nIf a = 6: (8)^2 - 36 = 28 > 0 (two solutions).\nIf a = 8: (10)^2 - 36 = 64 > 0 (two solutions).\nChoice B is correct.",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "discriminant-for-systems",
+        "trick": "Set the equations equal, combine like terms into standard quadratic form, and set the discriminant $B^2 - 4AC = 0$.",
+        "steps": [
+          "Equate and group terms: $x^2 - 2x + 4 = ax - 5 \\implies x^2 - (a + 2)x + 9 = 0$.",
+          "Set the discriminant to zero: $B^2 - 4AC = (a + 2)^2 - 4(1)(9) = 0$.",
+          "Solve $(a + 2)^2 = 36$: since $a > 0$, $a + 2 = 6$, so $a = 4$."
+        ],
+        "trap": "Ignoring the $-2x$ term when setting the discriminant, solving $a^2 - 36 = 0 \\implies a = 6$.",
+        "trapChoice": "C"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Mistakenly solved $a + 2 = 4$ instead of $a + 2 = 6$, or confused the discriminant formula with $B^2 - 4C$ evaluated incorrectly."
+        },
+        {
+          "choice": "C",
+          "why": "Forgot to combine the linear terms $-2x$ and $-ax$, writing $x^2 - ax + 9 = 0$ and solving $a^2 - 36 = 0 \\implies a = 6$."
+        },
+        {
+          "choice": "D",
+          "why": "Made a sign error when grouping terms, writing $x^2 - (a - 2)x + 9 = 0$, which led to $a - 2 = 6 \\implies a = 8$."
+        }
+      ],
+      "explanation": "To determine when the system has exactly one real solution, set the two expressions for $y$ equal to each other:\n\n$$x^2 - 2x + 4 = ax - 5$$\n\nRearrange all terms to the left side to put the equation in standard quadratic form $Ax^2 + Bx + C = 0$:\n\n$$x^2 - (a + 2)x + 9 = 0$$\n\nHere, the coefficients are $A = 1$, $B = -(a + 2)$, and $C = 9$.\n\nA quadratic equation has exactly one real solution if and only if its discriminant, $\\Delta = B^2 - 4AC$, equals zero:\n\n$$\\Delta = [-(a + 2)]^2 - 4(1)(9) = 0$$\n\n$$(a + 2)^2 - 36 = 0$$\n\n$$(a + 2)^2 = 36$$\n\nTaking the square root of both sides gives $a + 2 = 6$ or $a + 2 = -6$.\n\nBecause $a$ is specified to be a positive constant, we take the positive root:\n\n$$a + 2 = 6 \\implies a = 4$$",
+      "verify": {
+        "fn": "a => { const disc = Math.pow(a + 2, 2) - 36; return a > 0 && approx(disc, 0); }",
+        "values": {
+          "A": "2",
+          "B": "4",
+          "C": "6",
+          "D": "8"
+        }
+      },
+      "newTechnique": null
+    }
+  ]
+}

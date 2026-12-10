@@ -44,7 +44,7 @@ A free, game-like SAT prep site: short timed rounds, a shortcut ("trick") card o
 - **M2, core round:** multiple-choice and grid-in questions, shortcut card, scoring, combos, results.
 - **Part of M3:** skill ratings, stars and tiers; the winding world map; levels, streaks, daily goal; Leitner review boxes.
 - **The Arcade Neon redesign** and the **Brain bolt logo** (favicon, app icons, top bar).
-- **M1, the AI pipeline (`pipeline/`):** fully automatic, with 51 published questions so far.
+- **M1, the AI pipeline (`pipeline/`):** fully automatic and resumable, with 75 published questions so far (see the question run below).
 
 ### Finished but NOT merged yet: three branches
 
@@ -61,22 +61,45 @@ Results reported for each branch:
 - **M4:** type check clean, 100 tests and the build pass.
 - **M5:** type check clean, 48 tests and the build pass; initial JS is about 56–62 KB gzipped (budget 100 KB). Lighthouse was not run.
 
-### Running right now: the full question run
+### The question run: stopped, and yours to continue
 
-The automatic pipeline (`npm run pipeline:all`) was started in this checkout, with the owner's approval, to fill all 29 skills to about 20 questions each. It stops by itself at its spending cap.
+The fully automatic pipeline (`npm run pipeline:all`) fills all 29 SAT skills with questions. The owner stopped it partway through so you can continue it; you don't need to ask before resuming.
 
-- **What it writes:** `content/**`, `content/techniques/sat.yaml`, `pipeline/blueprints/sat/*.yaml` and `pipeline/reports/**`. Right now those show up as uncommitted changes in `git status`.
-- **Before touching `content/` or `pipeline/`, check whether it's still running.** On Windows: `Get-CimInstance Win32_Process -Filter "name='node.exe'" | Where-Object CommandLine -match 'pipeline'`.
-  - **While it runs:** don't edit, stage, commit or revert those files. Don't run `git checkout`, `git stash` or `git reset` in this checkout. Switching branches or merging here is also unsafe until it finishes, because it would disturb its files.
-  - **When it has finished:**
-    0. First run `git status` and `git log -3 --stat`. The Claude Code session that started the run may already have committed its output. If it has, skip to the totals.
-    1. Run `npm run content`, `npm test` and `npx svelte-check`.
-    2. Commit the new content, blueprints, technique cards and `pipeline/reports/ledger.jsonl` in one commit, for example "Add pipeline-generated questions for all skills". Report the totals from the run's report in `pipeline/reports/`.
-- `pipeline/lib/claude.ts` is an untracked leftover that nothing uses. Check with `rg "lib/claude"`; if nothing imports it, delete it.
+**Where it stands** (2026-12-11):
+- All 29 blueprints are written (`pipeline/blueprints/sat/`), and `content/techniques/sat.yaml` has 83 technique cards.
+- The content build has 75 published questions:
+  - Algebra: every skill has at least 8.
+  - Advanced Math: `equivalent-expressions` and `nonlinear-equations` have 8 each.
+  - Conventions: `subject-verb-agreement` has 8 and `pronoun-agreement` has 10.
+  - Every other skill has 0.
+- About $1.32 of the owner's hard cap of $3.85 is spent. The owner set "$4 max in total of all tests".
+- Spend is logged in `pipeline/reports/ledger.jsonl`, and the cap is `PIPELINE_BUDGET_USD` in `.env`. **Never raise the cap or edit `.env`.**
+
+**To continue, run this one command from the repo root:**
+
+```sh
+npm run pipeline:all
+```
+
+- **It resumes itself.** It skips blueprints that already exist, counts each skill's published questions, and fills the gaps in passes: every skill to 8, then 12, then 20. Skills are taken one world at a time in rotation, so every world gets playable skills before any one fills up.
+- **Each question is saved the moment it passes.** Each API call's cost is added to the ledger as soon as the call returns, so stopping and re-running loses at most the questions in progress.
+- **It stops by itself at the cap.** The normal end is the line `■ Stopped: spending cap reached.` (exit code 3); that's success, not an error. With about $2.50 left at about $0.02 per question, expect roughly 110–130 more questions, which won't reach 8 in every skill. That's fine; don't try to stretch the budget.
+- **It needs network access** to `https://tokens.bd/v1`. In Codex, allow network for this command, for example by running with a sandbox that permits network.
+- **It runs for an hour or more.** Run it in the background or with a long timeout, and don't start a second copy while one is running. On Windows you can check with `Get-CimInstance Win32_Process -Filter "name='node.exe'" | Where-Object CommandLine -match 'pipeline'`.
+- **If it stops early,** for example after `■ A skill run was stopped` or three failed skill runs in a row, read the newest `pipeline/reports/*.md` for the reason and run the same command again.
+
+**When it has stopped:**
+1. Run `npm run content`, `npm test` and `npm run check`. All must pass.
+2. Commit the new and changed files under `content/` and `pipeline/` (blueprints, reports, `ledger.jsonl`) in one commit, for example "Add pipeline-generated questions for all skills".
+3. Report only the totals: the final line of the run ("This run: generated X, published Y, rejected Z, cost $…") plus the number of published questions in the bank.
+
+Rejected questions are never written to content. Don't review, sample or hand-edit generated questions (rule 4).
+
+`pipeline/lib/claude.ts` is an untracked leftover that only re-exports `llm.ts`. Check with `rg "lib/claude"`; if nothing imports it, delete it.
 
 ## 4. Next task: merge the three branches and wire them together
 
-Do this only after the pipeline run has finished and its output is committed (section 3). If you can't wait, do the merge in a separate worktree, `git worktree add ../bh-merge main`, and bring the result back after the run ends.
+Do this only after the question run (section 3) has stopped and its output is committed. If you can't wait, do the merge in a separate worktree, `git worktree add ../bh-merge main`, and bring the result back after the run ends.
 
 Each branch's own hand-over notes, with exact functions, props and storage details, are in [docs/handoff/](docs/handoff/): `m3-progression.md`, `m4-games.md` and `m5-launch.md`. Read all three first.
 

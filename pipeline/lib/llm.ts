@@ -83,6 +83,8 @@ export class Llm {
 		critic: emptyUsage()
 	};
 	private maxCost: number;
+	/** Called after every API call with that call's cost, so spend is logged even if the run is killed. */
+	onCost: ((usd: number) => void) | null = null;
 	private models = new Map<string, ModelInfo>();
 	private noSchemaFormat = new Set<string>(); // models whose endpoint rejected json_schema
 	private anthropic: Anthropic | null = null;
@@ -158,7 +160,9 @@ export class Llm {
 		u.cacheRead += t.cacheRead;
 		u.cacheWrite += t.cacheWrite;
 		if (p) {
-			u.usd += (t.input * p.input + t.output * p.output + t.cacheRead * p.cacheRead + t.cacheWrite * p.cacheWrite) / 1e6;
+			const usd = (t.input * p.input + t.output * p.output + t.cacheRead * p.cacheRead + t.cacheWrite * p.cacheWrite) / 1e6;
+			u.usd += usd;
+			this.onCost?.(usd);
 			if (p.bdtInput != null && p.bdtOutput != null) {
 				// Cached tokens are billed at the input rate here: a slight over-estimate.
 				u.bdt += ((t.input + t.cacheRead + t.cacheWrite) * p.bdtInput + t.output * p.bdtOutput) / 1e6;

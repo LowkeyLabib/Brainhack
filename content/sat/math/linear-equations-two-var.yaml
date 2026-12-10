@@ -1,0 +1,432 @@
+exam: sat
+section: math
+domain: algebra
+skill: linear-equations-two-var
+items:
+  - id: sat-m-alg-lin2v-0001
+    rev: 1
+    difficulty: 1
+    timeSec: 35
+    format: mcq
+    stem: What is the slope of the line given by the equation $5x + 2y = 18$?
+    choices:
+      - id: A
+        text: $-\frac{5}{2}$
+      - id: B
+        text: $-\frac{2}{5}$
+      - id: C
+        text: $\frac{2}{5}$
+      - id: D
+        text: $\frac{5}{2}$
+    answer: A
+    shortcut:
+      technique: std-form-shortcuts
+      trick: In standard form $Ax + By = C$, the slope is simply $-\frac{A}{B}$.
+      steps:
+        - Identify $A = 5$ and $B = 2$.
+        - Slope $= -\frac{A}{B} = -\frac{5}{2}$.
+      trap: Forgetting the negative sign gives $\frac{5}{2}$.
+      trapChoice: D
+    distractors:
+      B: Inverted the ratio and used $-B/A$ instead of $-A/B$.
+      C: Inverted the ratio and forgot the negative sign, computing $B/A$.
+      D: Forgot the negative sign when isolating $y$, computing $A/B$.
+    explanation: |-
+      To find the slope of a line from its equation, isolate $y$ in slope-intercept form, $y = mx + b$:
+  
+      $$5x + 2y = 18$$
+      $$2y = -5x + 18$$
+      $$y = -\frac{5}{2}x + 9$$
+  
+      The coefficient of $x$ is the slope, so $m = -\frac{5}{2}$.
+    verify:
+      fn: m => approx(m, -5/2)
+      values:
+        A: -2.5
+        B: -0.4
+        C: 0.4
+        D: 2.5
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-alg-lin2v-0002
+    rev: 1
+    difficulty: 1
+    timeSec: 40
+    format: grid
+    stem: What is the $x$-intercept of the line with equation $4x - 7y = 28$?
+    answer:
+      value: "7"
+      accept:
+        - "7"
+    shortcut:
+      technique: std-form-shortcuts
+      trick: In $Ax + By = C$, the $x$-intercept is simply $\frac{C}{A}$.
+      steps:
+        - "Cover up the $y$-term: $4x = 28$."
+        - "Divide by 4: $x = 7$."
+      trap: Finding the $y$-intercept instead gives $-4$.
+    explanation: |-
+      The $x$-intercept occurs where the graph crosses the $x$-axis, meaning $y = 0$.
+  
+      Substitute $y = 0$ into the equation:
+      $$4x - 7(0) = 28$$
+      $$4x = 28$$
+      $$x = 7$$
+  
+      Therefore, the $x$-intercept is 7.
+    verify:
+      fn: x => approx(4*x - 7*(0), 28)
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-alg-lin2v-0003
+    rev: 1
+    difficulty: 2
+    timeSec: 50
+    format: mcq
+    stem: A botanical garden sells adult admission passes for \$14 each and student passes for \$9 each. On a particular weekend, the garden collected a total of \$2,520 from pass sales. The situation is modeled by the equation $14x + 9y = 2{,}520$. What is the best interpretation of $14x$ in this context?
+    choices:
+      - id: A
+        text: The price, in dollars, of each adult pass
+      - id: B
+        text: The total number of adult passes sold
+      - id: C
+        text: The total amount of money, in dollars, collected from adult pass sales
+      - id: D
+        text: The total number of all passes sold that weekend
+    answer: C
+    shortcut:
+      technique: slope-is-rate
+      trick: "A coefficient times a variable gives the category total: $(\\text{rate}) \\times (\\text{quantity}) = \\text{total revenue}$."
+      steps:
+        - $14$ is dollars per adult pass; $x$ is the number of adult passes.
+        - Multiplying them gives total revenue from adult passes.
+      trap: Confusing the full term $14x$ with the unit price 14 or the count $x$.
+      trapChoice: A
+    distractors:
+      A: Interpreted 14 alone (the coefficient / unit price) rather than the product $14x$.
+      B: Interpreted the variable $x$ alone (the quantity) rather than the product $14x$.
+      D: Confused one category's revenue contribution with the total pass count.
+    explanation: |-
+      In the equation $14x + 9y = 2{,}520$:
+      - $x$ represents the number of adult passes sold.
+      - $14$ is the price per adult pass in dollars.
+  
+      Multiplying the price per pass (\$14) by the number of adult passes ($x$) gives $14x$, which represents the total dollar amount collected from adult passes.
+  
+      Similarly, $9y$ represents total dollars collected from student passes, and $2{,}520$ is the grand total revenue.
+    verify:
+      fn: ans => ans === 'C'
+      values:
+        A: A
+        B: B
+        C: C
+        D: D
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-alg-lin2v-0004
+    rev: 1
+    difficulty: 3
+    timeSec: 60
+    format: mcq
+    stem: In the $xy$-plane, line $k$ passes through the point $(6, -1)$ and is perpendicular to the line with equation $3x - 4y = 12$. Which of the following is an equation of line $k$?
+    choices:
+      - id: A
+        text: $4x + 3y = 21$
+      - id: B
+        text: $4x - 3y = 27$
+      - id: C
+        text: $3x + 4y = 14$
+      - id: D
+        text: $4x + 3y = 27$
+    answer: A
+    shortcut:
+      technique: perpendicular-flip
+      trick: A line perpendicular to $Ax + By = C$ has the form $Bx - Ay = D$ or $-Bx + Ay = D$.
+      steps:
+        - "Swap coefficients and negate one: $3x - 4y$ becomes $4x + 3y = C$."
+        - "Plug in $(6, -1)$: $4(6) + 3(-1) = 24 - 3 = 21$."
+        - Equation is $4x + 3y = 21$.
+      trap: Plugging in $(6, -1)$ with sign errors ($24 + 3 = 27$) leads to $4x + 3y = 27$.
+      trapChoice: D
+    distractors:
+      B: Swapped coefficients without changing a sign, resulting in a slope of $4/3$ instead of $-4/3$.
+      C: Negated the slope without inverting it, using $-3/4$ instead of $-4/3$.
+      D: Substituted $y = 1$ instead of $y = -1$, computing $4(6) + 3(1) = 27$ instead of $21$.
+    explanation: |-
+      First, find the slope of the given line $3x - 4y = 12$:
+      $$-4y = -3x + 12 \implies y = \frac{3}{4}x - 3$$
+      The slope of the given line is $\frac{3}{4}$.
+  
+      A perpendicular line must have a slope that is the negative reciprocal of $\frac{3}{4}$, which is $-\frac{4}{3}$.
+  
+      Now, use point-slope form with slope $m = -\frac{4}{3}$ and the point $(6, -1)$:
+      $$y - (-1) = -\frac{4}{3}(x - 6)$$
+      $$y + 1 = -\frac{4}{3}x + 8$$
+  
+      Multiply through by 3 to eliminate the fraction:
+      $$3y + 3 = -4x + 24$$
+      $$4x + 3y = 21$$
+  
+      Thus, the equation of line $k$ is $4x + 3y = 21$.
+    verify:
+      fn: eq => eq.A * 6 + eq.B * (-1) === eq.C && approx(-eq.A / eq.B, -4/3)
+      values:
+        A:
+          A: 4
+          B: 3
+          C: 21
+        B:
+          A: 4
+          B: -3
+          C: 27
+        C:
+          A: 3
+          B: 4
+          C: 14
+        D:
+          A: 4
+          B: 3
+          C: 27
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-alg-lin2v-0005
+    rev: 1
+    difficulty: 3
+    timeSec: 65
+    format: grid
+    stem: In the $xy$-plane, the line with equation $kx - 6y = 30$, where $k$ is a constant, passes through the point $(8, -1)$. What is the value of $k$?
+    answer:
+      value: "3"
+      accept:
+        - "3"
+    shortcut:
+      technique: point-slope-plug
+      trick: Substitute the point $(x, y) = (8, -1)$ directly into the equation to isolate $k$.
+      steps:
+        - "Substitute $x = 8$ and $y = -1$: $k(8) - 6(-1) = 30$."
+        - $8k + 6 = 30 \implies 8k = 24 \implies k = 3$.
+      trap: Miscalculating $-6(-1)$ as $-6$, giving $8k - 6 = 30 \implies k = 4.5$.
+    explanation: |-
+      Since the point $(8, -1)$ lies on the line, its coordinates must satisfy the equation $kx - 6y = 30$.
+  
+      Substitute $x = 8$ and $y = -1$:
+      $$k(8) - 6(-1) = 30$$
+      $$8k + 6 = 30$$
+  
+      Subtract 6 from both sides:
+      $$8k = 24$$
+  
+      Divide by 8:
+      $$k = 3$$
+  
+      Thus, the value of $k$ is 3.
+    verify:
+      fn: k => approx(k * 8 - 6 * (-1), 30)
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-alg-lin2v-0006
+    rev: 1
+    difficulty: 3
+    timeSec: 60
+    format: mcq
+    stem: Line $\ell$ in the $xy$-plane passes through the points $(-3, 5)$ and $(2, -10)$. Which of the following is an equation of line $\ell$?
+    choices:
+      - id: A
+        text: $3x + y = -4$
+      - id: B
+        text: $3x + y = 16$
+      - id: C
+        text: $x + 3y = 12$
+      - id: D
+        text: $-3x + y = 14$
+    answer: A
+    shortcut:
+      technique: slope-from-two-points
+      trick: Compute the slope first, then test which choice produces the same slope and contains the points.
+      steps:
+        - $m = \frac{-10 - 5}{2 - (-3)} = \frac{-15}{5} = -3$
+        - Standard form $Ax + By = C$ has slope $-\frac{A}{B}$, so $\frac{A}{B} = 3$ ($3x + y = C$)
+        - "Plug in $(2, -10)$: $3(2) + (-10) = -4$, giving $3x + y = -4$"
+      trap: Computing slope as positive 3 by dropping the negative sign in the numerator leads to $-3x + y = 14$.
+      trapChoice: D
+    distractors:
+      B: Used $(2, 10)$ instead of $(2, -10)$, obtaining $3(2) + 10 = 16$.
+      C: Calculated slope as $\frac{\Delta x}{\Delta y} = -\frac{1}{3}$ instead of $\frac{\Delta y}{\Delta x} = -3$.
+      D: Made a sign error when finding the slope, using $m = 3$ instead of $m = -3$.
+    explanation: |-
+      To find the equation of line $\ell$, first determine its slope using the formula $m = \frac{y_2 - y_1}{x_2 - x_1}$:
+  
+      $$m = \frac{-10 - 5}{2 - (-3)} = \frac{-15}{5} = -3$$
+  
+      Next, use point-slope form with the point $(-3, 5)$:
+  
+      $$y - 5 = -3(x - (-3))$$
+      $$y - 5 = -3x - 9$$
+  
+      Add $3x$ and $5$ to both sides to rewrite the equation in standard form ($Ax + By = C$):
+  
+      $$3x + y = -4$$
+  
+      You can confirm this by plugging the second point, $(2, -10)$, into the equation: $3(2) + (-10) = 6 - 10 = -4$, which confirms the equation is correct.
+    verify:
+      fn: obj => { const p1 = obj.A * (-3) + obj.B * 5 === obj.C; const p2 = obj.A * 2 + obj.B * (-10) === obj.C; return p1 && p2; }
+      values:
+        A:
+          A: 3
+          B: 1
+          C: -4
+        B:
+          A: 3
+          B: 1
+          C: 16
+        C:
+          A: 1
+          B: 3
+          C: 12
+        D:
+          A: -3
+          B: 1
+          C: 14
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-alg-lin2v-0007
+    rev: 1
+    difficulty: 4
+    timeSec: 75
+    format: mcq
+    stem: In the $xy$-plane, the line with equation $kx + 5y = 60$, where $k$ is a positive constant, has an $x$-intercept of $(c, 0)$ and a $y$-intercept of $(0, d)$. If $c - d = 8$, what is the value of $k$?
+    choices:
+      - id: A
+        text: $15$
+      - id: B
+        text: $3$
+      - id: C
+        text: $4$
+      - id: D
+        text: $12$
+    answer: B
+    shortcut:
+      technique: std-form-shortcuts
+      trick: In $Ax + By = C$, the intercepts are $\frac{C}{A}$ and $\frac{C}{B}$.
+      steps:
+        - $d = \frac{60}{5} = 12$
+        - $c = d + 8 = 12 + 8 = 20$
+        - $k = \frac{60}{c} = \frac{60}{20} = 3$
+      trap: Reversing the subtraction as $d - c = 8$ gives $c = 4$, leading to $k = \frac{60}{4} = 15$.
+      trapChoice: A
+    distractors:
+      A: Solved $d - c = 8$ instead of $c - d = 8$, giving $c = 4$ and $k = 15$.
+      C: Found $c = 20$ but divided it by the $y$-coefficient ($20 / 5 = 4$) instead of solving $20k = 60$.
+      D: Confused the constant $k$ with the value of the $y$-intercept ($d = 12$).
+    explanation: |-
+      To find the $y$-intercept of the line, substitute $x = 0$ into the equation $kx + 5y = 60$:
+  
+      $$k(0) + 5y = 60$$
+      $$5y = 60$$
+      $$y = 12$$
+  
+      Thus, the $y$-intercept is $(0, 12)$, which means $d = 12$.
+  
+      We are given that $c - d = 8$. Substituting $d = 12$:
+  
+      $$c - 12 = 8$$
+      $$c = 20$$
+  
+      This means the $x$-intercept is $(20, 0)$. Since this point lies on the line, substitute $x = 20$ and $y = 0$ into $kx + 5y = 60$:
+  
+      $$k(20) + 5(0) = 60$$
+      $$20k = 60$$
+      $$k = 3$$
+    verify:
+      fn: k => { const d = 60 / 5; const c = 60 / k; return approx(c - d, 8); }
+      values:
+        A: 15
+        B: 3
+        C: 4
+        D: 12
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-alg-lin2v-0008
+    rev: 1
+    difficulty: 4
+    timeSec: 75
+    format: mcq
+    stem: In the $xy$-plane, line $\ell$ passes through the points $(6, 0)$ and $(0, -4)$. Line $m$ is perpendicular to line $\ell$ and has the same $x$-intercept as line $\ell$. What is the $y$-intercept of line $m$?
+    choices:
+      - id: A
+        text: $(0, -9)$
+      - id: B
+        text: $(0, -4)$
+      - id: C
+        text: $(0, 4)$
+      - id: D
+        text: $(0, 9)$
+    answer: D
+    shortcut:
+      technique: perpendicular-flip
+      trick: Find slope of $\ell$, negate and reciprocal it for line $m$, then plug in the shared point $(6, 0)$.
+      steps:
+        - "Slope of $\\ell$: $m_\\ell = \\frac{0 - (-4)}{6 - 0} = \\frac{2}{3}$"
+        - "Slope of perpendicular line $m$: $m_m = -\\frac{3}{2}$"
+        - "Line $m$ passes through $(6, 0)$: $y = -\\frac{3}{2}(0 - 6) = 9$, so the intercept is $(0, 9)$"
+      trap: Reciprocating without flipping the sign ($m = \frac{3}{2}$) yields $y = \frac{3}{2}(0 - 6) = -9$, giving $(0, -9)$.
+      trapChoice: A
+    distractors:
+      A: Took the reciprocal of the slope but forgot to negate it, using $m = \frac{3}{2}$ instead of $-\frac{3}{2}$.
+      B: Assumed line $m$ shares line $\ell$'s $y$-intercept instead of its $x$-intercept.
+      C: Negated the slope without taking its reciprocal, using $m = -\frac{2}{3}$.
+    explanation: |-
+      First, find the slope of line $\ell$ using its two given intercepts, $(6, 0)$ and $(0, -4)$:
+  
+      $$m_\ell = \frac{-4 - 0}{0 - 6} = \frac{-4}{-6} = \frac{2}{3}$$
+  
+      Since line $m$ is perpendicular to line $\ell$, its slope is the negative reciprocal of $\frac{2}{3}$:
+  
+      $$m_m = -\frac{3}{2}$$
+  
+      Line $m$ has the same $x$-intercept as line $\ell$, so it passes through the point $(6, 0)$. Using point-slope form for line $m$:
+  
+      $$y - 0 = -\frac{3}{2}(x - 6)$$
+      $$y = -\frac{3}{2}x + 9$$
+  
+      Setting $x = 0$ gives $y = 9$. Therefore, the $y$-intercept of line $m$ is $(0, 9)$.
+    verify:
+      fn: ([x, y]) => { if (x !== 0) return false; const m_ell = (0 - (-4)) / (6 - 0); const m_m = -1 / m_ell; return approx(y, m_m * (0 - 6)); }
+      values:
+        A:
+          - 0
+          - -9
+        B:
+          - 0
+          - -4
+        C:
+          - 0
+          - 4
+        D:
+          - 0
+          - 9
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null

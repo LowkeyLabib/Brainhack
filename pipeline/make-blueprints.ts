@@ -74,6 +74,7 @@ const example = fs.readFileSync(path.join(root, 'linear-inequalities.yaml'), 'ut
 const exampleRw = fs.readFileSync(path.join(root, 'pronoun-agreement.yaml'), 'utf8');
 const budget = openBudget();
 const llm = new Llm(budget.runCap);
+budget.attach(llm, 'blueprints');
 await llm.init();
 
 let made = 0;
@@ -150,5 +151,4 @@ Other skills in this domain (do not overlap with them): ${domain.skills.filter((
 		console.log(`✖ ${describeError(err)}`);
 	}
 }
-budget.record(llm, 'blueprints');
 console.log(`Blueprints written: ${made}/${missing.length}. Cost $${llm.totalCost().toFixed(4)}.`);

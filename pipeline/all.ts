@@ -34,10 +34,13 @@ const nodeArgs = ['--env-file-if-exists=.env'];
 const startSpent = spentSoFar();
 const startedAt = new Date();
 
+const KILLED = -1;
 function run(script: string, extra: string[]): number {
 	const r = spawnSync(node, [...nodeArgs, path.join(ROOT, 'pipeline', script), ...extra], { cwd: ROOT, stdio: 'inherit' });
-	return r.status ?? 1;
+	if (r.status === null) return KILLED; // stopped by a signal: the whole fill should stop too
+	return r.status;
 }
+let failuresInARow = 0;
 
 function published(section: string, skill: string): number {
 	const file = skillFilePath(exam, section, skill);
@@ -55,24 +58,42 @@ const tax = loadContent()
 	.find((t) => t.exam === exam);
 if (!tax) throw new Error(`no taxonomy for ${exam}`);
 
+// Fill in passes so a small budget still covers every skill: first every skill to one
+// full round (8), then to 12 (enough for twins), then to the target.
+const tiers = [...new Set([8, 12, target].filter((t) => t <= target))].sort((a, b) => a - b);
+// Interleave worlds (1st skill of every domain, then 2nd, …) so a budget that runs out
+// mid-pass still leaves every world with playable skills.
+const byDomain = tax.sections.flatMap((s) => s.domains.map((d) => d.skills.map((k) => ({ section: s.id, skill: k.id }))));
+const skills: { section: string; skill: string }[] = [];
+for (let i = 0; i < Math.max(...byDomain.map((d) => d.length)); i++) {
+	for (const d of byDomain) if (d[i]) skills.push(d[i]!);
+}
 let stoppedForBudget = false;
-outer: for (const section of tax.sections) {
-	for (const domain of section.domains) {
-		for (const skill of domain.skills) {
-			if (only && !only.has(skill.id)) continue;
-			if (!fs.existsSync(path.join(BLUEPRINT_DIR, exam, `${skill.id}.yaml`))) {
-				console.log(`⚠ ${skill.id}: no blueprint, skipped`);
-				continue;
+outer: for (const tier of tiers) {
+	console.log(`\n━━ Pass: every skill to ${tier} published items ━━`);
+	for (const { section, skill } of skills) {
+		if (only && !only.has(skill)) continue;
+		if (!fs.existsSync(path.join(BLUEPRINT_DIR, exam, `${skill}.yaml`))) {
+			console.log(`⚠ ${skill}: no blueprint, skipped`);
+			continue;
+		}
+		for (let round = 1; round <= rounds; round++) {
+			const need = tier - published(section, skill);
+			if (need <= 0) break;
+			console.log(`\n▶ ${skill}: ${need} more to reach ${tier} (round ${round}/${rounds})`);
+			const code = run('run.ts', ['--skill', skill, '--exam', exam, '--count', String(Math.min(need, 25))]);
+			if (code === BUDGET_EXIT) {
+				stoppedForBudget = true;
+				break outer;
 			}
-			for (let round = 1; round <= rounds; round++) {
-				const need = target - published(section.id, skill.id);
-				if (need <= 0) break;
-				console.log(`\n▶ ${skill.id}: ${need} more needed (round ${round}/${rounds})`);
-				const code = run('run.ts', ['--skill', skill.id, '--exam', exam, '--count', String(Math.min(need, 25))]);
-				if (code === BUDGET_EXIT) {
-					stoppedForBudget = true;
-					break outer;
-				}
+			if (code === KILLED) {
+				console.log('■ A skill run was stopped; stopping. Run this command again to resume.');
+				process.exit(130);
+			}
+			failuresInARow = code === 0 ? 0 : failuresInARow + 1;
+			if (failuresInARow >= 3) {
+				console.log('■ Three skill runs in a row failed; stopping. Check the last report, then run again to resume.');
+				process.exit(1);
 			}
 		}
 	}

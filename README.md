@@ -75,6 +75,11 @@ A question that fails any step is revised, up to 2 times, and every check runs a
 
 The defaults live in `pipeline/lib/config.ts`.
 
+**Stopping and resuming.** It's safe to stop a run at any time:
+- Each question is saved as soon as it passes, and each API call's cost goes into `pipeline/reports/ledger.jsonl` as soon as the call returns.
+- Re-running `npm run pipeline:all` picks up where it left off: it skips existing blueprints and fills each skill's gap in passes (every skill to 8, then 12, then 20).
+- Skills are taken one world at a time in rotation, so a run that hits its cap still leaves every world playable.
+
 Each run writes `pipeline/reports/<time>-<skill>.md` and a `.json` log. They record:
 - how many questions were generated, published and rejected,
 - why each rejected question failed,

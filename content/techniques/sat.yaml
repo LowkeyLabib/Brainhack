@@ -186,3 +186,315 @@
   oneLiner: When $A < y$ and $y < B$, chain them into $A < B$ to eliminate $y$.
   whenToUse: Use when a system gives both upper and lower bounds for the same variable to find a constraint on the other variable.
   example: If $y > 2x + 1$ and $y < -x + 7$, then $2x + 1 < -x + 7$, so $3x < 6$ and $x < 2$.
+
+- id: delta-change
+  name: Change equals slope times delta
+  oneLiner: The change in $f(x)$ across a step of $\Delta x$ is always $m \cdot \Delta x$, completely ignoring the constant term $b$.
+  whenToUse: Use when asked for $f(x + c) - f(x)$, or when finding how much $f(x)$ increases when $x$ increases by a fixed amount.
+  example: If $f(x) = -4x + 9$, then $f(x + 3) - f(x) = -4(3) = -12$ instantly without expanding.
+
+- id: std-form-shortcuts
+  name: Standard Form Quick Ratio
+  oneLiner: In $Ax + By = C$, the slope is $-\frac{A}{B}$, the x-intercept is $\frac{C}{A}$, and the y-intercept is $\frac{C}{B}$.
+  whenToUse: Use when an equation is given as $Ax + By = C$ and you need the slope or intercepts without rearranging to $y = mx + b$.
+  example: For $3x + 4y = 24$, the slope is $-\frac{3}{4}$, the x-intercept is $(8, 0)$, and the y-intercept is $(0, 6)$.
+
+- id: ratio-match
+  name: Ratio Match for Systems
+  oneLiner: "In standard form, parallel or identical lines share proportional coefficients: $\\frac{A_1}{A_2} = \\frac{B_1}{B_2}$."
+  whenToUse: Use when finding an unknown constant k in a system that has no solution or infinitely many solutions.
+  example: If $3x - 2y = 8$ and $9x + ky = 12$ have no solution, the ratio of $x$-coefficients is $\frac{9}{3} = 3$, so $k = -2 \cdot 3 = -6$.
+
+- id: match-coefficients
+  name: Match the Coefficients
+  oneLiner: If two polynomials are equal for all $x$, set the coefficients of each power of $x$ equal to each other.
+  whenToUse: Use when an equation holds 'for all values of $x$' or is an identity with unknown constants $a, b, c$.
+  example: "If $(2x + 3)(ax + 5) = 6x^2 + bx + 15$, match the $x^2$-term: $2a = 6 \\implies a = 3$. Then match the $x$-term: $b = 2(5) + 3(a) = 10 + 9 = 19$."
+
+- id: plug-clean-number
+  name: Pick a Clean Number
+  oneLiner: Test equivalence by plugging in a small number like $x = 0$ or $x = 2$ that avoids dividing by zero.
+  whenToUse: Use when simplifying complex rational or high-degree polynomial expressions where algebra is error-prone.
+  example: "To check which choice equals $\\frac{x^2 - 4}{x - 2} + 3x$, plug in $x = 3$: $\\frac{9-4}{3-2} + 9 = 5 + 9 = 14$. Evaluate the choices at $x = 3$ to find which yields 14."
+
+- id: check-extraneous
+  name: Check for fake roots
+  oneLiner: Always test algebraic solutions in the original equation whenever you square both sides or multiply by variable denominators.
+  whenToUse: Radical and rational equations where algebraic operations can introduce invalid extraneous solutions.
+  example: Solving $\sqrt{x + 2} = x$ yields $x^2 - x - 2 = 0$, giving $x = 2$ and $x = -1$. Plugging in shows $\sqrt{-1 + 2} = 1 \neq -1$, so $x = -1$ is extraneous and $x = 2$ is the sole valid root.
+
+- id: discriminant-for-systems
+  name: Discriminant counts intersections
+  oneLiner: Substitute the linear equation into the quadratic to get $Ax^2 + Bx + C = 0$, then evaluate $B^2 - 4AC$.
+  whenToUse: When an item asks how many points of intersection exist between a line and a parabola, or asks for a constant that yields exactly one solution.
+  example: "For $y = 3x + c$ and $y = x^2 - x + 5$, set $x^2 - 4x + (5 - c) = 0$. For exactly one solution, set $B^2 - 4AC = 0$: $(-4)^2 - 4(1)(5 - c) = 0 \\implies 16 - 20 + 4c = 0 \\implies c = 1$."
+
+- id: vertex-formula
+  name: Vertex via -b/(2a)
+  oneLiner: In $f(x) = ax^2 + bx + c$, the vertex $x$-coordinate is $h = -\frac{b}{2a}$, and the peak/trough is $f(h)$.
+  whenToUse: Use when finding the maximum or minimum value, peak height, or vertex coordinates from standard form without completing the square.
+  example: "For $f(x) = -2x^2 + 12x - 5$, $x = -\\frac{12}{2(-2)} = 3$. Plug in $x = 3$: $f(3) = -2(9) + 12(3) - 5 = 13$, so the max value is 13."
+
+- id: parabola-symmetry
+  name: Midpoint Parabola Symmetry
+  oneLiner: "If $f(p) = f(q)$, the axis of symmetry and vertex $x$-coordinate is the average: $x = \\frac{p + q}{2}$."
+  whenToUse: Use whenever two distinct points on the parabola share the same $y$-value (such as the two $x$-intercepts or symmetrical heights).
+  example: If a parabola has zeros at $x = -1$ and $x = 7$, the axis of symmetry is $x = \frac{-1 + 7}{2} = 3$.
+
+- id: base-to-percent
+  name: Base to Percent Rate
+  oneLiner: "In $a \\cdot b^x$, the percent change is $|b - 1| \\times 100\\%$: $b > 1$ is growth, $b < 1$ is decay."
+  whenToUse: Whenever asked for the percent increase, percent decrease, or rate of growth/decay represented by an exponential formula.
+  example: If $P(t) = 500(0.82)^t$, compute $1 - 0.82 = 0.18$, meaning the quantity decreases by $18\%$ each year.
+
+- id: exponent-rescale
+  name: Rescale Time Exponents
+  oneLiner: "To change time units, use power of a power: $b^{t} = (b^{1/k})^{kt}$ or check values at $t = 0$ and $t = 1$."
+  whenToUse: When an equation gives growth per year $t$ and asks for the equivalent equation for months $m = 12t$, or for doubling/half-life periods.
+  example: If annual growth is $1.24^t$, for monthly periods $m = 12t$, substitute $t = \frac{m}{12}$ to get $(1.24^{1/12})^m \approx (1.018)^m$.
+
+- id: chain-unit-cancel
+  name: Cancel Units Across the Chain
+  oneLiner: Set up conversion factors so unwanted units cancel diagonally like algebraic factors.
+  whenToUse: Use when converting compound units such as miles per hour to feet per second, or across multi-step unit changes.
+  example: "To convert $60\\text{ mi/hr}$ to $\\text{ft/sec}$: $\\frac{60\\text{ mi}}{1\\text{ hr}} \\times \\frac{5{,}280\\text{ ft}}{1\\text{ mi}} \\times \\frac{1\\text{ hr}}{3{,}600\\text{ sec}} = 88\\text{ ft/sec}$."
+
+- id: square-cube-units
+  name: Square or Cube Conversion Factors
+  oneLiner: Raise the 1D conversion factor to the 2nd power for area and 3rd power for volume.
+  whenToUse: Use whenever converting square units (like square feet to square yards) or cubic units (like cubic meters to cubic centimeters).
+  example: Since $1\text{ yd} = 3\text{ ft}$, $1\text{ yd}^2 = 3^2 = 9\text{ ft}^2$, and $1\text{ yd}^3 = 3^3 = 27\text{ ft}^3$.
+
+- id: mean-sum-product
+  name: Total = Mean × Count
+  oneLiner: Convert means to totals using $\text{Sum} = \text{Mean} \times n$ to solve missing-value and combined-group problems.
+  whenToUse: Whenever a problem gives an average and asks for a missing score, an additional entry, or a combined group average.
+  example: 5 test scores average 82 (total = $5 \times 82 = 410$). To reach an average of 85 on 6 tests, the required total is $6 \times 85 = 510$. The 6th score must be $510 - 410 = 100$.
+
+- id: skew-pulls-mean
+  name: Mean Chases the Tail
+  oneLiner: Outliers and long tails pull the mean strongly in their direction, while the median remains stable near the central peak.
+  whenToUse: When determining whether mean > median or mean < median, or predicting changes when an extreme value is added or removed.
+  example: A distribution with a long right tail has $\text{Mean} > \text{Median}$. Introducing a massive positive outlier increases the mean and standard deviation, but leaves the median largely unaffected.
+
+- id: sd-as-spread
+  name: Standard Deviation is Clustering
+  oneLiner: Standard deviation measures average distance from the mean; data clustered near the center has lower SD, regardless of sample size.
+  whenToUse: When comparing standard deviations of two sets presented in text or frequency tables without calculating exact variance.
+  example: Data set A has 50 values all between 48 and 52. Data set B has 50 values spread evenly from 10 to 90. Set A has a much smaller standard deviation than Set B.
+
+- id: actual-minus-predicted
+  name: Residual is Actual Minus Predicted
+  oneLiner: "Residual equals observed data minus model prediction: $\\text{Residual} = y_{\\text{actual}} - y_{\\text{predicted}}$."
+  whenToUse: Use when asked how far an observed data point lies from the line of best fit, or whether a model overestimates/underestimates an observation.
+  example: If a data point has $y = 22$ at $x = 5$ and the best-fit line predicts $\hat{y} = 3(5) + 4 = 19$, the residual is $22 - 19 = 3$ (model underestimates by 3).
+
+- id: restrict-the-denominator
+  name: Restrict the Denominator
+  oneLiner: Conditional phrases like 'given that' or 'of the...' shrink the denominator from the grand total to that specific row or column total.
+  whenToUse: Whenever a probability question specifies that the selection is made from a restricted sub-group rather than the entire population.
+  example: If a table has 120 total people and 45 are juniors of whom 18 take art, the probability a randomly chosen junior takes art is 18/45, not 18/120.
+
+- id: at-least-one-complement
+  name: Subtract the 'None' Case
+  oneLiner: "Find $P(\\text{at least one})$ by subtracting the probability of zero occurrences from 1: $P(\\ge 1) = 1 - P(0)$."
+  whenToUse: When asked for the probability of an event happening at least once across multiple independent or sequential selections.
+  example: If the chance of rain each day is 0.2, the chance of rain at least once in 2 days is $1 - (0.8 \times 0.8) = 1 - 0.64 = 0.36$.
+
+- id: moe-interval-bounds
+  name: Margin of Error Creates a Band
+  oneLiner: The plausible range for the population parameter is always [Estimate - MoE, Estimate + MoE].
+  whenToUse: Use whenever a problem gives a sample mean or percentage with a margin of error and asks for plausible true values or ranges.
+  example: A survey finds $52\%$ support with a $3\%$ margin of error. The plausible interval is $52 - 3 = 49\%$ to $52 + 3 = 55\%$, so a majority ($>50\%$) is plausible but not guaranteed.
+
+- id: larger-sample-smaller-moe
+  name: Bigger Sample, Smaller Margin of Error
+  oneLiner: Increasing the sample size reduces the margin of error; decreasing it widens the margin of error.
+  whenToUse: Use when comparing two identical surveys conducted with different sample sizes or when asked how to achieve a narrower confidence interval.
+  example: If Sample A has $n = 400$ and Sample B has $n = 1{,}600$ drawn from the same population, Sample B will have a smaller margin of error (specifically half as large).
+
+- id: random-assignment-causation
+  name: Random Assignment Proves Cause
+  oneLiner: Only randomized experiments establish cause-and-effect; observational studies and self-selection only establish association.
+  whenToUse: Use when deciding if a treatment caused an outcome or if choices distinguish between causation and correlation.
+  example: "Participants chose whether to run daily or walk: because groups self-selected, running is associated with lower blood pressure, but we cannot conclude it caused the reduction."
+
+- id: random-sample-generalize
+  name: Random Sample Sets the Scope
+  oneLiner: Findings generalize only to the specific population randomly sampled, never to broader, volunteer, or different groups.
+  whenToUse: Use when evaluating which group of individuals the findings can be reliably extended to.
+  example: "A random sample of 400 hospital nurses in Michigan was surveyed: findings can be generalized to all hospital nurses in Michigan, but not to all healthcare workers or all adults in Michigan."
+
+- id: similar-solid-scaling
+  name: "Similar Solids: k, k², k³"
+  oneLiner: If linear dimensions scale by $k$, surface areas scale by $k^2$ and volumes scale by $k^3$.
+  whenToUse: Use when two similar 2D shapes or 3D solids are compared, or when dimensions are dilated by a constant scale factor.
+  example: If Cylinder B has a radius and height that are both 4 times those of Cylinder A, its volume is $4^3 = 64$ times as large.
+
+- id: density-mass-volume
+  name: Density is Mass over Volume
+  oneLiner: Find the geometric volume first, then multiply by density to get total mass ($	ext{Mass} = 	ext{Density} 	imes 	ext{Volume}$).
+  whenToUse: Use whenever a problem provides material density (such as grams per cubic centimeter) and asks for mass or weight.
+  example: A concrete cylinder with volume $250\text{ cm}^3$ and density $2.4\text{ g/cm}^3$ has mass $250 \times 2.4 = 600\text{ g}$.
+
+- id: exterior-angle-sum
+  name: Exterior Equals Remote Interior
+  oneLiner: An exterior angle of a triangle equals the sum of the two non-adjacent (remote) interior angles.
+  whenToUse: Use when an extended side forms an exterior angle, or when given one exterior angle and one opposite interior angle.
+  example: If side $AC$ is extended past $C$ to $D$, and $\angle A = 42^\circ$ and $\angle B = 68^\circ$, then exterior $\angle BCD = 42^\circ + 68^\circ = 110^\circ$ directly without finding $\angle ACB$.
+
+- id: triangle-inequality-bounds
+  name: Third Side Between Difference and Sum
+  oneLiner: For two sides $a$ and $b$, the third side $c$ must satisfy $|a - b| < c < a + b$.
+  whenToUse: Use when asked for the minimum, maximum, or number of possible integer lengths for the third side of a triangle.
+  example: If two sides are $7$ and $11$, the third side $x$ must satisfy $11 - 7 < x < 11 + 7$, so $4 < x < 18$. The greatest possible integer length is $17$.
+
+- id: sin-cos-complement
+  name: Complementary Sine-Cosine Rule
+  oneLiner: If $\sin(A) = \cos(B)$ for acute angles, set their sum equal to $90^\circ$ (or $\frac{\pi}{2}$ radians).
+  whenToUse: Whenever an equation equates the sine of one acute angle expression to the cosine of another.
+  example: If $\sin(4x - 2^\circ) = \cos(x + 12^\circ)$, solve $(4x - 2) + (x + 12) = 90 \implies 5x + 10 = 90 \implies x = 16$.
+
+- id: special-right-ratios
+  name: Special Right Triangle Multipliers
+  oneLiner: "30-60-90 sides scale as $x : x\\sqrt{3} : 2x$; 45-45-90 sides scale as $x : x : x\\sqrt{2}$."
+  whenToUse: Find missing sides rapidly in right triangles with $30^\circ$, $45^\circ$, or $60^\circ$ angles without standard trigonometry.
+  example: In a 30-60-90 triangle, if the side opposite $30^\circ$ is 7, the hypotenuse is $2(7) = 14$ and the longer leg is $7\sqrt{3}$.
+
+- id: pythagorean-triples
+  name: Spot the Pythagorean Triple
+  oneLiner: Recognize base triples (3-4-5, 5-12-13, 7-24-25, 8-15-17) and their multiples to find missing sides instantly.
+  whenToUse: Use whenever two integer sides of a right triangle share common factors with a standard triple before squaring.
+  example: A right triangle has a leg of 18 and a hypotenuse of 30. Divide both by 6 to get 3 and 5; the missing leg is $4 \times 6 = 24$.
+
+- id: circle-standard-form
+  name: "Circle Equation: Flip Signs and Root the Right"
+  oneLiner: In $(x - h)^2 + (y - k)^2 = r^2$, the center is $(h, k)$ with flipped signs, and the radius is $\sqrt{r^2}$.
+  whenToUse: When reading or converting circle equations to find center coordinates, radius, or diameter.
+  example: For $(x + 4)^2 + (y - 7)^2 = 36$, center is $(-4, 7)$ and radius is $\sqrt{36} = 6$.
+
+- id: arc-sector-proportion
+  name: "Fraction of Circle: Angle over Total"
+  oneLiner: "Arc length and sector area are fractions of the total: multiply $2\\pi r$ or $\\pi r^2$ by $\\frac{\\theta}{360^\\circ}$ or $\\frac{\\theta}{2\\pi}$."
+  whenToUse: When finding arc length, sector area, or central angle measure.
+  example: A $45^\circ$ sector of a circle with radius 8 has area $\frac{45}{360} \times \pi(8^2) = \frac{1}{8}(64\pi) = 8\pi$.
+
+- id: gerund-phrase-singular
+  name: Gerund Phrases are Singular
+  oneLiner: An -ing activity acting as a subject is a single action, taking a singular verb.
+  whenToUse: Use when a sentence begins with an -ing phrase that includes plural objects or nouns right before the verb.
+  example: "'Cataloging ancient ceramic fragments [requires/require] patience' -> The action 'Cataloging' is singular, so choose 'requires'."
+
+- id: timeline-anchor
+  name: Anchor to the Timeline
+  oneLiner: Scan the sentence for dates, adverbs like 'since' or 'currently', and adjacent verbs to fix the exact time zone.
+  whenToUse: When the choices differ primarily by tense (e.g., simple past, simple present, future, present perfect).
+  example: In 1912, chemist Marie Curie ____ her findings -> the anchor 'In 1912' requires simple past 'published', not 'has published' or 'publishes'.
+
+- id: earlier-past-had
+  name: Past Perfect for the Earlier Past
+  oneLiner: Use 'had + participle' only when one past action finished before a second past event; never use it for isolated past events.
+  whenToUse: When deciding between simple past and past perfect ('had + past participle').
+  example: By the time the museum opened in 1980, curators ____ hundreds of artifacts -> requires 'had cataloged' because the cataloging preceded the opening.
+
+- id: ing-is-not-a-verb
+  name: An -ing Word Needs a Helper
+  oneLiner: A standalone -ing word is a participle, not a main verb; an independent clause requires a finite verb.
+  whenToUse: When answer choices mix finite verb forms with participles (e.g., 'analyzed', 'analyzing', 'to analyze').
+  example: In 1888, astronomer Williamina Fleming ____ the Horsehead Nebula -> requires finite 'identified', because 'identifying' leaves the clause without a main verb.
+
+- id: test-ownership-ask
+  name: The 'Of' Ownership Test
+  oneLiner: "Turn the phrase into 'the [noun 2] of the [noun 1]': if it makes sense, noun 1 needs an apostrophe; if not, it is a simple plural."
+  whenToUse: Use when deciding whether a noun ending in -s needs an apostrophe before the next word.
+  example: Does 'the species habitat' need an apostrophe? Rephrase as 'the habitat of the species'—yes, it shows ownership, so write 'the species' habitat'.
+
+- id: plural-first-apostrophe
+  name: Plural First, Then Apostrophe
+  oneLiner: Form the plural noun completely first; if it ends in -s, add the apostrophe after the s (s'), but if singular or an irregular plural, use 's.
+  whenToUse: Use when choosing between noun's and nouns' for entities showing ownership.
+  example: "Multiple dogs owning bones: Plural is 'dogs', ending in -s, so the plural possessive is 'dogs' bones'."
+
+- id: touch-the-comma
+  name: Touch the Comma
+  oneLiner: The noun that performs or embodies an introductory descriptive phrase must sit immediately after the comma.
+  whenToUse: Use whenever a sentence opens with a descriptive modifier followed by a comma and a blank.
+  example: In 'Trained in classical composition, ____', the composer must appear immediately after the comma, not 'the composer's symphony' or 'the performance'.
+
+- id: possessive-modifier-trap
+  name: Beware the Possessive Trap
+  oneLiner: A possessive noun names an object or concept, not the actor; an action cannot modify a possessive form.
+  whenToUse: Use when answer choices switch between a person ('Dr. Vance') and that person's possessive attribute ('Dr. Vance's study').
+  example: "'Hoping to discover new fossils, paleontologist Sarah Reed explored the ridge' is correct, whereas 'Sarah Reed's expedition explored' leaves the participle dangling."
+
+- id: period-semicolon-equivalence
+  name: Period Equals Semicolon Elimination
+  oneLiner: If two answer choices are identical except one has a period and the other a semicolon, eliminate both immediately.
+  whenToUse: Use when reviewing answer choices that separate two clauses identically using a period (.) versus a semicolon (;).
+  example: If choice A is 'energy. It' and choice B is 'energy; it', both perform the exact same grammatical function, so neither can be the unique correct answer.
+
+- id: conjunctive-adverb-trap
+  name: However is Not a FANBOYS
+  oneLiner: Conjunctive adverbs (however, therefore, furthermore) cannot join independent clauses with only a comma.
+  whenToUse: Use whenever an answer choice contains 'comma + however' or 'comma + therefore' between two independent clauses.
+  example: "'The experiment failed, however they repeated it' is a comma splice. It must be punctuated as 'failed; however, they' or 'failed. However, they'."
+
+- id: fanboys-both-sides
+  name: Check Both Sides of FANBOYS
+  oneLiner: Use a comma before a coordinating conjunction (for, and, nor, but, or, yet, so) only if both sides have a subject and a finite verb.
+  whenToUse: Use when deciding whether a comma is required before 'and', 'but', or 'or'.
+  example: "'She wrote the paper and published it' needs no comma because 'published' has no separate subject. 'She wrote the paper, and it was published' requires a comma."
+
+- id: full-clause-before-colon
+  name: Colon Needs a Full Thought First
+  oneLiner: The clause before a colon must stand alone as a complete sentence; what follows can be a word, phrase, list, or clause.
+  whenToUse: Use when deciding whether a colon is permissible in an answer choice, especially before lists or explanations.
+  example: "Correct: 'The researcher isolated two distinct elements: argon and krypton.' Incorrect: 'The elements isolated were: argon and krypton.'"
+
+- id: super-comma-list
+  name: Super-Comma in Complex Lists
+  oneLiner: Use semicolons to separate items in a series only when one or more items already contain internal commas.
+  whenToUse: Use when punctuation choices separate three or more list items that contain city/state names, dates, or appositives.
+  example: The delegation included Maya Lin, an architect; Carlos Ortiz, a civil engineer; and Rachel Vance, a urban planner.
+
+- id: drop-the-interruptor
+  name: The Drop Test for Non-Essentials
+  oneLiner: "Temporarily delete the phrase between the commas: if the remaining sentence is complete and unchanged in core meaning, keep both commas."
+  whenToUse: Use when deciding whether a middle phrase needs two commas, one comma, or no commas.
+  example: In 'Dr. Chen, a renowned botanist, arrived early', remove 'a renowned botanist'. 'Dr. Chen arrived early' is a complete, coherent sentence, confirming both commas are needed.
+
+- id: never-split-svo
+  name: Never Split S-V-O
+  oneLiner: Never place a single comma between a subject and its verb, a verb and its object, or a preposition and its noun.
+  whenToUse: Use when an answer choice inserts a lone comma after a long descriptive subject or right after a transitive verb/preposition.
+  example: "'The intricate carvings on the cathedral's northern facade, were restored' is incorrect because the comma splits the subject ('carvings') from the verb ('were restored')."
+
+- id: title-name-no-comma
+  name: "Job Title Before Name: No Commas"
+  oneLiner: When a profession, descriptor, or title directly precedes a proper name without an article ('the' or 'a'), use zero commas.
+  whenToUse: Use when choosing whether to place commas around a person's name preceded by a title or occupation.
+  example: Write 'Marine biologist Sylvia Earle spoke', with no commas around 'Sylvia Earle', because 'marine biologist' acts as a restrictive adjective descriptor.
+
+- id: predict-before-peeking
+  name: Predict Before Peeking
+  oneLiner: Read the context, supply your own simple substitute word for the blank, then find the choice that matches your prediction.
+  whenToUse: Use on almost every Words in Context question to avoid getting swayed by complex or tempting distractors in the answer choices.
+  example: If the passage says a theory was widely doubted initially but later proven true, predict 'confirmed' or 'validated' before looking at choices such as 'corroborated'.
+
+- id: connotation-signpost-match
+  name: Match Charge and Signpost
+  oneLiner: Use contrast markers (although, yet) to flip the charge, and continuation markers (moreover, thus) to preserve the charge of surrounding clues.
+  whenToUse: Use when the sentence relies on pivot words or transitional phrases to establish tone or opposite meanings.
+  example: If the text begins 'Although the initial budget seemed ______, subsequent audits revealed widespread deficits,' the blank must mean positive/adequate (e.g., 'sufficient').
+
+- id: secondary-meaning-alert
+  name: Beware Familiar Everyday Meanings
+  oneLiner: When a common word appears among the choices or context, consider its academic or secondary definition rather than its colloquial sense.
+  whenToUse: Use when words like 'qualify', 'temper', 'compromise', or 'champion' appear in scholarly or formal literary discussions.
+  example: In an analytical critique, to 'qualify an assertion' means to limit or moderate it, not to meet minimum standards for a contest.
+
+- id: radical-to-exponent
+  name: Power Over Root
+  oneLiner: Convert $\sqrt[b]{x^a}$ to $x^{a/b}$, then divide the exponent to split into whole and fractional parts.
+  whenToUse: When simplifying or rewriting expressions with roots and powers of a variable into equivalent forms.
+  example: $\sqrt[3]{x^7} = x^{7/3} = x^{2 + 1/3} = x^2\sqrt[3]{x}$

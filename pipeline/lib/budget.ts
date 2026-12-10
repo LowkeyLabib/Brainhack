@@ -58,7 +58,8 @@ export interface Budget {
 	total: number;
 	/** What this run may spend: the per-run cap, or less if the total cap is nearly used up. */
 	runCap: number;
-	record(llm: Llm, label: string): void;
+	/** Log every call's cost to the ledger as it happens (survives a killed run). */
+	attach(llm: Llm, label: string): void;
 }
 
 /** Open the budget for a run; exits with BUDGET_EXIT if nothing is left. */
@@ -74,11 +75,12 @@ export function openBudget(): Budget {
 		spent,
 		total,
 		runCap: Math.min(MAX_RUN_USD(), left),
-		record(llm, label) {
-			const u = llm.totalUsage();
-			const e: Entry = { at: new Date().toISOString(), label, usd: u.usd, calls: u.calls };
+		attach(llm, label) {
 			fs.mkdirSync(REPORT_DIR, { recursive: true });
-			fs.appendFileSync(LEDGER, JSON.stringify(e) + '\n');
+			llm.onCost = (usd) => {
+				const e: Entry = { at: new Date().toISOString(), label, usd, calls: 1 };
+				fs.appendFileSync(LEDGER, JSON.stringify(e) + '\n');
+			};
 		}
 	};
 }
