@@ -6,13 +6,9 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
 	plugins: [
 		sveltekit({
-			adapter: adapter({
-				pages: 'build',
-				assets: 'build',
-				fallback: '404.html',
-				precompress: false,
-				strict: true
-			})
+			// No options on purpose: adapter-static then auto-detects Vercel (zero-config,
+			// output in .vercel/output) and writes plain `build/` everywhere else.
+			adapter: adapter()
 		})
 	],
 	test: {
