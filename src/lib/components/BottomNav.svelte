@@ -2,7 +2,12 @@
 	// App tab bar: Home, Review (with due badge), Deck, Me. Fixed to the bottom, safe-area aware.
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import { afterNavigate } from '$app/navigation';
 	import Icon, { type IconName } from './Icon.svelte';
+	import { loadAllQuestions } from '#lib/content/load.ts';
+	import type { QuestionItem } from '#lib/content/types.ts';
+	import { isDue } from '#lib/engine/review.ts';
+	import { countDue, filterReported } from '#lib/engine/select.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 
 	type Tab = { href: string; label: string; icon: IconName; match: (p: string) => boolean };
@@ -16,7 +21,14 @@
 	];
 
 	const path = $derived(page.route.id ?? '');
-	const due = $derived(progress.ready ? progress.dueCount() : 0);
+	let now = $state(Date.now());
+	let pool = $state<QuestionItem[] | null>(null);
+	const hasDue = $derived(progress.ready && Object.values(progress.data.items).some((state) => isDue(state, now)));
+	const due = $derived(hasDue && pool ? countDue(filterReported(pool, progress.data.hidden), progress.data.items, now) : 0);
+	afterNavigate(() => (now = Date.now()));
+	$effect(() => {
+		if (hasDue && !pool) loadAllQuestions().then((items) => (pool = items)).catch(() => undefined);
+	});
 </script>
 
 <div class="spacer" aria-hidden="true"></div>
@@ -108,7 +120,7 @@
 		padding: 0 5px;
 		border-radius: 999px;
 		background: var(--bad);
-		color: #fff;
+		color: var(--on-bad);
 		font-size: 0.68rem;
 		font-weight: 800;
 		line-height: 19px;

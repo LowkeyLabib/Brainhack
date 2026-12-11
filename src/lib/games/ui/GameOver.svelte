@@ -5,6 +5,7 @@
 	import { Tween, prefersReducedMotion } from 'svelte/motion';
 	import { cubicOut } from 'svelte/easing';
 	import Icon from '#lib/components/Icon.svelte';
+	import { progress } from '#lib/state/progress.svelte.ts';
 
 	let {
 		title,
@@ -27,7 +28,7 @@
 	let heading = $state<HTMLElement>();
 	const shown = new Tween(0, { duration: 900, easing: cubicOut });
 	onMount(() => {
-		const reduce = prefersReducedMotion.current;
+		const reduce = prefersReducedMotion.current || progress.data.settings.reducedMotion;
 		shown.set(points, { duration: reduce ? 0 : 900, delay: reduce ? 0 : 250 });
 		tick().then(() => heading?.focus());
 	});

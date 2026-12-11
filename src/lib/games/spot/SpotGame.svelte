@@ -386,11 +386,11 @@
 	}
 	.good .burst {
 		background: var(--good);
-		color: #06261a;
+		color: var(--on-good);
 	}
 	.bad .burst {
 		background: var(--bad);
-		color: #fff;
+		color: var(--on-bad);
 	}
 	.big {
 		flex: 1;

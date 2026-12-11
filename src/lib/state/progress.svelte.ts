@@ -6,7 +6,7 @@ import type { QuestionItem } from '#lib/content/types.ts';
 import { dayKey } from '#lib/engine/dates.ts';
 import { levelFromXp } from '#lib/engine/levels.ts';
 import { newSkill, updateSkill, type SkillState } from '#lib/engine/rating.ts';
-import { isDue, isInReview, recordReview, serveTwin, type ItemState } from '#lib/engine/review.ts';
+import { isInReview, recordReview, serveTwin, type ItemState } from '#lib/engine/review.ts';
 import { DAILY_GOALS, meetGoal, newStreak, settleStreak, type DailyGoal, type StreakState } from '#lib/engine/streak.ts';
 
 // The key keeps its original name; the format version lives inside the saved object.
@@ -331,13 +331,6 @@ class ProgressStore {
 		if (!s) return;
 		this.data.items[itemId] = serveTwin(s, now);
 		this.save();
-	}
-
-	/** Items due now (by saved state only; content revisions are checked where the pool is loaded). */
-	dueCount(now = Date.now()): number {
-		let n = 0;
-		for (const s of Object.values(this.data.items)) if (isDue(s, now)) n++;
-		return n;
 	}
 
 	isReview(item: QuestionItem): boolean {

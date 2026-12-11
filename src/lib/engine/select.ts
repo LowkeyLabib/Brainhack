@@ -9,6 +9,11 @@ export interface Selectable {
 	difficulty: number;
 }
 
+export function filterReported<T extends Selectable>(pool: readonly T[], reported: readonly string[]): T[] {
+	const hidden = new Set(reported);
+	return pool.filter((item) => !hidden.has(item.id));
+}
+
 export type Rng = () => number;
 
 /** Mulberry32: small seeded PRNG so tests (and shared challenges later) are reproducible. */
@@ -108,8 +113,7 @@ export function pickReview<T extends Twinnable>(
 	now: number,
 	rng: Rng = Math.random
 ): ReviewPick<T>[] {
-	const due = pool
-		.filter((it) => isDue(items[it.id], now) && items[it.id]!.rev === it.rev)
+	const due = dueReviewItems(pool, items, now)
 		.sort((a, b) => items[a.id]!.due! - items[b.id]!.due!);
 	const used = new Set(due.map((it) => it.id));
 	const out: ReviewPick<T>[] = [];
@@ -130,5 +134,9 @@ export function pickReview<T extends Twinnable>(
 
 /** Count of due items in `pool` (matching content revision). */
 export function countDue<T extends Selectable>(pool: readonly T[], items: Record<string, ItemState | undefined>, now: number): number {
-	return pool.filter((it) => isDue(items[it.id], now) && items[it.id]!.rev === it.rev).length;
+	return dueReviewItems(pool, items, now).length;
+}
+
+export function dueReviewItems<T extends Selectable>(pool: readonly T[], items: Record<string, ItemState | undefined>, now: number): T[] {
+	return pool.filter((it) => items[it.id]?.rev === it.rev && isDue(items[it.id], now));
 }

@@ -61,6 +61,8 @@
 	// Boss node (M4): unlock progress, and the trophy once won.
 	const boss = $derived(worldBossUnlock(world));
 	const trophy = $derived(games.data.trophies[world.id]);
+	const bossReady = $derived(boss.unlocked || (games.data.bossTries[world.id] ?? 0) > 0);
+	const bossReview = $derived(!!games.data.bossReview[world.id]);
 	onMount(() => games.init());
 
 	const earned = $derived(nodes.filter((n) => n.open).reduce((a, n) => a + n.stars, 0));
@@ -132,14 +134,14 @@
 			</li>
 		{/each}
 
-		<li class="stop boss" class:ready={boss.unlocked} class:won={!!trophy} style:top="{bossY}px" style:--x="50%" style:--d="{nodes.length * 70}ms">
-			{#if boss.unlocked}
+		<li class="stop boss" class:ready={bossReady} class:won={!!trophy} style:top="{bossY}px" style:--x="50%" style:--d="{nodes.length * 70}ms">
+			{#if bossReady}
 				<a href={resolve('/boss/[world]', { world: world.id })}>
 					<span class="node"><Icon name={trophy ? 'trophy' : 'shield'} size={30} stroke={2} /></span>
 					<span class="label">
-						<span class="boss-tag">{trophy ? 'Cleared' : 'Boss ready'}</span>
+						<span class="boss-tag">{bossReview ? 'Review to retry' : trophy ? 'Cleared' : 'Boss ready'}</span>
 						<strong>{world.name} Gauntlet</strong>
-						<span class="meta">{trophy ? 'Trophy won · fight again for XP' : '10 hard questions · 3 hearts'}</span>
+						<span class="meta">{bossReview ? 'Complete one review round' : trophy ? 'Trophy won · fight again for XP' : 'Up to 10 hard questions · 3 hearts'}</span>
 					</span>
 				</a>
 			{:else}

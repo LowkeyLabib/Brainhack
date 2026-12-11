@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
 	import TopBar from '#lib/components/TopBar.svelte';
+	import BottomNav from '#lib/components/BottomNav.svelte';
 	import Icon, { type IconName } from '#lib/components/Icon.svelte';
 	import { allWorlds } from '#lib/content/load.ts';
 	import { games, type GameId } from '#lib/games/store.svelte.ts';
@@ -89,6 +90,8 @@
 		</ul>
 	</section>
 </main>
+
+<BottomNav />
 
 <style>
 	.hub {

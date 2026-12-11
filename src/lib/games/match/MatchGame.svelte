@@ -384,7 +384,7 @@
 	}
 	.tile.done .key {
 		background: var(--good);
-		color: #06261a;
+		color: var(--on-good);
 	}
 	.tile.wrong {
 		border-color: var(--bad);

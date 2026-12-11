@@ -71,5 +71,10 @@ describe('games store helpers', () => {
 		expect(m.games.speed).toEqual({ best: 90, plays: 0, lastPlayed: null });
 		expect(m.trophies.w?.bestHearts).toBe(2);
 		expect(m.bossTries).toEqual({});
+		expect(m.bossReview).toEqual({});
+	});
+	it('preserves rematch requirements through backup and reload', () => {
+		const backup = { version: 1, bossReview: { required: ['item-1', 2], invalid: 'item-2', fallback: [] } };
+		expect(migrateGames(JSON.parse(JSON.stringify(backup))).bossReview).toEqual({ required: ['item-1'], fallback: [] });
 	});
 });

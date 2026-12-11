@@ -1,16 +1,18 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { afterNavigate } from '$app/navigation';
+	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 	import BottomNav from '#lib/components/BottomNav.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import Round, { type MixedRound } from '#lib/components/Round.svelte';
 	import TopBar from '#lib/components/TopBar.svelte';
-	import { loadAllQuestions, skillName } from '#lib/content/load.ts';
-	import type { QuestionItem } from '#lib/content/types.ts';
+	import { findWorld, loadAllQuestions, skillName } from '#lib/content/load.ts';
+	import type { QuestionItem, WorldInfo } from '#lib/content/types.ts';
 	import { relativeDay } from '#lib/engine/dates.ts';
-	import { BOX_DAYS, isDue } from '#lib/engine/review.ts';
-	import { pickReview } from '#lib/engine/select.ts';
+	import { BOX_DAYS } from '#lib/engine/review.ts';
+	import { dueReviewItems, filterReported, pickReview } from '#lib/engine/select.ts';
+	import { games } from '#lib/games/store.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 
 	const REVIEW_SIZE = 10;
@@ -18,10 +20,12 @@
 	let pool = $state<QuestionItem[] | null>(null);
 	let failed = $state(false);
 	let playing = $state(false);
+	let activeBoss = $state<WorldInfo>();
 	let now = $state(Date.now());
 
 	onMount(() => {
 		progress.init();
+		games.init();
 		loadAllQuestions()
 			.then((p) => (pool = p))
 			.catch(() => (failed = true));
@@ -36,8 +40,19 @@
 		const s = progress.data.items[it.id];
 		return s && s.rev === it.rev ? s : undefined;
 	};
-	const inReview = $derived((pool ?? []).filter((it) => (current(it)?.box ?? 0) > 0));
-	const due = $derived(inReview.filter((it) => isDue(current(it), now)));
+	const available = $derived(filterReported(pool ?? [], progress.data.hidden));
+	const inReview = $derived(available.filter((it) => (current(it)?.box ?? 0) > 0));
+	const due = $derived(dueReviewItems(available, progress.data.items, now));
+	const pendingBoss = $derived.by(() => {
+		if (!games.ready) return undefined;
+		const requested = page.url.searchParams.get('boss');
+		const pending = Object.keys(games.data.bossReview);
+		return [requested, ...pending].flatMap((id) => {
+			if (!id || !pending.includes(id)) return [];
+			const world = findWorld(id);
+			return world && available.some((item) => item.world === id) ? [world] : [];
+		})[0];
+	});
 	const nextDue = $derived(
 		inReview
 			.map((it) => current(it)!.due!)
@@ -57,20 +72,37 @@
 	const boxes = $derived(BOX_DAYS.map((days, i) => ({ box: i + 1, days, count: inReview.filter((it) => current(it)!.box === i + 1).length })));
 
 	let twinOf = new Map<string, string>();
-	const mixed: MixedRound = {
-		title: 'Review',
-		exitHref: resolve('/review'),
-		exitLabel: 'Back to review',
+	function startReview(boss?: WorldInfo) {
+		activeBoss = boss;
+		playing = true;
+	}
+
+	const mixed = $derived<MixedRound>({
+		title: activeBoss ? `${activeBoss.name} review` : 'Review',
+		exitHref: activeBoss ? resolve('/boss/[world]', { world: activeBoss.id }) : resolve('/review'),
+		exitLabel: activeBoss ? 'Return to boss' : 'Back to review',
 		pick: () => {
-			const picks = pickReview(pool ?? [], progress.data.items, REVIEW_SIZE, Date.now());
+			twinOf.clear();
+			if (activeBoss) {
+				const worldItems = available.filter((item) => item.world === activeBoss?.id);
+				const missed = new Set(games.data.bossReview[activeBoss.id]);
+				const retry = worldItems.filter((item) => missed.has(item.id));
+				return retry.length ? retry : worldItems.slice(0, 3);
+			}
+			const picks = pickReview(available, progress.data.items, REVIEW_SIZE, Date.now());
 			twinOf = new Map(picks.filter((p) => p.twinOf).map((p) => [p.item.id, p.twinOf!]));
 			return picks.map((p) => p.item);
 		},
 		onAnswer: (item) => {
 			const original = twinOf.get(item.id);
 			if (original) progress.markTwinServed(original);
+		},
+		onFinish: () => {
+			const boss = activeBoss ?? pendingBoss;
+			if (boss) games.completeBossReview(boss.id);
+			return 0;
 		}
-	};
+	});
 </script>
 
 <svelte:head>
@@ -87,6 +119,13 @@
 			<h1>Review queue</h1>
 			<p class="dim lede">Missed questions come back after 1, 3, 7, 14 and 30 days. Get one right when it's due and it moves up a box.</p>
 		</header>
+		{#if pendingBoss}
+			<section class="card pad" aria-labelledby="boss-review-title">
+				<h2 id="boss-review-title">Train for your {pendingBoss.name} rematch</h2>
+				<p class="dim">Finish a review round to return to the boss.</p>
+				<button class="btn btn-primary btn-block" onclick={() => startReview(pendingBoss)}>Review boss questions</button>
+			</section>
+		{/if}
 
 		{#if failed}
 			<p class="card pad">Couldn't load questions. Check your connection and reload.</p>
@@ -106,7 +145,7 @@
 						<li class="chip">{s.name} <span class="count">{s.count}</span></li>
 					{/each}
 				</ul>
-				<button class="btn btn-accent btn-block" onclick={() => (playing = true)}>
+				<button class="btn btn-accent btn-block" onclick={() => startReview()}>
 					<Icon name="play" size={16} /> Start review
 				</button>
 			</section>
@@ -246,7 +285,7 @@
 		height: 68px;
 		border-radius: 50%;
 		background: var(--good);
-		color: #06261a;
+		color: var(--on-good);
 		animation: bh-pop 0.5s ease;
 	}
 	.empty h2 {

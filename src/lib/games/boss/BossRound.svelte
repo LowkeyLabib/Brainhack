@@ -32,6 +32,7 @@
 	let bonus = $state(0);
 	let firstTrophy = $state(false);
 	let correctCount = $state(0);
+	let missed: string[] = [];
 	let announce = $state('');
 	let hitKey = $state(0);
 
@@ -60,6 +61,7 @@
 		streak = 0;
 		earned = bonus = correctCount = 0;
 		firstTrophy = false;
+		missed = [];
 		showQuestion();
 	}
 
@@ -93,6 +95,7 @@
 			hitKey += 1;
 		} else {
 			hearts -= 1;
+			missed.push(item.id);
 		}
 		const answerText = item.format === 'mcq' ? `choice ${item.answer}` : item.answer.value;
 		announce = correct
@@ -115,7 +118,7 @@
 			bonus = bossWinXp(hearts);
 			progress.addXp(bonus);
 		}
-		firstTrophy = games.recordBoss(world.id, won, hearts);
+		firstTrophy = games.recordBoss(world.id, won, hearts, missed);
 		phase = won ? 'won' : 'lost';
 		announce = won ? `Boss defeated! Plus ${bonus} bonus XP.` : 'The boss wins this time.';
 		tick().then(() => {
@@ -188,7 +191,7 @@
 			{:else}
 				<span class="boss-face gloat" aria-hidden="true"><Icon name="shield" size={64} stroke={1.8} /></span>
 				<h1 tabindex="-1">The boss wins this time</h1>
-				<p class="dim">Your misses are in review. Practise them, then come back stronger.</p>
+				<p class="dim">Complete a review round before your rematch.</p>
 				{#if earned > 0}<p class="xp">+{earned} XP</p>{/if}
 			{/if}
 		</div>
@@ -198,7 +201,11 @@
 			<div class="stat"><dt>Win bonus</dt><dd>+{bonus}</dd></div>
 		</dl>
 		<div class="actions">
-			<button class="btn btn-primary btn-block" onclick={start}><Icon name="refresh" size={18} /> {phase === 'won' ? 'Fight again' : 'Retry'}</button>
+			{#if phase === 'won'}
+				<button class="btn btn-primary btn-block" onclick={start}><Icon name="refresh" size={18} /> Fight again</button>
+			{:else}
+				<a class="btn btn-primary btn-block" href={`${resolve('/review')}?boss=${encodeURIComponent(world.id)}`}><Icon name="refresh" size={18} /> Review for a rematch</a>
+			{/if}
 			<a class="btn btn-ghost btn-block" href={worldHref}>Back to {world.name}</a>
 		</div>
 	</main>
@@ -644,7 +651,7 @@
 	}
 	.choice.correct .letter {
 		background: var(--good);
-		color: #06261a;
+		color: var(--on-good);
 	}
 	.choice.correct .mark {
 		color: var(--good);
@@ -656,7 +663,7 @@
 	}
 	.choice.wrong .letter {
 		background: var(--bad);
-		color: #fff;
+		color: var(--on-bad);
 	}
 	.choice.wrong .mark {
 		color: var(--bad);
@@ -729,11 +736,11 @@
 	}
 	.good .burst {
 		background: var(--good);
-		color: #06261a;
+		color: var(--on-good);
 	}
 	.bad .burst {
 		background: var(--bad);
-		color: #fff;
+		color: var(--on-bad);
 	}
 	.big {
 		flex: 1;

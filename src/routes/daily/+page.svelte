@@ -6,7 +6,7 @@
 	import TopBar from '#lib/components/TopBar.svelte';
 	import { loadAllQuestions } from '#lib/content/load.ts';
 	import type { QuestionItem } from '#lib/content/types.ts';
-	import { DAILY_BONUS, planDaily } from '#lib/engine/daily.ts';
+	import { DAILY_BONUS, DAILY_SIZE, planDaily } from '#lib/engine/daily.ts';
 	import { dayKey } from '#lib/engine/dates.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 
@@ -34,7 +34,9 @@
 				(it) => progress.skill(it.exam, it.skill)?.rating ?? 1000,
 				progress.data.items,
 				dayKey(),
-				Date.now()
+				Date.now(),
+				DAILY_SIZE,
+				progress.data.hidden
 			);
 			twinOf = new Map(plan.picks.filter((p) => p.twinOf).map((p) => [p.item.id, p.twinOf!]));
 			return plan.picks.map((p) => p.item);
@@ -100,7 +102,7 @@
 		height: 68px;
 		border-radius: 50%;
 		background: var(--good);
-		color: #06261a;
+		color: var(--on-good);
 		animation: bh-pop 0.5s ease;
 	}
 </style>

@@ -26,6 +26,8 @@ export interface GamesData {
 	trophies: Record<string, Trophy>;
 	/** keyed by world id: boss attempts (wins and losses) */
 	bossTries: Record<string, number>;
+	/** Missed item IDs for each boss that requires a review before a rematch. */
+	bossReview: Record<string, string[]>;
 }
 
 const emptyStats = (): GameStats => ({ best: 0, plays: 0, lastPlayed: null });
@@ -35,7 +37,8 @@ export function defaultGames(): GamesData {
 		version: 1,
 		games: { speed: emptyStats(), match: emptyStats(), spot: emptyStats() },
 		trophies: {},
-		bossTries: {}
+		bossTries: {},
+		bossReview: {}
 	};
 }
 
@@ -52,7 +55,10 @@ export function migrateGames(raw: unknown): GamesData {
 			spot: { ...base.games.spot, ...g.games?.spot }
 		},
 		trophies: { ...g.trophies },
-		bossTries: { ...g.bossTries }
+		bossTries: { ...g.bossTries },
+		bossReview: Object.fromEntries(Object.entries(g.bossReview ?? {}).flatMap(([world, ids]) =>
+			Array.isArray(ids) ? [[world, ids.filter((id): id is string => typeof id === 'string')]] : []
+		))
 	};
 }
 
@@ -66,8 +72,8 @@ class GamesStore {
 	data = $state<GamesData>(defaultGames());
 	ready = $state(false);
 
-	init() {
-		if (!browser || this.ready) return;
+	init(reload = false) {
+		if (!browser || (this.ready && !reload)) return;
 		try {
 			const s = localStorage.getItem(GAMES_KEY);
 			this.data = s ? migrateGames(JSON.parse(s)) : defaultGames();
@@ -99,11 +105,12 @@ class GamesStore {
 	}
 
 	/** Record a boss fight. Returns true when this is the first win (a new trophy). */
-	recordBoss(world: string, won: boolean, hearts: number): boolean {
+	recordBoss(world: string, won: boolean, hearts: number, missed: readonly string[]): boolean {
 		this.init();
 		this.data.bossTries[world] = (this.data.bossTries[world] ?? 0) + 1;
 		let first = false;
 		if (won) {
+			delete this.data.bossReview[world];
 			const t = this.data.trophies[world];
 			if (!t) {
 				first = true;
@@ -112,9 +119,16 @@ class GamesStore {
 				t.wins += 1;
 				t.bestHearts = Math.max(t.bestHearts, hearts);
 			}
+		} else {
+			this.data.bossReview[world] = [...new Set(missed)];
 		}
 		this.save();
 		return first;
+	}
+
+	completeBossReview(world: string) {
+		delete this.data.bossReview[world];
+		this.save();
 	}
 }
 

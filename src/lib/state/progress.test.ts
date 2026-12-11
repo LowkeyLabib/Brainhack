@@ -90,13 +90,13 @@ describe('import', () => {
 			app: 'brainhack',
 			exportedAt: '2026-12-10T00:00:00.000Z',
 			progress: V1,
-			extra: { 'bh:games': '{"speed":12}', other: 'x', 'bh:v1': 'nope' }
+			extra: { 'bh:games:v1': '{"speed":12}', other: 'x', 'bh:v1': 'nope' }
 		});
 		const r = parseImport(file);
 		expect(r.ok).toBe(true);
 		if (r.ok) {
 			expect(r.progress.xp).toBe(4210);
-			expect(r.extra).toEqual({ 'bh:games': '{"speed":12}' });
+			expect(r.extra).toEqual({ 'bh:games:v1': '{"speed":12}' });
 		}
 	});
 	it('accepts a bare progress object', () => {

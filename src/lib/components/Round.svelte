@@ -33,7 +33,7 @@
 	import { levelFromXp } from '#lib/engine/levels.ts';
 	import { tier, type Tier } from '#lib/engine/rating.ts';
 	import { answerXp, comboMultiplier, roundBonus, XP, type AnswerXp } from '#lib/engine/scoring.ts';
-	import { pickRound } from '#lib/engine/select.ts';
+	import { filterReported, pickRound } from '#lib/engine/select.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 
 	let {
@@ -99,7 +99,7 @@
 		} else {
 			const st = progress.skill(world!.exam, skill!.id);
 			tierBefore = tier(st);
-			items = pickRound(pool, st?.rating ?? 1000, progress.data.items, ROUND_SIZE, Date.now());
+			items = pickRound(filterReported(pool, progress.data.hidden), st?.rating ?? 1000, progress.data.items, ROUND_SIZE, Date.now());
 		}
 		idx = 0;
 		streak = 0;
@@ -179,7 +179,7 @@
 
 	function finish() {
 		const correct = log.filter((l) => l.correct).length;
-		extraBonus = mixed?.onFinish?.(correct, log.length) ?? 0;
+		extraBonus = log.length ? (mixed?.onFinish?.(correct, log.length) ?? 0) : 0;
 		bonus = roundBonus(correct, log.length) + extraBonus;
 		progress.addXp(bonus);
 		tierAfter = mixed ? 'none' : tier(progress.skill(world!.exam, skill!.id));

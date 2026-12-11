@@ -7,6 +7,7 @@
 	import { dayKey } from '#lib/engine/dates.ts';
 	import { levelFromXp } from '#lib/engine/levels.ts';
 	import { DAILY_GOALS, type DailyGoal } from '#lib/engine/streak.ts';
+	import { games } from '#lib/games/store.svelte.ts';
 	import {
 		cleanGoalScore,
 		GOAL_SCORE_MAX,
@@ -76,6 +77,7 @@
 	function applyImport() {
 		if (!pending) return;
 		progress.replaceWith(pending.progress, pending.extra);
+		games.init(true);
 		pending = null;
 		status = 'Progress imported. Welcome back!';
 		importBtn?.focus();

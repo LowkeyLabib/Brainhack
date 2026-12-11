@@ -40,6 +40,15 @@ describe('daily brainhack', () => {
 	it('returns fewer items when the pool is small', () => {
 		expect(planDaily(pool.slice(0, 2), ratingOf, {}, '2026-12-10', T0, 10).picks).toHaveLength(2);
 	});
+	it('omits reported originals and never substitutes reported twins', () => {
+		const items = { w2: recordReview(undefined, 1, false, T0) };
+		const hiddenTwin = planDaily(pool, ratingOf, items, '2026-12-11', T0 + DAY, 10, ['w-twin']);
+		expect(hiddenTwin.picks[0]?.item.id).toBe('w2');
+		expect(hiddenTwin.picks.map(({ item }) => item.id)).not.toContain('w-twin');
+		const hiddenOriginal = planDaily(pool, ratingOf, items, '2026-12-11', T0 + DAY, 10, ['w2']);
+		expect(hiddenOriginal.reviews).toBe(0);
+		expect(hiddenOriginal.picks.map(({ item }) => item.id)).not.toContain('w2');
+	});
 });
 
 describe('relativeDay', () => {

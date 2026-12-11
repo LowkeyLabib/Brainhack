@@ -16,7 +16,7 @@ const toPath = (p: string) => new URL(p, sw.registration.scope).pathname;
 // App code and static files must all cache, or the install fails and the old version stays.
 const CORE = [...immutable, ...assets].map((f) => toPath(f.path));
 // Pages are cached best effort: one missing page shouldn't block offline play for the rest.
-const PAGES = prerendered.map((f) => toPath(f.path));
+const PAGES = new Set(prerendered.map((f) => pageKey(new URL(f.path, sw.registration.scope))));
 const KNOWN = new Set([...CORE, ...PAGES]);
 
 sw.addEventListener('install', (event) => {
@@ -24,7 +24,7 @@ sw.addEventListener('install', (event) => {
 		(async () => {
 			const cache = await caches.open(CACHE);
 			await cache.addAll(CORE);
-			await Promise.all(PAGES.map((p: string) => cache.add(p).catch(() => undefined)));
+			await Promise.all([...PAGES].map((p) => cache.add(p).catch(() => undefined)));
 		})()
 	);
 });
@@ -70,7 +70,9 @@ sw.addEventListener('fetch', (event) => {
 				const cache = await caches.open(CACHE);
 				try {
 					const res = await fetch(req);
-					if (res.ok && res.type === 'basic' && KNOWN.has(pageKey(url))) cache.put(pageKey(url), res.clone());
+					if (res.ok && res.type === 'basic' && PAGES.has(pageKey(url))) {
+						event.waitUntil(cache.put(pageKey(url), res.clone()).catch(() => undefined));
+					}
 					return res;
 				} catch {
 					const hit = (await cache.match(pageKey(url))) ?? (await cache.match(url.pathname));

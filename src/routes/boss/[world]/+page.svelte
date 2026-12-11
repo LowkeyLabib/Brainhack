@@ -1,17 +1,26 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { afterNavigate } from '$app/navigation';
+	import { onMount } from 'svelte';
 	import TopBar from '#lib/components/TopBar.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import BossRound from '#lib/games/boss/BossRound.svelte';
+	import { games } from '#lib/games/store.svelte.ts';
 	import { worldBossUnlock } from '#lib/games/unlock.ts';
+	import { filterReported } from '#lib/engine/select.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 
 	let { data } = $props();
 	const unlock = $derived(worldBossUnlock(data.world));
+	const pool = $derived(filterReported(data.pool, progress.data.hidden));
+	const reviewRequired = $derived(!!games.data.bossReview[data.world.id]);
+	const qualified = $derived(unlock.unlocked || (games.data.bossTries[data.world.id] ?? 0) > 0);
 	// Once the fight starts it stays open, even if a miss drops a skill below Silver mid-fight.
 	let entered = $state(false);
+	onMount(() => games.init());
+	afterNavigate(() => (entered = false));
 	$effect(() => {
-		if (progress.ready && unlock.unlocked && data.pool.length >= 3) entered = true;
+		if (progress.ready && games.ready && qualified && !reviewRequired && pool.length >= 3) entered = true;
 	});
 </script>
 
@@ -21,9 +30,9 @@
 
 {#if entered}
 	{#key data.world.id}
-		<BossRound world={data.world} pool={data.pool} />
+		<BossRound world={data.world} {pool} />
 	{/key}
-{:else if !progress.ready}
+{:else if !progress.ready || !games.ready}
 	<main class="wrap"><p class="dim">Loading…</p></main>
 {:else}
 	<TopBar />
@@ -32,14 +41,21 @@
 		<div class="card box">
 			<span class="seal" aria-hidden="true"><Icon name="lock" size={34} stroke={2} /></span>
 			<h1>{data.world.name} Gauntlet</h1>
-			{#if unlock.total === 0 || data.pool.length < 3}
+			{#if reviewRequired}
+				<p class="dim">Complete a review round to unlock your rematch.</p>
+				<a class="btn btn-primary btn-block" href={`${resolve('/review')}?boss=${encodeURIComponent(data.world.id)}`}>Go to review</a>
+			{:else if data.pool.length < 3}
 				<p class="dim">This world's boss arrives once its questions do.</p>
+			{:else if pool.length < 3}
+				<p class="dim">At least three available questions are needed for this boss.</p>
 			{:else}
 				<p class="dim">Reach Silver on {unlock.need} of this world's {unlock.total} skills to unlock the boss.</p>
 				<p class="count"><strong>{unlock.met}</strong> / {unlock.need} at Silver</p>
 				<div class="bar" aria-hidden="true"><span style:width="{(unlock.met / Math.max(1, unlock.need)) * 100}%"></span></div>
 			{/if}
-			<a class="btn btn-primary btn-block" href={resolve('/world/[world]', { world: data.world.id })}>Train on the map</a>
+			{#if !reviewRequired}
+				<a class="btn btn-primary btn-block" href={resolve('/world/[world]', { world: data.world.id })}>Train on the map</a>
+			{/if}
 		</div>
 	</main>
 {/if}

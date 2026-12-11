@@ -3,7 +3,7 @@
 // weakest skills first. The same day and progress always give the same round.
 import { expectedScore, itemRating } from './rating.ts';
 import type { ItemState } from './review.ts';
-import { pickReview, seededRng, shuffle, type ReviewPick, type Twinnable } from './select.ts';
+import { filterReported, pickReview, seededRng, shuffle, type ReviewPick, type Twinnable } from './select.ts';
 
 export const DAILY_SIZE = 10;
 export const DAILY_BONUS = 50;
@@ -32,16 +32,21 @@ export function planDaily<T extends Twinnable>(
 	items: Record<string, ItemState | undefined>,
 	day: string,
 	now: number,
-	n = DAILY_SIZE
+	n = DAILY_SIZE,
+	reported: readonly string[] = []
 ): DailyPlan<T> {
 	const rng = seededRng(daySeed(day));
-	const review = pickReview(pool, items, n, now, rng);
+	const available = filterReported(pool, reported);
+	const review = pickReview(available, items, n, now, rng);
 	const used = new Set(review.map((p) => p.item.id));
-	for (const it of pool) if ((items[it.id]?.box ?? 0) > 0) used.add(it.id);
+	for (const it of available) {
+		const state = items[it.id];
+		if (state?.rev === it.rev && state.box > 0) used.add(it.id);
+	}
 
 	// Fresh items, grouped by skill, each skill's list ordered unseen-first then by fit.
 	const bySkill = new Map<string, { rating: number; list: T[] }>();
-	for (const it of shuffle(pool, rng)) {
+	for (const it of shuffle(available, rng)) {
 		if (used.has(it.id)) continue;
 		const g = bySkill.get(it.skill) ?? { rating: ratingOf(it), list: [] };
 		g.list.push(it);

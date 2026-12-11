@@ -1,35 +1,9 @@
 <script lang="ts">
-	// Home card for the Daily Brainhack: today's mix (reviews + new), its bonus, or a done state.
 	import { resolve } from '$app/paths';
-	import { onMount } from 'svelte';
 	import Icon from './Icon.svelte';
-	import { loadAllQuestions } from '#lib/content/load.ts';
-	import type { QuestionItem } from '#lib/content/types.ts';
-	import { DAILY_BONUS, planDaily } from '#lib/engine/daily.ts';
-	import { dayKey } from '#lib/engine/dates.ts';
+	import { DAILY_BONUS, DAILY_SIZE } from '#lib/engine/daily.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 
-	let pool = $state<QuestionItem[] | null>(null);
-	onMount(() => {
-		loadAllQuestions()
-			.then((p) => (pool = p))
-			.catch(() => (pool = []));
-	});
-
-	const plan = $derived(
-		pool && progress.ready
-			? planDaily(pool, (it) => progress.skill(it.exam, it.skill)?.rating ?? 1000, progress.data.items, dayKey(), Date.now())
-			: null
-	);
-	const summary = $derived(
-		[
-			plan?.reviews ? `${plan.reviews} ${plan.reviews === 1 ? 'review' : 'reviews'}` : '',
-			plan ? `${plan.fresh} new` : '10 questions',
-			`+${DAILY_BONUS} XP bonus`
-		]
-			.filter(Boolean)
-			.join(' · ')
-	);
 	const done = $derived(progress.ready && progress.brainhackDoneToday);
 </script>
 
@@ -49,7 +23,7 @@
 			<span class="eyebrow">Daily Brainhack</span>
 			<h2 id="daily-title">Today's mix</h2>
 			<span class="meta" id="daily-meta">
-				{summary}
+				Up to {DAILY_SIZE} questions · +{DAILY_BONUS} XP bonus
 			</span>
 		</span>
 		<span class="go" aria-hidden="true"><Icon name="play" size={18} /></span>
@@ -132,7 +106,7 @@
 	}
 	.done .seal {
 		background: var(--good);
-		color: #06261a;
+		color: var(--on-good);
 		transform: none;
 	}
 	.done .eyebrow {
