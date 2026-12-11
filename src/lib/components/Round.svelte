@@ -28,7 +28,8 @@
 	import ShortcutCard from './ShortcutCard.svelte';
 	import Icon from './Icon.svelte';
 	import MathStyles from './MathStyles.svelte';
-	import { catalog, skillName } from '#lib/content/load.ts';
+	import { skillName } from '#lib/content/load.ts';
+	import { techniques } from '#lib/content/techniques.ts';
 	import type { ChoiceId, QuestionItem, SkillInfo, WorldInfo } from '#lib/content/types.ts';
 	import { isGridCorrect } from '#lib/engine/answer.ts';
 	import { levelFromXp } from '#lib/engine/levels.ts';
@@ -79,7 +80,7 @@
 
 	const item = $derived(items[idx]);
 	const timed = $derived(progress.data.settings.timerMode === 'normal');
-	const technique = $derived(item ? catalog.techniques[item.shortcut.technique] : undefined);
+	const technique = $derived(item ? techniques[item.shortcut.technique] : undefined);
 	const timeLeftPct = $derived(item ? Math.max(0, 1 - elapsed / (item.timeSec * 1000)) : 1);
 	const overtime = $derived(item ? elapsed > item.timeSec * 1000 : false);
 	const canCheck = $derived(

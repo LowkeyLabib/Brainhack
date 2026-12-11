@@ -6,7 +6,7 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import MathStyles from '#lib/components/MathStyles.svelte';
 	import ShortcutCard from '#lib/components/ShortcutCard.svelte';
-	import { catalog } from '#lib/content/load.ts';
+	import { techniques } from '#lib/content/techniques.ts';
 	import type { ChoiceId, QuestionItem, WorldInfo } from '#lib/content/types.ts';
 	import { isGridCorrect } from '#lib/engine/answer.ts';
 	import { answerXp } from '#lib/engine/scoring.ts';
@@ -49,7 +49,7 @@
 	const limitMs = $derived(world.secPerQuestion * 1000);
 	const timeLeft = $derived(Math.max(0, limitMs - elapsed));
 	const canCheck = $derived(phase === 'question' && (item?.format === 'mcq' ? selected !== null : gridInput.trim() !== ''));
-	const technique = $derived(item ? catalog.techniques[item.shortcut.technique] : undefined);
+	const technique = $derived(item ? techniques[item.shortcut.technique] : undefined);
 
 	function start() {
 		progress.init();

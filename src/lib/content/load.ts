@@ -3,7 +3,7 @@
 import catalogJson from '#lib/generated/catalog.json';
 import type { Catalog, QuestionItem, WorldData, WorldInfo } from './types.ts';
 
-export const catalog = catalogJson as unknown as Catalog;
+export const catalog = catalogJson as Pick<Catalog, 'builtAt' | 'exams'>;
 
 const worldModules = import.meta.glob<{ default: WorldData }>('../generated/worlds/*.json');
 
