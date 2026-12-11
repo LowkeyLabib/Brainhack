@@ -2,6 +2,7 @@
 	import { onMount, tick } from 'svelte';
 	import BottomNav from '#lib/components/BottomNav.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import MathStyles from '#lib/components/MathStyles.svelte';
 	import TopBar from '#lib/components/TopBar.svelte';
 	import { catalog } from '#lib/content/load.ts';
 	import type { Technique } from '#lib/content/types.ts';
@@ -37,6 +38,7 @@
 </svelte:head>
 
 <TopBar />
+<MathStyles />
 
 <main class="wrap page">
 	<header class="head">

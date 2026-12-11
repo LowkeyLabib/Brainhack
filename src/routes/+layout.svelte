@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '../app.css';
-	import { asset } from '$app/paths';
+	import { dev } from '$app/env';
+	import { asset, resolve } from '$app/paths';
 	import { beforeNavigate } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { progress } from '#lib/state/progress.svelte.ts';
@@ -13,8 +14,23 @@
 
 	onMount(() => {
 		progress.init();
-		if (!('serviceWorker' in navigator)) return;
-		navigator.serviceWorker.getRegistration().then((reg) => {
+		if (dev || !('serviceWorker' in navigator)) return;
+		let started = false;
+		const defer = setTimeout(register, navigator.serviceWorker.controller ? 0 : 6500);
+		const cleanup = () => {
+			clearTimeout(defer);
+			window.removeEventListener('pointerdown', register);
+			window.removeEventListener('keydown', register);
+		};
+		window.addEventListener('pointerdown', register, { passive: true });
+		window.addEventListener('keydown', register);
+		return cleanup;
+
+		async function register() {
+			if (started) return;
+			started = true;
+			cleanup();
+			const reg = await navigator.serviceWorker.register(`${resolve('/').replace(/\/$/, '')}/service-worker.js`, { type: 'module' }).catch(() => null);
 			if (!reg) return;
 			const track = (w: ServiceWorker | null) => {
 				if (!w) return;
@@ -25,8 +41,9 @@
 				w.addEventListener('statechange', check);
 			};
 			track(reg.waiting);
+			track(reg.installing);
 			reg.addEventListener('updatefound', () => track(reg.installing));
-		});
+		}
 	});
 
 	beforeNavigate(({ willUnload, to, cancel }) => {
@@ -52,10 +69,6 @@
 <svelte:head>
 	<link rel="preload" href={asset('fonts/inter-latin-wght.woff2')} as="font" type="font/woff2" crossorigin="anonymous" />
 	<link rel="preload" href={asset('fonts/bricolage-grotesque-latin-wght.woff2')} as="font" type="font/woff2" crossorigin="anonymous" />
-	<!-- KaTeX hides math until its fonts load, so fetch the two that nearly every question uses right away. -->
-	<link rel="preload" href={asset('katex/fonts/KaTeX_Main-Regular.woff2')} as="font" type="font/woff2" crossorigin="anonymous" />
-	<link rel="preload" href={asset('katex/fonts/KaTeX_Math-Italic.woff2')} as="font" type="font/woff2" crossorigin="anonymous" />
-	<link rel="stylesheet" href={asset('katex/katex.min.css')} />
 </svelte:head>
 
 {@render children()}

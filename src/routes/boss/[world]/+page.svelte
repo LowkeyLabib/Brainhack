@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { afterNavigate } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import TopBar from '#lib/components/TopBar.svelte';
 	import Icon from '#lib/components/Icon.svelte';
@@ -15,12 +14,12 @@
 	const pool = $derived(filterReported(data.pool, progress.data.hidden));
 	const reviewRequired = $derived(!!games.data.bossReview[data.world.id]);
 	const qualified = $derived(unlock.unlocked || (games.data.bossTries[data.world.id] ?? 0) > 0);
-	// Once the fight starts it stays open, even if a miss drops a skill below Silver mid-fight.
-	let entered = $state(false);
+	const canFight = $derived(progress.ready && games.ready && qualified && !reviewRequired && pool.length >= 3);
+	// Keep the active fight and its result visible when a loss locks the next attempt.
+	let activeWorld = $state<string>();
 	onMount(() => games.init());
-	afterNavigate(() => (entered = false));
 	$effect(() => {
-		if (progress.ready && games.ready && qualified && !reviewRequired && pool.length >= 3) entered = true;
+		if (activeWorld && activeWorld !== data.world.id) activeWorld = undefined;
 	});
 </script>
 
@@ -28,9 +27,9 @@
 	<title>{data.world.name} Gauntlet · Brainhack</title>
 </svelte:head>
 
-{#if entered}
+{#if canFight || activeWorld === data.world.id}
 	{#key data.world.id}
-		<BossRound world={data.world} {pool} />
+		<BossRound world={data.world} {pool} onStart={() => (activeWorld = data.world.id)} />
 	{/key}
 {:else if !progress.ready || !games.ready}
 	<main class="wrap"><p class="dim">Loading…</p></main>

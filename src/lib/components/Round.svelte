@@ -27,6 +27,7 @@
 	import Results, { type RoundLog } from './Results.svelte';
 	import ShortcutCard from './ShortcutCard.svelte';
 	import Icon from './Icon.svelte';
+	import MathStyles from './MathStyles.svelte';
 	import { catalog, skillName } from '#lib/content/load.ts';
 	import type { ChoiceId, QuestionItem, SkillInfo, WorldInfo } from '#lib/content/types.ts';
 	import { isGridCorrect } from '#lib/engine/answer.ts';
@@ -241,6 +242,8 @@
 </script>
 
 <svelte:window onkeydown={onKey} />
+
+<MathStyles />
 
 <div class="sr-only" aria-live="polite">{announce}</div>
 

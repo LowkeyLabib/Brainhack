@@ -63,11 +63,11 @@ function keyStatus(): string {
 	if (provider() === 'anthropic') {
 		const key = process.env.ANTHROPIC_API_KEY ?? '';
 		if (!key) fail('No key set. Copy .env.example to .env and fill in LLM_* (or ANTHROPIC_API_KEY).');
-		return `Provider: anthropic. Key starts with "${key.slice(0, 7)}" (${key.length} chars).`;
+		return 'Provider: Anthropic.';
 	}
 	const key = process.env.LLM_API_KEY ?? '';
 	if (!key || !process.env.LLM_BASE_URL) fail('LLM_API_KEY and LLM_BASE_URL must be set in .env.');
-	return `Provider: OpenAI-compatible at ${process.env.LLM_BASE_URL}. Key starts with "${key.slice(0, 7)}" (${key.length} chars).`;
+	return 'Provider: OpenAI-compatible.';
 }
 
 if (args['check-key']) {

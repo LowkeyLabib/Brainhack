@@ -4,6 +4,7 @@
 	import { resolve } from '$app/paths';
 	import { onDestroy, onMount, tick } from 'svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import MathStyles from '#lib/components/MathStyles.svelte';
 	import ShortcutCard from '#lib/components/ShortcutCard.svelte';
 	import { catalog } from '#lib/content/load.ts';
 	import type { ChoiceId, QuestionItem, WorldInfo } from '#lib/content/types.ts';
@@ -14,7 +15,7 @@
 	import { makeRng, newSeed } from '../rng.ts';
 	import { games } from '../store.svelte.ts';
 
-	let { world, pool }: { world: WorldInfo; pool: QuestionItem[] } = $props();
+	let { world, pool, onStart }: { world: WorldInfo; pool: QuestionItem[]; onStart: () => void } = $props();
 
 	type Phase = 'intro' | 'question' | 'feedback' | 'won' | 'lost';
 	let phase = $state<Phase>('intro');
@@ -53,6 +54,7 @@
 	function start() {
 		progress.init();
 		games.init();
+		onStart();
 		items = pickBoss(pool, BOSS_QUESTIONS, makeRng(newSeed()));
 		maxHp = bossHp(items.length);
 		hp = maxHp;
@@ -160,6 +162,7 @@
 </script>
 
 <svelte:window onkeydown={onKey} />
+<MathStyles />
 <div class="sr-only" aria-live="polite">{announce}</div>
 
 {#if phase === 'intro'}

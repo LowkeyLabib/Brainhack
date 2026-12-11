@@ -8,7 +8,8 @@ export default defineConfig({
 		sveltekit({
 			// No options on purpose: adapter-static then auto-detects Vercel (zero-config,
 			// output in .vercel/output) and writes plain `build/` everywhere else.
-			adapter: adapter()
+			adapter: adapter(),
+			serviceWorker: { register: false }
 		})
 	],
 	test: {

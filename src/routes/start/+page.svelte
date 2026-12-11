@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import { onMount, tick } from 'svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import MathStyles from '#lib/components/MathStyles.svelte';
 	import { allWorlds, isQuestion, loadWorld } from '#lib/content/load.ts';
 	import type { ChoiceId, QuestionItem } from '#lib/content/types.ts';
 	import { isGridCorrect } from '#lib/engine/answer.ts';
@@ -305,6 +306,7 @@
 					<button class="btn btn-ghost grow" onclick={finish}>Skip placement</button>
 				</div>
 			{:else if step === 'quiz' && cur}
+				<MathStyles />
 				<div class="quiz-head">
 					<div
 						class="qbar"
