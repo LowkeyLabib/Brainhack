@@ -1,21 +1,42 @@
 import { describe, expect, it } from 'vitest';
 import { recordScheduledReview } from '#lib/engine/fsrs.ts';
-import { mockModule, nextBand } from '#lib/engine/mock.ts';
+import { mockDomain, mockModule, nextBand } from '#lib/engine/mock.ts';
 import { challengeLink, readChallenge } from '#lib/games/challenge.ts';
-import { readingQuestions } from './reading.ts';
+import { allReadingQuestions, ieltsGrammarQuestions, ieltsVocabularyQuestions, readingQuestions } from './reading.ts';
 
 describe('v2 practice', () => {
 	it('builds unique Reading & Writing and IELTS questions with four distinct choices', () => {
 		const sat = readingQuestions('sat');
 		const ielts = readingQuestions('ielts');
-		expect(sat).toHaveLength(36);
+		expect(sat).toHaveLength(56);
 		expect(ielts).toHaveLength(24);
-		const all = [...sat, ...ielts];
+		expect(ieltsGrammarQuestions()).toHaveLength(16);
+		expect(ieltsVocabularyQuestions()).toHaveLength(20);
+		const all = allReadingQuestions();
 		expect(new Set(all.map(item => item.id)).size).toBe(all.length);
 		for (const item of all) {
 			expect(new Set(item.choices.map(choice => choice.html)).size).toBe(4);
 			expect(item.choices.filter(choice => choice.id === item.answer)).toHaveLength(1);
 		}
+	});
+
+	it('uses all four Reading & Writing domains while keeping consecutive modules distinct', () => {
+		const reading = readingQuestions('sat');
+		const conventions = Array.from({ length: 20 }, (_, i) => ({
+			...reading[i]!, id: `conventions-${i}`, world: 'sat-conventions'
+		}));
+		const pool = [...reading, ...conventions];
+		const first = mockModule(pool, 27, 'standard', 4, new Set(), 'rw');
+		const second = mockModule(pool, 27, 'advanced', 5, new Set(first.map(item => item.id)), 'rw');
+		for (const module of [first, second]) {
+			const counts = new Map<string, number>();
+			for (const item of module) {
+				const domain = mockDomain(item, 'rw');
+				counts.set(domain, (counts.get(domain) ?? 0) + 1);
+			}
+			expect(Object.fromEntries(counts)).toEqual({ information: 7, craft: 8, expression: 5, 'sat-conventions': 7 });
+		}
+		expect(new Set([...first, ...second].map(item => item.id)).size).toBe(54);
 	});
 
 	it('selects two distinct adaptive modules from the same bank', () => {

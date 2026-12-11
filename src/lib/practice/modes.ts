@@ -11,9 +11,21 @@ export const modes = {
 		icon: 'cards',
 		exam: 'ielts'
 	},
+	'ielts-grammar': {
+		title: 'IELTS Grammar',
+		description: 'Practise verb forms, agreement, clauses, and sentence structure in short language drills.',
+		icon: 'check',
+		exam: 'ielts'
+	},
+	'ielts-vocabulary': {
+		title: 'IELTS Vocabulary',
+		description: 'Choose precise meanings for academic words using the context around them.',
+		icon: 'cards',
+		exam: 'ielts'
+	},
 	'sat-reading': {
 		title: 'SAT Reading & Writing',
-		description: 'Practise evidence, words in context, and transitions.',
+		description: 'Practise main ideas, paired texts, transitions, and writing from notes.',
 		icon: 'target',
 		exam: 'sat'
 	}

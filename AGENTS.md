@@ -18,22 +18,20 @@ Last verified against production on 2026-12-12.
 
 ## What is live in v2
 
-Production deployment `a9592a3` is ready. The site serves prerendered SvelteKit pages and a Node account endpoint at `/api/account`. The `brainhack-postgres` Neon database is on the free plan, connected to Production, and has the account, progress, weekly league, and calibration schema applied.
+Production deployment `0553215` is live. The site serves prerendered SvelteKit pages and a Node account endpoint at `/api/account`. The `brainhack-postgres` Neon database is on the free plan, connected to Production, and has the account, progress, weekly league, and calibration schema applied.
 
 - The SAT game loop is live with timed and relaxed rounds, shortcuts, XP, streaks, mastery, bosses, onboarding, Daily Brainhack, the Trick Deck, reports, FSRS review, and progress import/export. The browser retains guest progress and can play offline. Updates preserve an active round until the player leaves it.
 - Username signup accepts passwords of at least six characters without composition rules. Live testing verified that a mobile signup uploads existing XP and a separate desktop sign-in restores progress earned afterward.
 - Weekly leagues count distinct correct answers. Anonymous question counts are opt-in and are aggregated by question revision. The `brainhack.question_calibration` view exposes accuracy after 30 attempts.
 - Practice includes CAT Quant, IELTS reading with vocabulary-in-context and links to shared vocabulary and grammar games, and SAT Reading & Writing exercises for evidence, context, and transitions. The SAT mock has two adaptive modules per section. All three mini-games support seeded challenge links.
-- Production has 580 SAT bank questions across 29 skills, plus 36 SAT Reading & Writing and 24 IELTS practice questions. Match has 30 boards, Spot the Error has 68 sentences, and Speed Math has 19 generators.
-- `npm run pipeline:all` uses local templates and the content compiler. The last production expansion generated and published 412 questions, rejected zero, and cost $0 in API tokens. The earlier AI blueprints and reports are historical.
+- Production has 600 SAT bank questions across 29 skills, plus 36 SAT Reading & Writing and 24 IELTS practice questions. Match has 60 boards with keyboard, tap, and pointer drag controls. Older challenge links still use the original 30-board pool. Spot the Error has 68 sentences, and Speed Math has 19 generators.
+- `npm run pipeline:all` uses local templates and the content compiler. The production bank includes 432 locally generated items, with zero rejected and $0 in API costs on the latest run. The earlier AI blueprints and reports are historical.
 - The live v1 mobile launch audit scored 95 for performance and 100 for accessibility. The v2 release passed the test suite and the signup, cross-device sync, and route checks. The browser update and offline checks passed against consecutive v2 builds.
 
 ## Plan follow-up
 
-- The local follow-up expands the SAT bank to 600 questions by adding one checked difficulty-4 item for each of the 20 Math skills. It expands Match to 60 boards and adds pointer dragging alongside taps and keyboard controls. Links created before the expansion retain their 30-board sequence.
-- Broaden SAT Reading & Writing beyond the current evidence, vocabulary-in-context, and transition patterns. Add dedicated IELTS grammar and vocabulary drills so players can practise these without leaving IELTS.
-- The current bank has uneven difficulty coverage. Add harder items where mock modules and boss rounds fall below the planned difficulty mix. Use the calibration data when enough responses exist and keep any adjustments automatically validated.
-- `PLAN.md` also calls for level-based cosmetic unlocks, audio controls with actual sound, and repeatable Playwright and accessibility checks in CI. Current browser smoke scripts are local and ignored by Git.
+- The local follow-up adds 20 SAT Reading & Writing exercises and gives both mock sections a domain mix based on the published SAT proportions. IELTS gains dedicated grammar and vocabulary routes. Settings gains level-based themes and avatars, and optional answer sounds. GitHub Actions will run the local Playwright and axe checks once the workflow lands.
+- Further content work includes harder questions for advanced mock modules and boss rounds, more varied evidence passages and figures, and automatic difficulty adjustments once enough real responses are available in the calibration view.
 
 ## Development
 
@@ -47,6 +45,7 @@ Use Node 22.18 or newer.
 | Check the app | `npm run check` |
 | Unit tests | `npm test` (use `-- --pool=threads` if Windows blocks worker processes) |
 | Local build and preview | `npm run build`, then `npm run preview` |
+| Browser and accessibility tests | `npx playwright install chromium`, `npm run build`, then `npm run test:e2e` |
 | Apply the account schema | `npm run accounts:migrate` with the intended server `DATABASE_URL` |
 
 Content compiles from `content/` and `pipeline/offline/` into ignored `src/lib/generated/` files. Save migrations and browser sync live in `src/lib/state/`. Engine logic and the practice banks are under `src/lib/engine/` and `src/lib/practice/`. The account function and schema are under `server/`. Mini-game data lives in `src/lib/games/data/`.

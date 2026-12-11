@@ -14,7 +14,7 @@ export function loadReviewQuestions(): Promise<QuestionItem[]> {
 	loaded ??= Promise.all([loadAllQuestions(), import('./reading.ts')]).then(
 		([questions, reading]) => [
 			...questions, ...catQuestions(questions),
-			...reading.readingQuestions('sat'), ...reading.readingQuestions('ielts')
+			...reading.allReadingQuestions()
 		],
 		(error) => {
 			loaded = undefined;

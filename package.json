@@ -21,12 +21,15 @@
     "preview": "vite preview",
     "check": "npm run content && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "pipeline": "node scripts/build-content.ts --report-offline",
     "pipeline:all": "node scripts/build-content.ts --report-offline",
     "test:watch": "vitest"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@electric-sql/pglite": "0.6.3",
+    "@playwright/test": "1.66.0",
     "@sveltejs/adapter-static": "^4.0.1",
     "@sveltejs/kit": "^3.5.2",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",

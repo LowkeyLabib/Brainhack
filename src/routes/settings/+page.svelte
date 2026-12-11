@@ -5,10 +5,12 @@
 	import ShareQuestionStats from '#lib/components/ShareQuestionStats.svelte';
 	import { catalog } from '#lib/content/load.ts';
 	import Icon from '#lib/components/Icon.svelte';
+	import { avatars, themes, type Avatar, type Theme } from '#lib/engine/cosmetics.ts';
 	import { dayKey } from '#lib/engine/dates.ts';
 	import { levelFromXp } from '#lib/engine/levels.ts';
 	import { DAILY_GOALS, type DailyGoal } from '#lib/engine/streak.ts';
 	import { games } from '#lib/games/store.svelte.ts';
+	import { playFeedback } from '#lib/state/feedback-audio.ts';
 	import {
 		cleanGoalScore,
 		GOAL_SCORE_MAX,
@@ -16,7 +18,6 @@
 		parseImport,
 		progress,
 		type Progress,
-		type Theme,
 		type TimerMode
 	} from '#lib/state/progress.svelte.ts';
 
@@ -176,19 +177,52 @@
 	<section class="card group">
 		<fieldset>
 			<legend>Theme</legend>
-			{#each [['dark', 'Neon (dark)'], ['light', 'Daylight'], ['system', 'Match device']] as [value, label] (value)}
+			{#each Object.keys(themes) as value (value)}
+				{@const theme = value as Theme}
+				{@const locked = progress.level < themes[theme].level}
 				<label class="opt">
 					<input
 						type="radio"
 						name="theme"
 						{value}
-						checked={progress.data.settings.theme === value}
-						onchange={() => progress.setSetting('theme', value as Theme)}
+						checked={progress.data.settings.theme === theme}
+						disabled={locked}
+						onchange={() => progress.setSetting('theme', theme)}
 					/>
-					<span><strong>{label}</strong></span>
+					<span><strong>{themes[theme].label}</strong>{#if locked}<span class="dim small">Unlocks at level {themes[theme].level}</span>{/if}</span>
 				</label>
 			{/each}
 		</fieldset>
+	</section>
+
+	<section class="card group">
+		<fieldset>
+			<legend>Avatar</legend>
+			{#each Object.keys(avatars) as value (value)}
+				{@const avatar = value as Avatar}
+				{@const locked = progress.level < avatars[avatar].level}
+				<label class="opt">
+					<input type="radio" name="avatar" {value} disabled={locked}
+						checked={progress.data.settings.avatar === avatar}
+						onchange={() => progress.setSetting('avatar', avatar)} />
+					<Icon name={avatar} size={18} />
+					<span><strong>{avatars[avatar].label}</strong>{#if locked}<span class="dim small">Unlocks at level {avatars[avatar].level}</span>{/if}</span>
+				</label>
+			{/each}
+		</fieldset>
+	</section>
+
+	<section class="card group">
+		<h2>Sound</h2>
+		<label class="opt toggle">
+			<input type="checkbox" role="switch" checked={progress.data.settings.sound}
+				onchange={(event) => {
+					const enabled = event.currentTarget.checked;
+					progress.setSetting('sound', enabled);
+					if (enabled) playFeedback(true);
+				}} />
+			<span><strong>Answer sounds</strong><span class="dim small">Play a short sound for correct and missed answers.</span></span>
+		</label>
 	</section>
 
 	<section class="card group">
@@ -332,6 +366,10 @@
 	}
 	.opt:hover {
 		border-color: var(--primary-soft);
+	}
+	.opt:has(input:disabled) {
+		cursor: default;
+		color: var(--text-dim);
 	}
 	.opt:has(input:checked) {
 		border-color: var(--primary);

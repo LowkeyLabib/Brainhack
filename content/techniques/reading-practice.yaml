@@ -15,3 +15,27 @@
   oneLiner: Work out whether the second sentence adds, contrasts, explains, or illustrates the first.
   whenToUse: Two statements are joined by a missing transition.
   example: Heavy rain was forecast, but the crowd stayed. The ideas contrast, so Nevertheless fits.
+
+- id: anchor-the-claim
+  name: Anchor the claim in the passage
+  oneLiner: Pick the conclusion that the whole passage can support.
+  whenToUse: The question asks for the main idea or an inference.
+  example: A quick queue with unchanged ratings supports a claim about entry time while leaving satisfaction the same.
+
+- id: name-the-text-job
+  name: Name what the text does
+  oneLiner: Identify whether the sentence or second text explains, supports, limits, or challenges a point.
+  whenToUse: The question asks what a sentence contributes or how two passages are related.
+  example: A follow-up study that finds the same result only in one situation narrows the earlier claim.
+
+- id: choose-notes-for-the-task
+  name: Choose notes for the goal
+  oneLiner: Read the goal first and use the facts that directly serve it.
+  whenToUse: A prompt asks you to build a sentence from a set of notes.
+  example: A goal that asks for a difference calls for a sentence that compares both items.
+
+- id: check-the-clause
+  name: Check the whole clause
+  oneLiner: Find the subject, verb, and time clue before choosing the form.
+  whenToUse: A grammar choice changes agreement, tense, or sentence structure.
+  example: The number of orders has increased uses has because the subject is the singular word number.

@@ -5,6 +5,7 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import { comboMultiplier } from '#lib/engine/scoring.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
+	import { playFeedback } from '#lib/state/feedback-audio.ts';
 	import { SPOT_ITEMS, SPOT_RULES, type SpotItem } from '../data/spot.ts';
 	import { makeRng, newSeed, shuffle } from '../rng.ts';
 	import { gameXp, games } from '../store.svelte.ts';
@@ -82,6 +83,7 @@
 		if (phase !== 'play' || !item || revealed || i >= item.segments.length) return;
 		picked = i;
 		const ok = i === item.errorIndex;
+		playFeedback(ok);
 		log.push(ok);
 		gained = 0;
 		fast = false;

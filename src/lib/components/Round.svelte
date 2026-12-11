@@ -38,6 +38,7 @@
 	import { filterReported, pickRound } from '#lib/engine/select.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 	import { recordOnlineAttempt } from '#lib/state/attempts.ts';
+	import { playFeedback } from '#lib/state/feedback-audio.ts';
 
 	let {
 		world,
@@ -131,6 +132,7 @@
 		const timeMs = performance.now() - shownAt;
 		const correct =
 			item.format === 'mcq' ? selected === item.answer : isGridCorrect(gridInput, item.answer);
+		playFeedback(correct);
 		const isReview = progress.isReview(item);
 		streak = correct ? streak + 1 : 0;
 		maxCombo = Math.max(maxCombo, streak);

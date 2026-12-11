@@ -4,6 +4,7 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import { comboMultiplier } from '#lib/engine/scoring.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
+	import { playFeedback } from '#lib/state/feedback-audio.ts';
 	import { makeRng, newSeed, type Rng } from '../rng.ts';
 	import { gameXp, games } from '../store.svelte.ts';
 	import CountdownRing from '../ui/CountdownRing.svelte';
@@ -63,6 +64,7 @@
 	}
 
 	function hit() {
+		playFeedback(true);
 		if (!problem) return;
 		streak += 1;
 		correct += 1;
@@ -77,6 +79,7 @@
 
 	function miss() {
 		if (!problem) return;
+		playFeedback(false);
 		const p = problem;
 		streak = 0;
 		answered += 1;

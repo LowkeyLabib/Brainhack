@@ -28,8 +28,12 @@
 				const pool = await loadAllQuestions();
 				available = catQuestions(pool, progress.data.hidden);
 			} else {
-				const { readingQuestions } = await import('#lib/practice/reading.ts');
-				available = readingQuestions(mode.exam);
+				const reading = await import('#lib/practice/reading.ts');
+				switch (data.mode) {
+					case 'ielts-grammar': available = reading.ieltsGrammarQuestions(); break;
+					case 'ielts-vocabulary': available = reading.ieltsVocabularyQuestions(); break;
+					default: available = reading.readingQuestions(mode.exam);
+				}
 			}
 			bank = available.filter(item => !progress.isHidden(item.id));
 			if (bank.length) playing = true;
@@ -63,10 +67,10 @@
 			<p class="dim">{mode.description}</p>
 			<button class="btn btn-accent" disabled={loading} onclick={start}>{loading ? 'Loading…' : 'Start practice'}</button>
 			{#if message}<p role="status">{message}</p>{/if}
-			{#if mode.exam === 'ielts'}
+			{#if data.mode === 'ielts-reading'}
 				<div class="related">
-					<a class="btn btn-ghost" href={resolve('/games/match')}>Vocabulary practice</a>
-					<a class="btn btn-ghost" href={resolve('/games/spot')}>Grammar practice</a>
+					<a class="btn btn-ghost" href={resolve('/practice/[mode]', { mode: 'ielts-vocabulary' })}>Vocabulary practice</a>
+					<a class="btn btn-ghost" href={resolve('/practice/[mode]', { mode: 'ielts-grammar' })}>Grammar practice</a>
 				</div>
 			{/if}
 		</section>

@@ -6,6 +6,7 @@
 	import Stars from '#lib/components/Stars.svelte';
 	import TopBar from '#lib/components/TopBar.svelte';
 	import { catalog } from '#lib/content/load.ts';
+	import { availableAvatar, avatars } from '#lib/engine/cosmetics.ts';
 	import type { Tier } from '#lib/engine/rating.ts';
 	import { levelProgress } from '#lib/engine/levels.ts';
 	import { masteryPct, stars, tier, TIER_LABEL } from '#lib/engine/rating.ts';
@@ -16,6 +17,7 @@
 	const TIER_ORDER: Tier[] = ['none', 'bronze', 'silver', 'gold', 'mastered'];
 	const exam = catalog.exams[0]!;
 	const lp = $derived(levelProgress(progress.data.xp));
+	const avatar = $derived(availableAvatar(progress.data.settings.avatar, lp.level));
 
 	const worlds = $derived(
 		exam.worlds.map((w) => {
@@ -69,7 +71,10 @@
 	</header>
 
 	<section class="card level" aria-label="Level">
-		<span class="lv-badge"><span class="sr-only">Level</span><span aria-hidden="true">Lv</span> {lp.level}</span>
+		<span class="lv-badge">
+			<Icon name={avatar} size={21} label={avatars[avatar].label + ' avatar'} />
+			<span><span class="sr-only">Level</span><span aria-hidden="true">Lv</span> {lp.level}</span>
+		</span>
 		<div class="lv-body">
 			<div class="lv-row">
 				<strong>{progress.data.xp.toLocaleString()} XP total</strong>

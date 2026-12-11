@@ -17,6 +17,8 @@ npm run build     # static site in ./build
 npm run preview   # serve ./build on http://localhost:4173
 ```
 
+Browser checks use the built site. Install Chromium with `npx playwright install chromium`, then run `npm run build` and `npm run test:e2e`. GitHub Actions runs these checks alongside the type check and unit suite.
+
 ## How it fits together
 
 | Path | What |

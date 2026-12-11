@@ -5,6 +5,7 @@
 	import { beforeNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
+	import { availableTheme } from '#lib/engine/cosmetics.ts';
 	import { watchAppUpdates } from '#lib/state/app-updates.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 
@@ -41,7 +42,7 @@
 	});
 
 	$effect(() => {
-		document.documentElement.dataset.theme = progress.data.settings.theme;
+		document.documentElement.dataset.theme = availableTheme(progress.data.settings.theme, progress.level);
 	});
 	$effect(() => {
 		if (progress.data.settings.reducedMotion) document.documentElement.dataset.motion = 'reduce';

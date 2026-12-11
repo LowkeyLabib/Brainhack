@@ -12,6 +12,7 @@
 	import { answerXp } from '#lib/engine/scoring.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 	import { recordOnlineAttempt } from '#lib/state/attempts.ts';
+	import { playFeedback } from '#lib/state/feedback-audio.ts';
 	import { BOSS_HEARTS, BOSS_QUESTIONS, bossHp, bossWinXp, pickBoss } from '../boss.ts';
 	import { makeRng, newSeed } from '../rng.ts';
 	import { games } from '../store.svelte.ts';
@@ -84,6 +85,7 @@
 		const timeMs = performance.now() - shownAt;
 		const correct =
 			!outOfTime && (item.format === 'mcq' ? selected === item.answer : isGridCorrect(gridInput, item.answer));
+		playFeedback(correct);
 		const isReview = progress.isReview(item);
 		streak = correct ? streak + 1 : 0;
 		const xp = answerXp({ correct, difficulty: item.difficulty, streak, timeMs, timeSec: item.timeSec, timed, isReview });

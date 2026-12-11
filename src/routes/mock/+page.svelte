@@ -69,7 +69,7 @@
 	}
 
 	function openModule() {
-		items = mockModule(pool, specs.questions, band, seed + moduleNumber, original);
+		items = mockModule(pool, specs.questions, band, seed + moduleNumber, original, section);
 		for (const item of items) original.add(item.id);
 		answers = {};
 		flags = {};

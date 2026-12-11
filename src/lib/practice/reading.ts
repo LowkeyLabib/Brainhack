@@ -1,4 +1,5 @@
 import type { ChoiceId, McqPlay } from '#lib/content/types.ts';
+import { ieltsGrammarGroup, ieltsVocabularyGroup, satReadingGroups } from './exercises.ts';
 
 const labels: ChoiceId[] = ['A', 'B', 'C', 'D'];
 const studies = [
@@ -63,7 +64,8 @@ function question(
 	return {
 		id: `${exam}-reading-${skill}-${index + 1}`,
 		rev: 1, exam, world: `${exam}-reading-practice`, skill, difficulty: 2 + index % 3, timeSec: 72,
-		verified: 'practice', format: 'mcq', stemHtml: escape(stem), passageHtml: `<p>${escape(passage)}</p>`,
+		verified: 'practice', format: 'mcq', stemHtml: escape(stem),
+		passageHtml: passage.split('\n').map(paragraph => `<p>${escape(paragraph)}</p>`).join(''),
 		choices: options.map((value, i) => ({ id: labels[i]!, html: escape(value) })),
 		answer: labels[position]!,
 		explanationHtml: escape(explanation),
@@ -72,6 +74,11 @@ function question(
 			trapHtml: 'Choose the option that fits the evidence in the text.'
 		}
 	};
+}
+
+function expand(exam: 'sat' | 'ielts', group: (typeof satReadingGroups)[number]) {
+	return group.exercises.map(([passage, correct, distractors, explanation], index) =>
+		question(exam, group.skill, index, group.stem, passage, correct, distractors, group.technique, explanation));
 }
 
 export function readingQuestions(exam: 'sat' | 'ielts'): McqPlay[] {
@@ -89,5 +96,20 @@ export function readingQuestions(exam: 'sat' | 'ielts'): McqPlay[] {
 	if (exam === 'ielts') return [...evidence, ...vocabulary];
 	return [...evidence, ...vocabulary, ...transitions.map(([first, next, correct, ...distractors], index) =>
 		question(exam, 'transitions', index, 'Which transition best completes the text?', `${first} ${next}`, correct, distractors,
-			'name-the-link', 'Read both statements and choose the transition that expresses their relationship.'))];
+			'name-the-link', 'Read both statements and choose the transition that expresses their relationship.')),
+		...satReadingGroups.flatMap(group => expand('sat', group))];
+}
+
+export function ieltsGrammarQuestions() {
+	return expand('ielts', ieltsGrammarGroup);
+}
+
+export function ieltsVocabularyQuestions() {
+	return [...readingQuestions('ielts').filter(item => item.skill === 'craft-and-structure'),
+		...expand('ielts', ieltsVocabularyGroup)];
+}
+
+export function allReadingQuestions() {
+	return [...readingQuestions('sat'), ...readingQuestions('ielts'), ...ieltsGrammarQuestions(),
+		...expand('ielts', ieltsVocabularyGroup)];
 }

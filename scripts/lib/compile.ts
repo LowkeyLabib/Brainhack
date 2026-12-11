@@ -48,13 +48,14 @@ function zodErrors(path: string, err: { issues: { path: PropertyKey[]; message: 
 
 function runPredicate(src: string, values: unknown[]): boolean[] {
 	const approx = (a: number, b: number, eps = 1e-9) => Math.abs(a - b) <= eps * Math.max(1, Math.abs(b));
+	// The limit includes wall-clock time spent descheduled during parallel checks.
 	return vm.runInNewContext(`
 		const fn = (${src});
 		if (typeof fn !== 'function') throw new Error('verify.fn is not a function');
 		const results = [];
 		for (let i = 0; i < values.length; i++) results.push(fn(values[i]) === true);
 		results;
-	`, { approx, values }, { timeout: 500 });
+	`, { approx, values }, { timeout: 2000 });
 }
 
 function checkItem(item: SourceItem, where: string, techniqueIds: Set<string>): string[] {

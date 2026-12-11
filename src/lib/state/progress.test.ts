@@ -45,6 +45,15 @@ describe('saved progress v1 → v2', () => {
 	it('a fresh save is not onboarded', () => {
 		expect(defaultProgress().profile.onboarded).toBe(false);
 	});
+	it('round-trips unlocked cosmetics and drops out-of-range selections', () => {
+		const current = defaultProgress();
+		current.settings.theme = 'ember';
+		current.settings.avatar = 'trophy';
+		current.settings.sound = true;
+		current.xp = 2800;
+		expect(migrate(JSON.parse(JSON.stringify(current))).settings).toEqual(current.settings);
+		expect(migrate({ ...current, xp: 0 }).settings).toMatchObject({ theme: 'dark', avatar: 'bolt', sound: true });
+	});
 	it('round-trips a v2 save unchanged', () => {
 		const p = migrate(structuredClone(V1));
 		p.hidden = ['x'];

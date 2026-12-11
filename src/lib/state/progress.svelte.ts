@@ -5,6 +5,7 @@ import { browser } from '$app/env';
 import { announceProgressSave } from './progress-events.ts';
 import type { QuestionItem } from '#lib/content/types.ts';
 import { dayKey } from '#lib/engine/dates.ts';
+import { availableAvatar, availableTheme, type Avatar, type Theme } from '#lib/engine/cosmetics.ts';
 import { levelFromXp } from '#lib/engine/levels.ts';
 import { newSkill, updateSkill, type SkillState } from '#lib/engine/rating.ts';
 import { isInReview, serveTwin, type ItemState } from '#lib/engine/review.ts';
@@ -16,7 +17,7 @@ export const STORAGE_KEY = 'bh:v1';
 export const CURRENT_VERSION = 2;
 
 export type TimerMode = 'normal' | 'relaxed';
-export type Theme = 'system' | 'light' | 'dark';
+export type { Theme } from '#lib/engine/cosmetics.ts';
 
 export interface Progress {
 	version: number;
@@ -45,6 +46,7 @@ export interface Settings {
 	timerMode: TimerMode;
 	sound: boolean;
 	theme: Theme;
+	avatar: Avatar;
 	/** v2: force reduced motion even if the device doesn't ask for it. */
 	reducedMotion: boolean;
 }
@@ -75,7 +77,7 @@ export function defaultProgress(now = Date.now()): Progress {
 		items: {},
 		cards: [],
 		lastPlayed: null,
-		settings: { timerMode: 'normal', sound: false, theme: 'dark', reducedMotion: false },
+		settings: { timerMode: 'normal', sound: false, theme: 'dark', avatar: 'bolt', reducedMotion: false },
 		profile: { testDate: null, goalScore: null, onboarded: false, placedAt: null },
 		hidden: [],
 		brainhackDay: null,
@@ -145,10 +147,12 @@ function clean(p: Record<string, unknown>): Progress {
 	const profile = isObj(p.profile) ? p.profile : {};
 	const lp = isObj(p.lastPlayed) ? p.lastPlayed : null;
 	const goal = DAILY_GOALS.includes(p.dailyGoal as DailyGoal) ? (p.dailyGoal as DailyGoal) : base.dailyGoal;
+	const xp = Math.min(Number.MAX_SAFE_INTEGER, Math.max(0, num(p.xp, 0)));
+	const level = levelFromXp(xp);
 	return {
 		version: CURRENT_VERSION,
 		createdAt: typeof p.createdAt === 'string' ? p.createdAt : base.createdAt,
-		xp: Math.max(0, num(p.xp, 0)),
+		xp,
 		daily: {
 			day: typeof daily.day === 'string' ? daily.day : base.daily.day,
 			xp: Math.max(0, num(daily.xp, 0))
@@ -167,7 +171,8 @@ function clean(p: Record<string, unknown>): Progress {
 		settings: {
 			timerMode: settings.timerMode === 'relaxed' ? 'relaxed' : 'normal',
 			sound: settings.sound === true,
-			theme: settings.theme === 'light' || settings.theme === 'system' ? settings.theme : 'dark',
+			theme: availableTheme(settings.theme, level),
+			avatar: availableAvatar(settings.avatar, level),
 			reducedMotion: settings.reducedMotion === true
 		},
 		profile: {

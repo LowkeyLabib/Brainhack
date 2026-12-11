@@ -4,6 +4,7 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import { comboMultiplier } from '#lib/engine/scoring.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
+	import { playFeedback } from '#lib/state/feedback-audio.ts';
 	import { LEGACY_MATCH_BOARDS, MATCH_BOARDS, type MatchBoard } from '../data/match.ts';
 	import { makeRng, newSeed, shuffle, type Rng } from '../rng.ts';
 	import { gameXp, games } from '../store.svelte.ts';
@@ -140,6 +141,7 @@
 		const word = side === 'word' ? pair : sel.pair;
 		const meaning = side === 'meaning' ? pair : sel.pair;
 		sel = null;
+		playFeedback(word === meaning);
 		if (word === meaning) {
 			matched[word] = true;
 			streak += 1;

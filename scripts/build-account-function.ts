@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { resolve } from 'node:path';
 import { rolldown } from 'rolldown';
 import type { WorldData } from '../src/lib/content/types.ts';
-import { readingQuestions } from '../src/lib/practice/reading.ts';
+import { allReadingQuestions } from '../src/lib/practice/reading.ts';
 
 const output = resolve('.vercel/output');
 if (process.env.VERCEL === '1' && existsSync(resolve(output, 'config.json'))) {
@@ -13,7 +13,7 @@ if (process.env.VERCEL === '1' && existsSync(resolve(output, 'config.json'))) {
 		const world = JSON.parse(readFileSync(resolve(worldDir, file), 'utf8')) as WorldData;
 		return world.items.filter(item => item.format === 'mcq' || item.format === 'grid');
 	});
-	const bank = [...compiled, ...readingQuestions('sat'), ...readingQuestions('ielts')]
+	const bank = [...compiled, ...allReadingQuestions()]
 		.map(({ id, rev, format, answer }) => ({ id, rev, format, answer }));
 	writeFileSync(resolve(target, 'bank.json'), JSON.stringify(bank));
 	const bundle = await rolldown({
