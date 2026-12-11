@@ -10,6 +10,7 @@
 	import { modes } from '#lib/practice/modes.ts';
 	import { catQuestions } from '#lib/practice/review-bank.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
+	import { currentDifficulty, refreshDifficulty } from '#lib/state/difficulty.ts';
 
 	let { data } = $props();
 	const mode = $derived(modes[data.mode]);
@@ -23,6 +24,7 @@
 		loading = true;
 		message = '';
 		try {
+			const calibration = refreshDifficulty();
 			let available: QuestionItem[];
 			if (mode.exam === 'cat') {
 				const pool = await loadAllQuestions();
@@ -36,6 +38,7 @@
 				}
 			}
 			bank = available.filter(item => !progress.isHidden(item.id));
+			await calibration;
 			if (bank.length) playing = true;
 			else message = 'There are no available questions for this practice.';
 		} catch {
@@ -49,7 +52,7 @@
 		title: mode.title,
 		exitHref: resolve('/practice/[mode]', { mode: data.mode }),
 		exitLabel: 'Back to practice',
-		pick: () => pickRound(bank.filter(item => !progress.isHidden(item.id)), 1000, progress.data.items, 8, Date.now()),
+		pick: () => pickRound(bank.filter(item => !progress.isHidden(item.id)), 1000, progress.data.items, 8, Date.now(), Math.random, currentDifficulty()),
 		replay: true
 	});
 </script>

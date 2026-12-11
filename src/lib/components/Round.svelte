@@ -39,6 +39,7 @@
 	import { progress } from '#lib/state/progress.svelte.ts';
 	import { recordOnlineAttempt } from '#lib/state/attempts.ts';
 	import { playFeedback } from '#lib/state/feedback-audio.ts';
+	import { currentDifficulty, refreshDifficulty } from '#lib/state/difficulty.ts';
 
 	let {
 		world,
@@ -72,6 +73,7 @@
 	let tierAfter = $state<Tier>('none');
 	let reported = $state<string | null>(null);
 	let extraBonus = $state(0);
+	let disposed = false;
 
 	let shownAt = 0;
 	let elapsed = $state(0);
@@ -103,7 +105,8 @@
 		} else {
 			const st = progress.skill(world!.exam, skill!.id);
 			tierBefore = tier(st);
-			items = pickRound(filterReported(pool, progress.data.hidden), st?.rating ?? 1000, progress.data.items, ROUND_SIZE, Date.now());
+			items = pickRound(filterReported(pool, progress.data.hidden), st?.rating ?? 1000,
+				progress.data.items, ROUND_SIZE, Date.now(), Math.random, currentDifficulty());
 		}
 		idx = 0;
 		streak = 0;
@@ -238,12 +241,16 @@
 	}
 
 	onMount(() => {
-		startRound();
+		if (mixed) startRound();
+		else void refreshDifficulty().then(() => { if (!disposed) startRound(); });
 		clock = setInterval(() => {
 			if (phase === 'question' || phase === 'feedback') elapsed = performance.now() - shownAt;
 		}, 200);
 	});
-	onDestroy(() => clearInterval(clock));
+	onDestroy(() => {
+		disposed = true;
+		clearInterval(clock);
+	});
 </script>
 
 <svelte:window onkeydown={onKey} />

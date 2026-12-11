@@ -5,6 +5,8 @@ import {
 import { mathExercise, type Exercise } from './math.ts';
 import { writingExercise } from './writing.ts';
 import { advancedMath } from './advanced-math.ts';
+import { expertMath } from './expert-math.ts';
+import { expertVerbal } from './expert-verbal.ts';
 
 export const questionsPerSkill = 20;
 const choiceIds = ['A', 'B', 'C', 'D'] as const;
@@ -30,15 +32,16 @@ const techniques: SourceTechnique[] = [
 	}
 ];
 
-function makeItem(skill: string, index: number, exercise: Exercise, advanced = false): SourceItem {
+function makeItem(skill: string, index: number, exercise: Exercise, band: 'local' | 'challenge' | 'expert' = 'local'): SourceItem {
 	const { stem, answer, lesson, check } = exercise;
 	const numeric = typeof answer === 'number';
+	const advanced = band !== 'local';
 	const grammar = !numeric && skill !== 'words-in-context' && skill !== 'study-design';
 	const base = {
-		id: advanced ? `sat-challenge-${skill}-0001` : `sat-local-${skill}-${String(index + 1).padStart(4, '0')}`,
+		id: `sat-${band}-${skill}-${String(index + 1).padStart(4, '0')}`,
 		rev: 1,
 		stem,
-		difficulty: advanced ? 4 : numeric ? (index % 3 === 0 ? 2 : 3) : 2,
+		difficulty: band === 'expert' ? 5 : advanced ? 4 : numeric ? (index % 3 === 0 ? 2 : 3) : 2,
 		timeSec: advanced ? 95 : numeric ? 75 : 45,
 		explanation: lesson,
 		meta: { author: 'Brainhack', status: 'template-verified' as const, reviewedBy: null },
@@ -59,7 +62,7 @@ function makeItem(skill: string, index: number, exercise: Exercise, advanced = f
 	if (options.length !== 3 || new Set([...options, answer]).size !== 4) {
 		throw new Error(`${base.id}: expected three distinct distractors`);
 	}
-	const correctIndex = index % choiceIds.length;
+	const correctIndex = (advanced ? index + skill.length : index) % choiceIds.length;
 	options.splice(correctIndex, 0, answer);
 	const [a, b, c, d] = options;
 	return {
@@ -106,12 +109,17 @@ export function offlineBank(taxonomies: RawFile[], sources: RawFile[]) {
 					}
 					if (items.length < required) throw new Error(`Insufficient distinct offline questions for ${key}`);
 					const challenge = advancedMath[skill.id];
-					if (challenge) {
-						const stem = `${key}/${challenge.stem.trim().toLowerCase()}`;
-						if (knownStems.has(stem)) skipped.set(skill.id, (skipped.get(skill.id) ?? 0) + 1);
-						else {
-							items.push(makeItem(skill.id, skill.id.length, challenge, true));
-							knownStems.add(stem);
+					const math = expertMath[skill.id];
+					const expert = math ? [math] : expertVerbal[skill.id] ?? [];
+					const extras = { challenge: challenge ? [challenge] : [], expert } as const;
+					for (const band of ['challenge', 'expert'] as const) {
+						for (const [index, exercise] of extras[band].entries()) {
+							const stem = `${key}/${exercise.stem.trim().toLowerCase()}`;
+							if (knownStems.has(stem)) skipped.set(skill.id, (skipped.get(skill.id) ?? 0) + 1);
+							else {
+								items.push(makeItem(skill.id, index, exercise, band));
+								knownStems.add(stem);
+							}
 						}
 					}
 					if (items.length) skills.push({

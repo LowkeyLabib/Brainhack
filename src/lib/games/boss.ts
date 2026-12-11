@@ -37,26 +37,31 @@ export interface BossCandidate {
 }
 
 /**
- * The hardest questions in the world, spread across its skills: sort by difficulty
- * (random among equals), cap each skill at its fair share, then relax the cap if the
- * world is too small. Order is shuffled so skills are mixed.
+ * Use the authored challenge pool first. Spread questions among skills when possible
+ * and use the remaining bank only when the challenge pool cannot fill the fight.
  */
-export function pickBoss<T extends BossCandidate>(pool: readonly T[], n: number, rng: Rng): T[] {
-	const sorted = shuffle(rng, pool).sort((a, b) => b.difficulty - a.difficulty);
+export function pickBoss<T extends BossCandidate>(
+	pool: readonly T[], n: number, rng: Rng, difficultyFor: (item: T) => number = item => item.difficulty
+): T[] {
+	const sorted = shuffle(rng, pool).sort((a, b) => difficultyFor(b) - difficultyFor(a));
 	const skills = new Set(pool.map((p) => p.skill)).size || 1;
 	const cap = Math.ceil(n / skills);
 	const chosen: T[] = [];
 	const perSkill = new Map<string, number>();
-	for (const it of sorted) {
-		if (chosen.length >= n) break;
-		const c = perSkill.get(it.skill) ?? 0;
-		if (c >= cap) continue;
-		perSkill.set(it.skill, c + 1);
-		chosen.push(it);
-	}
-	for (const it of sorted) {
-		if (chosen.length >= n) break;
-		if (!chosen.includes(it)) chosen.push(it);
+	for (const group of [sorted.filter(item => item.difficulty >= 4), sorted.filter(item => item.difficulty < 4)]) {
+		for (const it of group) {
+			if (chosen.length >= n) break;
+			const c = perSkill.get(it.skill) ?? 0;
+			if (c >= cap) continue;
+			perSkill.set(it.skill, c + 1);
+			chosen.push(it);
+		}
+		for (const it of group) {
+			if (chosen.length >= n) break;
+			if (chosen.includes(it)) continue;
+			perSkill.set(it.skill, (perSkill.get(it.skill) ?? 0) + 1);
+			chosen.push(it);
+		}
 	}
 	return shuffle(rng, chosen);
 }

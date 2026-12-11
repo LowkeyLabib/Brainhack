@@ -41,7 +41,7 @@ Browser checks use the built site. Install Chromium with `npx playwright install
 
 ### Offline question pipeline
 
-Run `npm run pipeline:all` to generate and validate a bank of at least 20 questions for each SAT skill, plus one challenge question per Math skill. The content build runs the same process automatically for development and releases. Generation uses local templates and costs $0 in API tokens.
+Run `npm run pipeline:all` to generate and validate a bank of at least 20 questions for each SAT skill, with additional challenge and expert questions. The content build runs the same process automatically for development and releases. Generation uses local templates and costs $0 in API tokens.
 
 ```sh
 npm run pipeline:all
@@ -56,7 +56,7 @@ The site works as a guest with local browser progress. Account creation takes a 
 
 Connect the Neon database to the Vercel project and set `DATABASE_URL` in the server environment. Run `npm run accounts:migrate` once against that database before deploying the account feature. The Vercel build packages the account endpoint alongside the static site. The database connection stays server-side.
 
-The weekly league counts each correctly answered question once per player per week. Anonymous calibration is opt-in from Settings. The server aggregates the outcomes by question and revision. The `brainhack.question_calibration` view exposes aggregate accuracy after 30 attempts.
+The weekly league counts each correctly answered question once per player per week. Anonymous calibration is opt-in from Settings. The server aggregates the outcomes by question and revision. After at least 60 attempts and a sustained difference from the authored difficulty, the calibration endpoint can adjust future selection by one level. It uses the existing `brainhack.question_calibration` view. XP and saved skill ratings continue to use the authored difficulty.
 
 ## Deploy
 

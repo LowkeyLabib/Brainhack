@@ -1,6 +1,6 @@
 import { createHash, randomBytes, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
-import { sampleAnswer, scoreWeeklyAttempt, weeklyLeague, type GradeAttempt } from './leaderboard.ts';
+import { difficultyOverrides, sampleAnswer, scoreWeeklyAttempt, weeklyLeague, type GradeAttempt } from './leaderboard.ts';
 
 export interface AccountDatabase {
 	query(text: string, parameters?: unknown[]): Promise<Record<string, unknown>[]>;
@@ -122,6 +122,12 @@ async function authenticate(request: Request, db: AccountDatabase, body: Record<
 export async function handleAccount(request: Request, db: AccountDatabase, grade?: GradeAttempt): Promise<Response> {
 	const url = new URL(request.url);
 	const operation = url.searchParams.get('op') ?? 'session';
+	if (request.method === 'GET' && operation === 'calibration') {
+		return json(await difficultyOverrides(db, grade), 200, {
+			'Cache-Control': 'public, max-age=300',
+			'CDN-Cache-Control': 'public, s-maxage=900'
+		});
+	}
 	if (request.method !== 'GET' && request.headers.get('origin') !== url.origin) {
 		return json({ error: 'Open Brainhack to make this request.' }, 403);
 	}

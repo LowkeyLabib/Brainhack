@@ -4,6 +4,7 @@ interface ExerciseGroup {
 	skill: string;
 	stem: string;
 	technique: string;
+	difficulty?: number;
 	exercises: readonly Exercise[];
 }
 
@@ -111,6 +112,72 @@ export const satReadingGroups: readonly ExerciseGroup[] = [
 				'The replacement’s wider lanes and fifteen-ton weight limit allow it to carry larger vehicles than the old bridge.',
 				['Both bridges were built across the same river.', 'The old bridge opened in 1962 and had a single lane.', 'The replacement bridge crosses the Greve River in two lanes.'],
 				'The wider lanes and higher load limit both explain the increased vehicle capacity.']
+		]
+	}
+];
+
+export const expertReadingGroups: readonly ExerciseGroup[] = [
+	{
+		skill: 'evidence-reasoning', stem: 'Which finding would most directly support the proposed explanation?', technique: 'anchor-the-claim', difficulty: 5,
+		exercises: [
+			['A study found that seedlings near a stone wall survived colder nights. The researchers propose that the stones absorbed warmth during the day and released it overnight. Other researchers suggest that the wall instead protected seedlings by blocking wind.',
+				'On nights without wind, soil by sun-warmed stone was warmer than soil by stone that had been shaded all day.',
+				['More seedlings grew by the wall after it was made taller.', 'The stone wall blocked more wind than a fence of the same height.', 'The seedlings nearest the wall came from the same packet of seeds.'],
+				'The windless comparison separates the warmth mechanism from protection against wind.'],
+			['An online catalogue began displaying a brief summary beneath each product name. Fewer shoppers then opened the full product pages. The team proposes that summaries answered shoppers’ basic questions, while a rival explanation is that shoppers found the redesigned lists harder to navigate.',
+				'Shoppers with summaries opened fewer product pages but found requested product facts just as accurately as shoppers without summaries.',
+				['Shoppers spent more time deciding whether they liked the new color scheme.', 'Some products had larger images after the page was redesigned.', 'The redesign was launched in the same month as the previous catalogue.'],
+				'Stable accuracy while opening fewer pages supports the idea that the facts were available in the summary.'],
+			['Observers saw more dragonflies at ponds where reeds had recently been removed. A biologist proposes that removing the reeds made existing dragonflies easier to count. Another explanation is that removal increased the number of dragonflies present.',
+				'Ground observers recorded more dragonflies after removal, while cameras above the ponds recorded no change in their number.',
+				['The reeds grew back more quickly in the warmest ponds.', 'The same removal technique was used at every pond.', 'Dragonfly counts also increased in the overhead recordings.'],
+				'The disagreement between counting methods supports visibility as the cause of the increase in ground counts.'],
+			['After a city installed new signs, reported sightings of bats at parks increased. Park managers argue that the signs taught people how to recognize bats rather than changing the size of the bat population.',
+				'The increase was confined to visitor reports, while fixed acoustic monitors recorded similar bat activity before and after the signs appeared.',
+				['Visitors who read the signs spent more time reading signs of other kinds.', 'The signs were easiest to see in parks with newer paths.', 'Acoustic monitors showed a matching increase in bat activity.'],
+				'The fixed monitors give an independent measure. Stable readings support the explanation that people changed how they reported what they saw.']
+		]
+	},
+	{
+		skill: 'cross-text-analysis', stem: 'How would the author of Text 2 most likely respond to the claim in Text 1?', technique: 'name-the-text-job', difficulty: 5,
+		exercises: [
+			['Text 1: Diaries from three merchant families show that the city’s residents widely adopted a new way of recording household expenses by 1840.\nText 2: The merchant families exchanged account books and copied each other’s formats. Records showing how households outside their network tracked expenses are scarce.',
+				'The diaries document adoption within a connected group, but their similarity gives limited evidence about adoption elsewhere in the city.',
+				['Merchants were unable to share accounting formats by 1840.', 'The diaries show that no household outside the network kept records.', 'The claims about the three families are invalid because household expenses cannot be studied historically.'],
+				'Text 2 accepts the pattern in the diaries and challenges the step from a connected group to the city as a whole.'],
+			['Text 1: Automated irrigation was associated with lower water use in a trial, so installing it should reduce water use at farms regardless of their current watering practices.\nText 2: During the trial, the largest reductions came from farms that had previously watered every day. Farms that already checked soil moisture showed little change.',
+				'The benefit likely depends on whether the new system replaces wasteful or already efficient practices.',
+				['The trial shows the system never reduced water use.', 'The system should be used exclusively at farms that already check soil moisture.', 'The two groups must have started with the same watering routine.'],
+				'The comparison in Text 2 suggests that the effect depends on what the system replaces.'],
+			['Text 1: A restoration team used a nineteenth-century drawing to restore a hall’s original windows, assuming the drawing showed how the completed hall looked.\nText 2: The drawing was filed with construction proposals before work began. The oldest photograph of the completed hall shows panes that differ from the drawing.',
+				'The drawing may show an intended design and should be weighed alongside evidence from the completed hall.',
+				['The oldest photograph must show an early renovation.', 'The drawing cannot come from the nineteenth century.', 'An architect’s proposal is always more reliable than a photograph.'],
+				'Text 2 distinguishes a proposal from a record of what was built, then provides a competing source.'],
+			['Text 1: A reading group grew after an author visited. The organizer credits the visit for increasing interest in the group.\nText 2: Membership records show that attendance had begun to rise weeks before the visit, after a teacher started inviting students from several classes.',
+				'The visit may have reinforced interest, though the earlier rise makes it hard to attribute the growth to the visit alone.',
+				['The visit cannot have had any effect on interest.', 'The group had never invited students before the visit.', 'The membership records support the visit as the sole cause of growth.'],
+				'The earlier change in attendance supplies an alternative explanation without proving the visit had no effect.']
+		]
+	},
+	{
+		skill: 'rhetorical-revision', stem: 'Which choice uses the notes to accomplish both parts of the stated goal?', technique: 'choose-notes-for-the-task', difficulty: 5,
+		exercises: [
+			['Goal: Contrast the performance of the two products and qualify what the comparison can establish.\nNotes: The trial used one machine. Filter A took 18 minutes to complete its run; filter B took 12 minutes. The trial used clean water only. The products were made by different manufacturers.',
+				'Filter B finished sooner than filter A in the clean-water trial, but the trial does not show how they compare with other kinds of water.',
+				['Two different manufacturers made the filters that completed the trial.', 'Although the trial used clean water, neither filter can work with other kinds of water.', 'The two filters finished at different times, proving that B is the faster filter in all circumstances.'],
+				'Report the observed performance difference and limit the claim to the conditions that were tested.'],
+			['Goal: Show what stayed the same across the two performances and identify a plausible reason attendance differed.\nNotes: Both shows began at 7 p.m. Both used the same cast and ticket price. Saturday attendance was higher. Heavy rain was reported on Friday. The theater is near a bus stop.',
+				'The shows used the same cast and ticket price, and Friday’s heavy rain may have contributed to its lower attendance.',
+				['The shows had different ticket prices and different weather.', 'Saturday attendance was higher because audiences preferred a different cast.', 'Since both shows began at 7 p.m., the rain must have caused the attendance difference.'],
+				'The answer names controlled similarities and treats rain as a possible explanation rather than a proven cause.'],
+			['Goal: Describe the benefit observed in the trial and identify a group the trial did not cover.\nNotes: A planning app was tested with first-year students. Participants using it missed fewer deadlines. Results cover one term. No students from later years took part. The app sends reminders each week.',
+				'First-year students using the app missed fewer deadlines during the trial, which did not include students from later years.',
+				['The app sends weekly reminders to students in every year.', 'Students in later years missed fewer deadlines when using the app.', 'Over one term, the trial proved that the app would eliminate all missed deadlines across the university.'],
+				'The answer gives the measured benefit and names the unrepresented population.'],
+			['Goal: Explain why the two results differ without implying that the surveys contradict each other.\nNotes: One survey asked what residents planned to do. Fifty-six percent planned to bicycle at least once. A follow-up asked what residents actually did. Thirty-nine percent reported bicycling at least once. The questions covered the same week.',
+				'The first survey measured intentions, while the follow-up measured reported behavior, so the two percentages describe different things.',
+				['The follow-up corrected the first survey by identifying the true intentions of residents.', 'Since the surveys covered the same week, one percentage must be wrong.', 'The reported percentages were identical because both surveys asked about bicycles.'],
+				'Intentions and reported actions are different measurements, even when the questions refer to the same period.']
 		]
 	}
 ];

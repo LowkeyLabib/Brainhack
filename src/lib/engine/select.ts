@@ -2,6 +2,7 @@
 // unseen first, aiming for ~70–80% success. Due review items for the skill come first.
 import { expectedScore, itemRating } from './rating.ts';
 import { isDue, type ItemState } from './review.ts';
+import type { DifficultyFor } from './calibration.ts';
 
 export interface Selectable {
 	id: string;
@@ -45,7 +46,8 @@ export function pickRound<T extends Selectable>(
 	items: Record<string, ItemState | undefined>,
 	n: number,
 	now: number,
-	rng: Rng = Math.random
+	rng: Rng = Math.random,
+	difficultyFor: DifficultyFor = item => item.difficulty
 ): T[] {
 	const due = pool.filter((it) => isDue(items[it.id], now));
 	const rest = pool.filter((it) => !isDue(items[it.id], now));
@@ -53,7 +55,7 @@ export function pickRound<T extends Selectable>(
 	const scored = shuffle(rest, rng).map((it) => {
 		const st = items[it.id];
 		const seen = st && st.rev === it.rev ? st.seen : 0;
-		const fit = Math.abs(expectedScore(rating, itemRating(it.difficulty)) - TARGET_SUCCESS);
+		const fit = Math.abs(expectedScore(rating, itemRating(difficultyFor(it))) - TARGET_SUCCESS);
 		// Unseen items first, then the best difficulty fit. Seen items are heavily penalised.
 		return { it, score: seen * 10 + fit };
 	});
@@ -61,7 +63,7 @@ export function pickRound<T extends Selectable>(
 
 	const chosen = [...shuffle(due, rng), ...scored.map((s) => s.it)].slice(0, n);
 	// Warm up: easier first.
-	return chosen.sort((a, b) => a.difficulty - b.difficulty);
+	return chosen.sort((a, b) => difficultyFor(a) - difficultyFor(b));
 }
 
 // ── Review rounds with twins (PLAN.md §4 "Spaced repetition") ─────────────────

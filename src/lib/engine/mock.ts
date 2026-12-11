@@ -1,4 +1,5 @@
 import type { QuestionItem } from '#lib/content/types.ts';
+import type { DifficultyFor } from './calibration.ts';
 import { seededRng, shuffle } from './select.ts';
 
 export const mockSections = {
@@ -18,8 +19,10 @@ export function mockDomain(item: QuestionItem, section: MockSection): string {
 	switch (item.skill) {
 		case 'information-and-ideas':
 		case 'central-ideas':
+		case 'evidence-reasoning':
 		case 'inferences': return 'information';
 		case 'transitions':
+		case 'rhetorical-revision':
 		case 'rhetorical-synthesis': return 'expression';
 		default: return 'craft';
 	}
@@ -31,7 +34,7 @@ export function nextBand(correct: number, total: number): ModuleBand {
 
 export function mockModule(
 	pool: readonly QuestionItem[], count: number, band: ModuleBand, seed: number,
-	excluded: ReadonlySet<string> = new Set(), section?: MockSection
+	excluded: ReadonlySet<string> = new Set(), section?: MockSection, difficultyFor: DifficultyFor = item => item.difficulty
 ): QuestionItem[] {
 	const rng = seededRng(seed);
 	const target = band === 'foundation' ? 2 : band === 'advanced' ? 5 : 3;
@@ -44,7 +47,7 @@ export function mockModule(
 		groups.set(domain, group);
 	}
 	const ordered = shuffle([...groups.values()], rng);
-	for (const group of ordered) group.sort((a, b) => Math.abs(a.difficulty - target) - Math.abs(b.difficulty - target));
+	for (const group of ordered) group.sort((a, b) => Math.abs(difficultyFor(a) - target) - Math.abs(difficultyFor(b) - target));
 
 	const picked: QuestionItem[] = [];
 	const used = new Set(excluded);
@@ -66,5 +69,5 @@ export function mockModule(
 			picked.push(item);
 		}
 	}
-	return picked.sort((a, b) => a.difficulty - b.difficulty);
+	return picked.sort((a, b) => difficultyFor(a) - difficultyFor(b));
 }

@@ -13,6 +13,7 @@
 	import { progress } from '#lib/state/progress.svelte.ts';
 	import { recordOnlineAttempt } from '#lib/state/attempts.ts';
 	import { playFeedback } from '#lib/state/feedback-audio.ts';
+	import { currentDifficulty, refreshDifficulty } from '#lib/state/difficulty.ts';
 	import { BOSS_HEARTS, BOSS_QUESTIONS, bossHp, bossWinXp, pickBoss } from '../boss.ts';
 	import { makeRng, newSeed } from '../rng.ts';
 	import { games } from '../store.svelte.ts';
@@ -38,6 +39,8 @@
 	let missed: string[] = [];
 	let announce = $state('');
 	let hitKey = $state(0);
+	let starting = $state(false);
+	let disposed = false;
 
 	let shownAt = 0;
 	let elapsed = $state(0);
@@ -53,11 +56,16 @@
 	const canCheck = $derived(phase === 'question' && (item?.format === 'mcq' ? selected !== null : gridInput.trim() !== ''));
 	const technique = $derived(item ? techniques[item.shortcut.technique] : undefined);
 
-	function start() {
+	async function start() {
+		if (starting) return;
+		starting = true;
+		await refreshDifficulty();
+		if (disposed) return;
+		starting = false;
 		progress.init();
 		games.init();
 		onStart();
-		items = pickBoss(pool, BOSS_QUESTIONS, makeRng(newSeed()));
+		items = pickBoss(pool, BOSS_QUESTIONS, makeRng(newSeed()), currentDifficulty());
 		maxHp = bossHp(items.length);
 		hp = maxHp;
 		hearts = BOSS_HEARTS;
@@ -153,6 +161,7 @@
 
 	let fightBtn = $state<HTMLButtonElement>();
 	onMount(() => {
+		void refreshDifficulty();
 		tick().then(() => fightBtn?.focus());
 		clock = setInterval(() => {
 			if (phase !== 'question') return;
@@ -160,7 +169,10 @@
 			if (timed && elapsed >= limitMs) check(true);
 		}, 200);
 	});
-	onDestroy(() => clearInterval(clock));
+	onDestroy(() => {
+		disposed = true;
+		clearInterval(clock);
+	});
 
 	const worldHref = $derived(resolve('/world/[world]', { world: world.id }));
 </script>
@@ -184,7 +196,7 @@
 			<li><Icon name="timer" size={18} stroke={2} /> <span>{#if timed}<strong>{world.secPerQuestion} s</strong> per question, real exam pace.{:else}Relaxed mode: no clock.{/if}</span></li>
 			<li><Icon name="trophy" size={18} stroke={2} /> <span>Win for a trophy and <strong>+{bossWinXp(0)} XP</strong>, plus {bossWinXp(1) - bossWinXp(0)} per heart left.</span></li>
 		</ul>
-		<button class="btn btn-accent btn-block" bind:this={fightBtn} onclick={start}><Icon name="play" size={18} /> Fight</button>
+		<button class="btn btn-accent btn-block" bind:this={fightBtn} disabled={starting} onclick={start}><Icon name="play" size={18} /> Fight</button>
 	</main>
 {:else if phase === 'won' || phase === 'lost'}
 	<main class="wrap end" bind:this={endEl}>
@@ -209,7 +221,7 @@
 		</dl>
 		<div class="actions">
 			{#if phase === 'won'}
-				<button class="btn btn-primary btn-block" onclick={start}><Icon name="refresh" size={18} /> Fight again</button>
+				<button class="btn btn-primary btn-block" disabled={starting} onclick={start}><Icon name="refresh" size={18} /> Fight again</button>
 			{:else}
 				<a class="btn btn-primary btn-block" href={`${resolve('/review')}?boss=${encodeURIComponent(world.id)}`}><Icon name="refresh" size={18} /> Review for a rematch</a>
 			{/if}

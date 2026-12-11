@@ -8,11 +8,13 @@
 	import { allWorlds, loadAllQuestions } from '#lib/content/load.ts';
 	import type { QuestionItem } from '#lib/content/types.ts';
 	import { isGridCorrect } from '#lib/engine/answer.ts';
+	import type { DifficultyFor } from '#lib/engine/calibration.ts';
 	import { mockModule, mockSections, nextBand, type MockSection, type ModuleBand } from '#lib/engine/mock.ts';
 	import { filterReported } from '#lib/engine/select.ts';
 	import { newSeed } from '#lib/games/rng.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 	import { recordOnlineAttempt } from '#lib/state/attempts.ts';
+	import { currentDifficulty, refreshDifficulty } from '#lib/state/difficulty.ts';
 
 	type Phase = 'intro' | 'module' | 'break' | 'done';
 	let section = $state<MockSection>('math');
@@ -32,9 +34,11 @@
 	let confirming = $state(false);
 	let original = new Set<string>();
 	let pool: QuestionItem[] = [];
+	let difficultyFor: DifficultyFor = item => item.difficulty;
 	let seed = 0;
 	let deadline = 0;
 	let clock: ReturnType<typeof setInterval> | undefined;
+	let disposed = false;
 
 	const specs = $derived(mockSections[section]);
 	const current = $derived(items[idx]);
@@ -46,15 +50,17 @@
 		loading = true;
 		message = '';
 		try {
-			const bank = await loadAllQuestions();
+			const [bank] = await Promise.all([loadAllQuestions(), refreshDifficulty()]);
 			const worlds = new Set(allWorlds().filter(world => world.exam === 'sat' && world.section === which).map(world => world.id));
 			const practice = which === 'rw' ? (await import('#lib/practice/reading.ts')).readingQuestions('sat') : [];
+			if (disposed) return;
 			pool = filterReported([...bank.filter(item => worlds.has(item.world)), ...practice], progress.data.hidden);
 			if (pool.length < specs.questions * 2) {
 				message = 'This section needs more available questions for two full modules.';
 				return;
 			}
 			original = new Set();
+			difficultyFor = currentDifficulty();
 			seed = newSeed();
 			band = 'standard';
 			moduleNumber = 1;
@@ -69,7 +75,7 @@
 	}
 
 	function openModule() {
-		items = mockModule(pool, specs.questions, band, seed + moduleNumber, original, section);
+		items = mockModule(pool, specs.questions, band, seed + moduleNumber, original, section, difficultyFor);
 		for (const item of items) original.add(item.id);
 		answers = {};
 		flags = {};
@@ -122,7 +128,10 @@
 		}
 	}
 
-	onDestroy(() => clearInterval(clock));
+	onDestroy(() => {
+		disposed = true;
+		clearInterval(clock);
+	});
 </script>
 
 <svelte:head><title>Adaptive SAT mock · Brainhack</title></svelte:head>

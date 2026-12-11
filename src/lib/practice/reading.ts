@@ -1,5 +1,5 @@
 import type { ChoiceId, McqPlay } from '#lib/content/types.ts';
-import { ieltsGrammarGroup, ieltsVocabularyGroup, satReadingGroups } from './exercises.ts';
+import { expertReadingGroups, ieltsGrammarGroup, ieltsVocabularyGroup, satReadingGroups } from './exercises.ts';
 
 const labels: ChoiceId[] = ['A', 'B', 'C', 'D'];
 const studies = [
@@ -53,7 +53,7 @@ function escape(value: string) {
 
 function question(
 	exam: 'sat' | 'ielts', skill: string, index: number, stem: string, passage: string,
-	correct: string, distractors: readonly string[], technique: string, explanation: string
+	correct: string, distractors: readonly string[], technique: string, explanation: string, difficulty = 2 + index % 3
 ): McqPlay {
 	const position = index % labels.length;
 	const options = distractors.slice();
@@ -63,7 +63,7 @@ function question(
 	}
 	return {
 		id: `${exam}-reading-${skill}-${index + 1}`,
-		rev: 1, exam, world: `${exam}-reading-practice`, skill, difficulty: 2 + index % 3, timeSec: 72,
+		rev: 1, exam, world: `${exam}-reading-practice`, skill, difficulty, timeSec: 72,
 		verified: 'practice', format: 'mcq', stemHtml: escape(stem),
 		passageHtml: passage.split('\n').map(paragraph => `<p>${escape(paragraph)}</p>`).join(''),
 		choices: options.map((value, i) => ({ id: labels[i]!, html: escape(value) })),
@@ -78,7 +78,7 @@ function question(
 
 function expand(exam: 'sat' | 'ielts', group: (typeof satReadingGroups)[number]) {
 	return group.exercises.map(([passage, correct, distractors, explanation], index) =>
-		question(exam, group.skill, index, group.stem, passage, correct, distractors, group.technique, explanation));
+		question(exam, group.skill, index, group.stem, passage, correct, distractors, group.technique, explanation, group.difficulty));
 }
 
 export function readingQuestions(exam: 'sat' | 'ielts'): McqPlay[] {
@@ -97,7 +97,7 @@ export function readingQuestions(exam: 'sat' | 'ielts'): McqPlay[] {
 	return [...evidence, ...vocabulary, ...transitions.map(([first, next, correct, ...distractors], index) =>
 		question(exam, 'transitions', index, 'Which transition best completes the text?', `${first} ${next}`, correct, distractors,
 			'name-the-link', 'Read both statements and choose the transition that expresses their relationship.')),
-		...satReadingGroups.flatMap(group => expand('sat', group))];
+		...[...satReadingGroups, ...expertReadingGroups].flatMap(group => expand('sat', group))];
 }
 
 export function ieltsGrammarQuestions() {

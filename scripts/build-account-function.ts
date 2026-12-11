@@ -14,7 +14,7 @@ if (process.env.VERCEL === '1' && existsSync(resolve(output, 'config.json'))) {
 		return world.items.filter(item => item.format === 'mcq' || item.format === 'grid');
 	});
 	const bank = [...compiled, ...allReadingQuestions()]
-		.map(({ id, rev, format, answer }) => ({ id, rev, format, answer }));
+		.map(({ id, rev, format, answer, difficulty }) => ({ id, rev, format, answer, difficulty }));
 	writeFileSync(resolve(target, 'bank.json'), JSON.stringify(bank));
 	const bundle = await rolldown({
 		input: 'server/account-function.ts',

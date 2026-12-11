@@ -1,7 +1,25 @@
 import type { AccountDatabase } from './accounts.ts';
+import { estimateDifficulty, MIN_CALIBRATION_ATTEMPTS, type DifficultyOverride } from '#lib/engine/calibration.ts';
 
 const WEEK = "(date_trunc('week', now() AT TIME ZONE 'UTC')::date)";
-export type GradeAttempt = (id: string, revision: number, answer: string) => { id: string; correct: boolean } | undefined;
+export type GradeAttempt = (id: string, revision: number, answer: string) => { id: string; correct: boolean; difficulty: number } | undefined;
+
+export async function difficultyOverrides(db: AccountDatabase, grade?: GradeAttempt): Promise<DifficultyOverride[]> {
+	if (!grade) return [];
+	const rows = await db.query(
+		`select item_id, revision, attempts, correct from brainhack.question_calibration
+		 where attempts >= $1 order by item_id, revision desc limit 2000`, [MIN_CALIBRATION_ATTEMPTS]
+	);
+	const overrides: DifficultyOverride[] = [];
+	for (const { item_id: id, revision, attempts, correct } of rows) {
+		if (typeof id !== 'string' || typeof revision !== 'number') continue;
+		const item = grade(id, revision, '');
+		if (!item || item.id !== id) continue;
+		const difficulty = estimateDifficulty(item.difficulty, Number(attempts), Number(correct));
+		if (difficulty !== item.difficulty) overrides.push({ id, revision, difficulty });
+	}
+	return overrides;
+}
 
 function attempt(body: Record<string, unknown>, grade: GradeAttempt | undefined) {
 	const { id, answer, revision } = body;

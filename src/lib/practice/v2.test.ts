@@ -8,7 +8,8 @@ describe('v2 practice', () => {
 	it('builds unique Reading & Writing and IELTS questions with four distinct choices', () => {
 		const sat = readingQuestions('sat');
 		const ielts = readingQuestions('ielts');
-		expect(sat).toHaveLength(56);
+		expect(sat).toHaveLength(68);
+		expect(sat.filter(item => item.difficulty === 5)).toHaveLength(12);
 		expect(ielts).toHaveLength(24);
 		expect(ieltsGrammarQuestions()).toHaveLength(16);
 		expect(ieltsVocabularyQuestions()).toHaveLength(20);

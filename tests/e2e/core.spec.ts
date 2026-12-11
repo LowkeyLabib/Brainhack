@@ -56,6 +56,22 @@ test('Reading & Writing plays two full adaptive modules', async ({ page }) => {
 	await expect(page.getByText('Module 2 of 2', { exact: true })).toBeVisible();
 });
 
+test('a boss loads anonymous calibration and starts with an expert question', async ({ page }) => {
+	await page.addInitScript(() => {
+		localStorage.setItem('bh:v1', JSON.stringify({
+			version: 1,
+			skills: { 'sat/words-in-context': { rating: 1100, attempts: 12, correct: 10, lastSeen: 0 } }
+		}));
+	});
+	await page.route('**/api/account?op=calibration', route => route.fulfill({ json: [] }));
+	const feed = page.waitForResponse(response => response.url().endsWith('?op=calibration'));
+	await page.goto('/boss/sat-vocabulary');
+	await expect(page.getByRole('heading', { name: 'Words in Context Gauntlet' })).toBeVisible();
+	expect((await feed).status()).toBe(200);
+	await page.getByRole('button', { name: 'Fight', exact: true }).click();
+	await expect(page.locator('[id^="stem-sat-expert-words-in-context"]')).toBeVisible();
+});
+
 test('XP unlocks cosmetics, which survive reload, and sound stays opt-in', async ({ page }) => {
 	await seedProgress(page, 2800);
 	await page.addInitScript(() => {

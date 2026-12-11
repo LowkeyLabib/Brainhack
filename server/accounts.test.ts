@@ -11,7 +11,7 @@ const db: AccountDatabase = {
 	}
 };
 const origin = 'https://brainhack.test';
-const grade = gradeFromBank([{ id: 'sat-test-question', rev: 1, format: 'mcq', answer: 'B' }]);
+const grade = gradeFromBank([{ id: 'sat-test-question', rev: 1, format: 'mcq', answer: 'B', difficulty: 3 }]);
 const call = (op: string, method = 'GET', body?: unknown, cookie?: string, source = origin) =>
 	handleAccount(new Request(origin + '/api/account?op=' + op, {
 		method,
@@ -93,5 +93,19 @@ describe('v2 league and calibration', () => {
 		expect(await db.query('select * from brainhack.question_counts')).toEqual([
 			{ item_id: 'sat-test-question', revision: 1, attempts: 2, correct: 1 }
 		]);
+	});
+
+	it('publishes only an anonymous one-level override for the current revision', async () => {
+		const early = await call('calibration');
+		expect(early.headers.get('cache-control')).toBe('public, max-age=300');
+		expect(early.headers.has('set-cookie')).toBe(false);
+		expect(await early.json()).toEqual([]);
+		await pg.exec(`
+			update brainhack.question_counts set attempts=180, correct=180 where item_id='sat-test-question' and revision=1;
+			insert into brainhack.question_counts (item_id, revision, attempts, correct)
+				values ('sat-test-question', 2, 180, 0), ('retired-question', 1, 180, 0);
+		`);
+		const calibrated = await call('calibration');
+		expect(await calibrated.json()).toEqual([{ id: 'sat-test-question', revision: 1, difficulty: 2 }]);
 	});
 });

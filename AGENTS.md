@@ -18,20 +18,22 @@ Last verified against production on 2026-12-12.
 
 ## What is live in v2
 
-Production deployment `0553215` is live. The site serves prerendered SvelteKit pages and a Node account endpoint at `/api/account`. The `brainhack-postgres` Neon database is on the free plan, connected to Production, and has the account, progress, weekly league, and calibration schema applied.
+The last verified production baseline before this release is `0553215`. The site serves prerendered SvelteKit pages and a Node account endpoint at `/api/account`. The `brainhack-postgres` Neon database is on the free plan, connected to Production, and has the account, progress, weekly league, and calibration schema applied.
 
 - The SAT game loop is live with timed and relaxed rounds, shortcuts, XP, streaks, mastery, bosses, onboarding, Daily Brainhack, the Trick Deck, reports, FSRS review, and progress import/export. The browser retains guest progress and can play offline. Updates preserve an active round until the player leaves it.
 - Username signup accepts passwords of at least six characters without composition rules. Live testing verified that a mobile signup uploads existing XP and a separate desktop sign-in restores progress earned afterward.
-- Weekly leagues count distinct correct answers. Anonymous question counts are opt-in and are aggregated by question revision. The `brainhack.question_calibration` view exposes accuracy after 30 attempts.
+- Weekly leagues count distinct correct answers. Anonymous question counts are opt-in and aggregated by question revision. The calibration endpoint publishes only a difficulty adjustment after at least 60 attempts and a strong signal against the authored level. It uses the existing Neon view, with no schema change.
 - Practice includes CAT Quant, IELTS reading with vocabulary-in-context and links to shared vocabulary and grammar games, and SAT Reading & Writing exercises for evidence, context, and transitions. The SAT mock has two adaptive modules per section. All three mini-games support seeded challenge links.
 - Production has 600 SAT bank questions across 29 skills, plus 36 SAT Reading & Writing and 24 IELTS practice questions. Match has 60 boards with keyboard, tap, and pointer drag controls. Older challenge links still use the original 30-board pool. Spot the Error has 68 sentences, and Speed Math has 19 generators.
 - `npm run pipeline:all` uses local templates and the content compiler. The production bank includes 432 locally generated items, with zero rejected and $0 in API costs on the latest run. The earlier AI blueprints and reports are historical.
 - The live v1 mobile launch audit scored 95 for performance and 100 for accessibility. The v2 release passed the test suite and the signup, cross-device sync, and route checks. The browser update and offline checks passed against consecutive v2 builds.
 
-## Plan follow-up
+## Release in this checkout
 
-- The local follow-up adds 20 SAT Reading & Writing exercises and gives both mock sections a domain mix based on the published SAT proportions. IELTS gains dedicated grammar and vocabulary routes. Settings gains level-based themes and avatars, and optional answer sounds. GitHub Actions will run the local Playwright and axe checks once the workflow lands.
-- Further content work includes harder questions for advanced mock modules and boss rounds, more varied evidence passages and figures, and automatic difficulty adjustments once enough real responses are available in the calibration view.
+- This release expands the SAT bank to 638 across 29 skills and the separate SAT Reading & Writing bank to 68. It adds 38 expert SAT bank questions and 12 expert reading passages. Bosses prioritize the authored challenge bank, and mocks preserve their domain mix and avoid repeats between modules.
+- IELTS has dedicated grammar and vocabulary drills. Settings has level-based themes and avatars, plus optional answer sounds. GitHub Actions runs the Playwright and axe checks, the unit suite, the type check, and the build.
+- Calibration changes future question selection by at most one level. XP, saved mastery, and active questions use the authored difficulty. A browser can submit one anonymous result per question revision per UTC day. When no reliable adjustment is available, the authored difficulty guides selection.
+- More varied evidence passages and figures remain a content opportunity.
 
 ## Development
 
