@@ -13,7 +13,7 @@
 	import { onMount } from 'svelte';
 	import { Tween, prefersReducedMotion } from 'svelte/motion';
 	import { cubicOut } from 'svelte/easing';
-	import { catalog } from '#lib/content/load.ts';
+	import { techniques } from '#lib/content/techniques.ts';
 	import { stars, TIER_LABEL, type Tier } from '#lib/engine/rating.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 
@@ -135,7 +135,7 @@
 			<span class="note-icon" aria-hidden="true"><Icon name="cards" size={20} stroke={2} /></span>
 			<span>
 				<strong>New trick {newCards.length === 1 ? 'card' : 'cards'}</strong>
-				<span class="dim">{newCards.map((id) => catalog.techniques[id]?.name ?? id).join(', ')}</span>
+				<span class="dim">{newCards.map((id) => techniques[id]?.name ?? id).join(', ')}</span>
 			</span>
 		</div>
 	{/if}

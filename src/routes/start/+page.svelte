@@ -192,6 +192,9 @@
 </header>
 
 <main class="wrap onboard">
+	{#if step === 'date'}
+		<a class="chip" href={`${resolve('/account')}?mode=login`}>Already playing? Sign in</a>
+	{/if}
 	{#if step !== 'quiz'}
 		<ol class="dots" aria-label="Setup progress">
 			{#each DOTS as d, i (d)}

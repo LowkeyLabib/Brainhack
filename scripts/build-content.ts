@@ -54,7 +54,9 @@ if (result.errors.length) {
 
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(path.join(outDir, 'worlds'), { recursive: true });
-fs.writeFileSync(path.join(outDir, 'catalog.json'), JSON.stringify(result.catalog));
+const { techniques, ...catalog } = result.catalog;
+fs.writeFileSync(path.join(outDir, 'catalog.json'), JSON.stringify(catalog));
+fs.writeFileSync(path.join(outDir, 'techniques.json'), JSON.stringify(techniques));
 for (const w of result.worlds) {
 	fs.writeFileSync(path.join(outDir, 'worlds', `${w.world}.json`), JSON.stringify(w));
 }

@@ -102,6 +102,7 @@
 </svelte:head>
 
 <TopBar />
+<div class="wrap"><a class="chip" href={resolve('/account')}><Icon name="user" size={17} /> Account and cloud saves</a></div>
 
 <main class="wrap">
 	<nav class="crumbs dim"><a href={resolve('/')}>Home</a></nav>

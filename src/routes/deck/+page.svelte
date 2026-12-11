@@ -4,13 +4,13 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import MathStyles from '#lib/components/MathStyles.svelte';
 	import TopBar from '#lib/components/TopBar.svelte';
-	import { catalog } from '#lib/content/load.ts';
+	import { techniques } from '#lib/content/techniques.ts';
 	import type { Technique } from '#lib/content/types.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 
 	onMount(() => progress.init());
 
-	const all = Object.values(catalog.techniques);
+	const all = Object.values(techniques);
 	const owned = $derived(new Set(progress.data.cards));
 	const count = $derived(all.filter((t) => owned.has(t.id)).length);
 
