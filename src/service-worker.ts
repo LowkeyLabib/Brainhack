@@ -3,18 +3,20 @@
 /// <reference lib="webworker" />
 // Offline mode (PLAN.md §2 "Offline"). After the first visit, everything the site needs is
 // cached: the app's JS/CSS (including each world's question chunk), fonts, KaTeX assets and
-// every prerendered page. Each deploy gets its own cache; the old one is dropped once the
-// new worker takes over (the page asks it to at the next navigation; see +layout.svelte).
+// every prerendered page. Keep one older cache for tabs finishing a round after an update.
 import { version } from '$app/env';
 import { assets, immutable, prerendered } from '$app/manifest';
 
 const sw = self as unknown as ServiceWorkerGlobalScope;
-const CACHE = `bh-cache-${version}`;
+const PREFIX = 'bh-cache-';
+const CACHE = `${PREFIX}${version}`;
+const cacheNames = async () => (await caches.keys()).filter((key) => key.startsWith(PREFIX));
 
 // Manifest paths are relative to the app's base path ("_app/immutable/…", "start", "" for home).
 const toPath = (p: string) => new URL(p, sw.registration.scope).pathname;
 // App code and static files must all cache, or the install fails and the old version stays.
 const CORE = [...immutable, ...assets].map((f) => toPath(f.path));
+const IMMUTABLE = toPath('_app/immutable/');
 // Pages are cached best effort: one missing page shouldn't block offline play for the rest.
 const PAGES = new Set(prerendered.map((f) => pageKey(new URL(f.path, sw.registration.scope))));
 const KNOWN = new Set([...CORE, ...PAGES]);
@@ -24,7 +26,7 @@ sw.addEventListener('install', (event) => {
 		(async () => {
 			const cache = await caches.open(CACHE);
 			await cache.addAll(CORE);
-			await Promise.all([...PAGES].map((p) => cache.add(p).catch(() => undefined)));
+			await Promise.all([...PAGES].map((p) => cache.add(new Request(p, { cache: 'reload' })).catch(() => undefined)));
 		})()
 	);
 });
@@ -32,16 +34,15 @@ sw.addEventListener('install', (event) => {
 sw.addEventListener('activate', (event) => {
 	event.waitUntil(
 		(async () => {
-			for (const key of await caches.keys()) {
-				if (key !== CACHE && key.startsWith('bh-cache-')) await caches.delete(key);
-			}
+			const old = (await cacheNames()).filter((key) => key !== CACHE).slice(0, -1);
+			await Promise.all(old.map((key) => caches.delete(key)));
 			await sw.clients.claim();
 		})()
 	);
 });
 
 sw.addEventListener('message', (event) => {
-	if (event.data?.type === 'SKIP_WAITING') sw.skipWaiting();
+	if (event.data?.type === 'SKIP_WAITING') event.waitUntil(sw.skipWaiting());
 });
 
 /** Page paths are cached without a trailing slash ("/world/sat-algebra"). */
@@ -56,9 +57,20 @@ sw.addEventListener('fetch', (event) => {
 	if (url.origin !== sw.location.origin) return;
 
 	// Built assets and static files never change within a version: cache first.
-	if (KNOWN.has(url.pathname) && req.mode !== 'navigate') {
+	if (req.mode !== 'navigate' && (KNOWN.has(url.pathname) || url.pathname.startsWith(IMMUTABLE))) {
 		event.respondWith(
-			caches.open(CACHE).then(async (cache) => (await cache.match(url.pathname)) ?? fetch(req))
+			(async () => {
+				const path = url.pathname;
+				const hit = await caches.match(path, { cacheName: CACHE });
+				if (hit) return hit;
+				if (path.startsWith(IMMUTABLE)) {
+					for (const name of (await cacheNames()).filter((key) => key !== CACHE)) {
+						const earlier = await caches.match(path, { cacheName: name });
+						if (earlier) return earlier;
+					}
+				}
+				return fetch(req);
+			})()
 		);
 		return;
 	}
@@ -69,11 +81,8 @@ sw.addEventListener('fetch', (event) => {
 			(async () => {
 				const cache = await caches.open(CACHE);
 				try {
-					const res = await fetch(req);
-					if (res.ok && res.type === 'basic' && PAGES.has(pageKey(url))) {
-						event.waitUntil(cache.put(pageKey(url), res.clone()).catch(() => undefined));
-					}
-					return res;
+					// A navigation may return a newer build. Leave this worker's offline HTML with its own assets.
+					return await fetch(req);
 				} catch {
 					const hit = (await cache.match(pageKey(url))) ?? (await cache.match(url.pathname));
 					if (hit) return hit;
