@@ -9,9 +9,11 @@
 	let mode = $state<'register' | 'login'>('register');
 	let username = $state('');
 	let password = $state('');
+	let ready = $state(false);
 
 	onMount(() => {
 		if (new URLSearchParams(location.search).get('mode') === 'login') mode = 'login';
+		ready = true;
 		void cloud.refresh();
 	});
 
@@ -47,7 +49,7 @@
 				<label for="account-password">Password</label>
 				<input id="account-password" type="password" bind:value={password} autocomplete={mode === 'register' ? 'new-password' : 'current-password'} required minlength="6" />
 				{#if mode === 'register'}<p class="dim hint">Use at least six characters. Any characters work.</p>{/if}
-				<button class="btn btn-accent btn-block" disabled={cloud.busy || cloud.available === false}>
+				<button class="btn btn-accent btn-block" disabled={!ready || cloud.busy || cloud.available === false}>
 					{cloud.busy ? 'Connecting…' : mode === 'register' ? 'Create account' : 'Sign in'}
 				</button>
 			</form>
