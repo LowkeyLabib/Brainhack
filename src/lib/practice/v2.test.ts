@@ -2,14 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { recordScheduledReview } from '#lib/engine/fsrs.ts';
 import { mockDomain, mockModule, nextBand } from '#lib/engine/mock.ts';
 import { challengeLink, readChallenge } from '#lib/games/challenge.ts';
+import { evidenceExercises, validateEvidenceBank } from './evidence.ts';
 import { allReadingQuestions, ieltsGrammarQuestions, ieltsVocabularyQuestions, readingQuestions } from './reading.ts';
 
 describe('v2 practice', () => {
 	it('builds unique Reading & Writing and IELTS questions with four distinct choices', () => {
 		const sat = readingQuestions('sat');
 		const ielts = readingQuestions('ielts');
-		expect(sat).toHaveLength(68);
-		expect(sat.filter(item => item.difficulty === 5)).toHaveLength(12);
+		expect(sat).toHaveLength(88);
+		expect(sat.filter(item => item.difficulty === 5)).toHaveLength(17);
 		expect(ielts).toHaveLength(24);
 		expect(ieltsGrammarQuestions()).toHaveLength(16);
 		expect(ieltsVocabularyQuestions()).toHaveLength(20);
@@ -19,6 +20,25 @@ describe('v2 practice', () => {
 			expect(new Set(item.choices.map(choice => choice.html)).size).toBe(4);
 			expect(item.choices.filter(choice => choice.id === item.answer)).toHaveLength(1);
 		}
+	});
+
+	it('adds eight passage, six table, and six bar-chart questions to the SAT evidence domain', () => {
+		const ids = new Set(evidenceExercises.map(item => `sat-reading-evidence-${item.id}`));
+		const added = readingQuestions('sat').filter(item => ids.has(item.id));
+		expect(added).toHaveLength(20);
+		expect(added.filter(item => !item.figure)).toHaveLength(8);
+		expect(added.filter(item => item.figure?.kind === 'table')).toHaveLength(6);
+		expect(added.filter(item => item.figure?.kind === 'bar')).toHaveLength(6);
+		expect(added.every(item => mockDomain(item, 'rw') === 'information')).toBe(true);
+		expect(added.map(item => item.answer).sort()).toEqual(['A', 'B', 'C', 'D'].flatMap(label => Array(5).fill(label)));
+		expect(() => validateEvidenceBank()).not.toThrow();
+	});
+
+	it('rejects a figure when a data edit makes a distractor true', () => {
+		const item = evidenceExercises.find(exercise => exercise.id === 'tide-pool-film');
+		if (!item?.figure) throw new Error('Expected the tide pool table');
+		const figure = { ...item.figure, rows: [['North', 16, 17], ...item.figure.rows.slice(1)] as const };
+		expect(() => validateEvidenceBank([{ ...item, figure }])).toThrow('figure contradicts the key for choice 4');
 	});
 
 	it('uses all four Reading & Writing domains while keeping consecutive modules distinct', () => {

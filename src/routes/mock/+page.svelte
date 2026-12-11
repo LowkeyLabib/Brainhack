@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import TopBar from '#lib/components/TopBar.svelte';
 	import BottomNav from '#lib/components/BottomNav.svelte';
+	import EvidenceFigure from '#lib/components/EvidenceFigure.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import MathStyles from '#lib/components/MathStyles.svelte';
 	import { allWorlds, loadAllQuestions } from '#lib/content/load.ts';
@@ -149,7 +150,13 @@
 		</header>
 		<section class="card panel">
 			<p class="dim">Question {idx + 1} of {items.length}</p>
-			{#if current.passageHtml}<div class="rich">{@html current.passageHtml}</div>{/if}
+			{#if current.passageHtml || (current.format === 'mcq' && current.figure)}
+				{@const figure = current.format === 'mcq' ? current.figure : undefined}
+				<div class="passage rich">
+					{#if current.passageHtml}<div>{@html current.passageHtml}</div>{/if}
+					{#if figure}<EvidenceFigure data={figure} />{/if}
+				</div>
+			{/if}
 			<h1 class="question" id="mock-stem">{@html current.stemHtml}</h1>
 			{#if current.format === 'mcq'}
 				<fieldset aria-labelledby="mock-stem">
@@ -231,6 +238,7 @@
 	.panel { padding: 20px; border-radius: 20px; }
 	.back { justify-self: start; }
 	.choice + .choice { margin-top: 10px; }
+	.passage { display: grid; gap: .75rem; }
 	.question { font-family: var(--display); font-size: clamp(1.15rem, 4vw, 1.7rem); margin-block: 12px 16px; }
 	.grid { display: flex; flex-wrap: wrap; gap: 6px; }
 	.grid [aria-current] { outline: 2px solid var(--primary-soft); }

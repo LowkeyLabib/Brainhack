@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { parse } from 'yaml';
 import { offlineBank } from '../pipeline/offline/bank.ts';
+import { evidenceExercises, validateEvidenceBank } from '../src/lib/practice/evidence.ts';
 import { compileContent, type RawFile } from './lib/compile.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -55,6 +56,13 @@ if (limit !== undefined && (!Number.isSafeInteger(limit) || limit < 1)) {
 	process.exit(1);
 }
 
+try {
+	validateEvidenceBank();
+} catch (err) {
+	console.error(`✖ ${(err as Error).message}`);
+	process.exit(1);
+}
+
 const generated = offlineBank(parsed.taxonomies, parsed.skills);
 const result = compileContent({
 	...parsed,
@@ -93,6 +101,7 @@ if (args['report-offline'] || args.skill || args.all || args['dry-run'] || limit
 		}
 	}
 	console.log(`${generatedCount} generated, ${reportedCount} ${args['dry-run'] ? 'validated' : 'published'}, ${rejectedCount} rejected, $0.00 API cost`);
+	if (!args.skill) console.log(`${evidenceExercises.length} authored SAT evidence questions validated, 0 rejected, $0.00 API cost`);
 }
 
 if (args['dry-run']) process.exit(0);

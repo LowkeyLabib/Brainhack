@@ -11,6 +11,13 @@ export interface ShortcutPlay {
 	trapChoice?: ChoiceId;
 }
 
+export type EvidenceFigureData = {
+	title: string;
+	rowHeading: string;
+	columns: readonly string[];
+	rows: readonly (readonly [label: string, ...values: number[]])[];
+} & ({ kind: 'table' } | { kind: 'bar'; maximum: number });
+
 interface BasePlay {
 	id: string;
 	rev: number;
@@ -26,6 +33,7 @@ interface BasePlay {
 export interface McqPlay extends BasePlay {
 	format: 'mcq';
 	passageHtml?: string;
+	figure?: EvidenceFigureData;
 	stemHtml: string;
 	choices: { id: ChoiceId; html: string }[];
 	answer: ChoiceId;

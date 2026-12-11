@@ -24,6 +24,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { onDestroy, onMount, tick } from 'svelte';
+	import EvidenceFigure from './EvidenceFigure.svelte';
 	import Results, { type RoundLog } from './Results.svelte';
 	import ShortcutCard from './ShortcutCard.svelte';
 	import Icon from './Icon.svelte';
@@ -315,8 +316,12 @@
 						{/if}
 					</div>
 
-					{#if item.passageHtml}
-						<div class="card passage rich">{@html item.passageHtml}</div>
+					{#if item.passageHtml || (item.format === 'mcq' && item.figure)}
+						{@const figure = item.format === 'mcq' ? item.figure : undefined}
+						<div class="card passage rich">
+							{#if item.passageHtml}<div>{@html item.passageHtml}</div>{/if}
+							{#if figure}<EvidenceFigure data={figure} />{/if}
+						</div>
 					{/if}
 					<div class="stem card rich" id="stem-{item.id}">{@html item.stemHtml}</div>
 
@@ -545,6 +550,8 @@
 		background: var(--warn);
 	}
 	.passage {
+		display: grid;
+		gap: .75rem;
 		padding: 14px 16px;
 		font-size: 1.02rem;
 	}

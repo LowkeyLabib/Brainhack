@@ -25,7 +25,7 @@ export const modes = {
 	},
 	'sat-reading': {
 		title: 'SAT Reading & Writing',
-		description: 'Practise main ideas, paired texts, transitions, and writing from notes.',
+		description: 'Practise reading evidence in passages, tables, and charts, plus transitions and writing from notes.',
 		icon: 'target',
 		exam: 'sat'
 	}

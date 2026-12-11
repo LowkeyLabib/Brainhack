@@ -1,10 +1,18 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { mockDomain } from '../../src/lib/engine/mock.ts';
+import { readingQuestions } from '../../src/lib/practice/reading.ts';
 
 async function seedProgress(page: Page, xp = 0) {
 	await page.addInitScript(total => {
 		if (!localStorage.getItem('bh:v1')) localStorage.setItem('bh:v1', JSON.stringify({ version: 1, xp: total }));
 	}, xp);
+}
+
+async function seedHiddenQuestions(page: Page, hidden: string[]) {
+	await page.addInitScript(ids => {
+		localStorage.setItem('bh:v1', JSON.stringify({ version: 2, profile: { onboarded: true }, hidden: ids }));
+	}, hidden);
 }
 
 test('a new player gets onboarding and can skip to home', async ({ page }) => {
@@ -54,6 +62,49 @@ test('Reading & Writing plays two full adaptive modules', async ({ page }) => {
 	await page.getByRole('button', { name: 'Start module two', exact: true }).click();
 	await expect(questions).toHaveCount(27);
 	await expect(page.getByText('Module 2 of 2', { exact: true })).toBeVisible();
+});
+
+test('SAT practice renders the chart on mobile and scores an evidence answer', async ({ page }) => {
+	const hidden = readingQuestions('sat').filter(item => item.id !== 'sat-reading-evidence-library-lockers').map(item => item.id);
+	await seedHiddenQuestions(page, hidden);
+	await page.setViewportSize({ width: 375, height: 812 });
+	await page.goto('/practice/sat-reading');
+	await page.getByRole('button', { name: 'Start practice' }).click();
+	const chart = page.getByRole('table', { name: 'Share collected after closing (%)' });
+	const hill = chart.getByRole('row', { name: /Hill/ });
+	await expect(chart.getByText('Scale 0–100')).toBeVisible();
+	await expect(hill.getByRole('cell')).toHaveText(['31', '52']);
+	const bars = await hill.locator('[aria-hidden=true] > span').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().width));
+	expect(bars[0]).toBeGreaterThan(0);
+	expect(bars[1]).toBeGreaterThan(bars[0]!);
+	expect(await chart.evaluate(table => table.getBoundingClientRect().right)).toBeLessThanOrEqual(375);
+	const scan = await new AxeBuilder({ page }).include('table').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+	expect(scan.violations).toEqual([]);
+	await page.getByText(/Hill gained 21 percentage points/).click();
+	await page.getByRole('button', { name: 'Check', exact: true }).click();
+	await expect(page.getByRole('img', { name: 'correct answer' })).toBeVisible();
+	await page.getByRole('button', { name: 'See results' }).click();
+	await expect(page.getByRole('link', { name: 'Back to practice' })).toBeVisible();
+});
+
+test('the SAT mock serves the evidence table and accepts a response', async ({ page }) => {
+	const hidden = readingQuestions('sat').filter(item => mockDomain(item, 'rw') === 'information' &&
+		item.id !== 'sat-reading-evidence-street-temperatures').map(item => item.id);
+	await seedHiddenQuestions(page, hidden);
+	await page.goto('/mock');
+	await page.getByRole('button', { name: /^Reading & Writing/ }).click();
+	const questionNav = page.getByRole('navigation', { name: 'Jump to question' });
+	const table = page.getByRole('table', { name: 'Mean street-surface temperature (°C)' });
+	const questions = questionNav.getByRole('button');
+	await expect(questions).toHaveCount(27);
+	for (const question of await questions.all()) {
+		await question.click();
+		if (await table.isVisible()) break;
+	}
+	await expect(table.getByRole('row', { name: /Afternoon sun/ }).getByRole('cell')).toHaveText(['39', '37']);
+	await page.getByRole('radio', { name: /gaps rose from 3°C to 9°C for brick/ }).check();
+	await page.getByRole('button', { name: 'Finish module' }).click();
+	await expect(page.getByRole('group', { name: 'Confirm module submission' })).toContainText('1 of 27 answered');
 });
 
 test('a boss loads anonymous calibration and starts with an expert question', async ({ page }) => {

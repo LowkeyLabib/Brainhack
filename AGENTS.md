@@ -33,7 +33,7 @@ The last verified production baseline before this release is `0553215`. The site
 - This release expands the SAT bank to 638 across 29 skills and the separate SAT Reading & Writing bank to 68. It adds 38 expert SAT bank questions and 12 expert reading passages. Bosses prioritize the authored challenge bank, and mocks preserve their domain mix and avoid repeats between modules.
 - IELTS has dedicated grammar and vocabulary drills. Settings has level-based themes and avatars, plus optional answer sounds. GitHub Actions runs the Playwright and axe checks, the unit suite, the type check, and the build.
 - Calibration changes future question selection by at most one level. XP, saved mastery, and active questions use the authored difficulty. A browser can submit one anonymous result per question revision per UTC day. When no reliable adjustment is available, the authored difficulty guides selection.
-- More varied evidence passages and figures remain a content opportunity.
+- The next release adds 20 original SAT evidence questions to the practice, review, and mock pool. The Reading & Writing bank grows to 88 with eight passage questions, six tables, and six bar charts. The build recalculates every figure-based answer from its data.
 
 ## Development
 

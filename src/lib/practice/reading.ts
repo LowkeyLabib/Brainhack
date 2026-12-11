@@ -1,4 +1,5 @@
 import type { ChoiceId, McqPlay } from '#lib/content/types.ts';
+import { evidenceExercises } from './evidence.ts';
 import { expertReadingGroups, ieltsGrammarGroup, ieltsVocabularyGroup, satReadingGroups } from './exercises.ts';
 
 const labels: ChoiceId[] = ['A', 'B', 'C', 'D'];
@@ -81,6 +82,19 @@ function expand(exam: 'sat' | 'ielts', group: (typeof satReadingGroups)[number])
 		question(exam, group.skill, index, group.stem, passage, correct, distractors, group.technique, explanation, group.difficulty));
 }
 
+function expandEvidence(): McqPlay[] {
+	return evidenceExercises.map((exercise, index) => {
+		const { id, stem, passage, explanation, difficulty, figure } = exercise;
+		const [correct, ...distractors] = figure ? exercise.choices.map(([text]) => text) : exercise.choices;
+		return {
+			...question('sat', 'evidence-reasoning', index, stem, passage, correct!, distractors,
+				'anchor-the-claim', explanation, difficulty),
+			id: `sat-reading-evidence-${id}`,
+			figure
+		};
+	});
+}
+
 export function readingQuestions(exam: 'sat' | 'ielts'): McqPlay[] {
 	const evidence = studies.map(([context, a, b, x, y, metric], index) => {
 		const [winner, other] = x > y ? [a, b] : [b, a];
@@ -97,7 +111,7 @@ export function readingQuestions(exam: 'sat' | 'ielts'): McqPlay[] {
 	return [...evidence, ...vocabulary, ...transitions.map(([first, next, correct, ...distractors], index) =>
 		question(exam, 'transitions', index, 'Which transition best completes the text?', `${first} ${next}`, correct, distractors,
 			'name-the-link', 'Read both statements and choose the transition that expresses their relationship.')),
-		...[...satReadingGroups, ...expertReadingGroups].flatMap(group => expand('sat', group))];
+		...[...satReadingGroups, ...expertReadingGroups].flatMap(group => expand('sat', group)), ...expandEvidence()];
 }
 
 export function ieltsGrammarQuestions() {
