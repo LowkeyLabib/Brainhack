@@ -46,12 +46,15 @@ function zodErrors(path: string, err: { issues: { path: PropertyKey[]; message: 
 	return err.issues.map((i) => `${path}: ${i.path.map(String).join('.') || '(root)'}: ${i.message}`);
 }
 
-function runPredicate(src: string, value: unknown): boolean {
+function runPredicate(src: string, values: unknown[]): boolean[] {
 	const approx = (a: number, b: number, eps = 1e-9) => Math.abs(a - b) <= eps * Math.max(1, Math.abs(b));
-	const fn = vm.runInNewContext(`(${src})`, { Math, approx }, { timeout: 200 });
-	if (typeof fn !== 'function') throw new Error('verify.fn is not a function');
-	const out = vm.runInNewContext('fn(v)', { fn, v: value }, { timeout: 200 });
-	return out === true;
+	return vm.runInNewContext(`
+		const fn = (${src});
+		if (typeof fn !== 'function') throw new Error('verify.fn is not a function');
+		const results = [];
+		for (let i = 0; i < values.length; i++) results.push(fn(values[i]) === true);
+		results;
+	`, { approx, values }, { timeout: 500 });
 }
 
 function checkItem(item: SourceItem, where: string, techniqueIds: Set<string>): string[] {
@@ -73,16 +76,14 @@ function checkItem(item: SourceItem, where: string, techniqueIds: Set<string>): 
 		if (item.verify) {
 			const values = item.verify.values;
 			if (!values || Object.keys(values).length !== 4) e('verify.values needs a value for each of A–D');
-			else {
-				for (const c of item.choices) {
-					try {
-						const ok = runPredicate(item.verify.fn, values[c.id]);
-						if (c.id === item.answer && !ok) e(`verify: predicate is false for the answer ${c.id}`);
-						if (c.id !== item.answer && ok) e(`verify: predicate is also true for distractor ${c.id}`);
-					} catch (err) {
-						e(`verify threw: ${(err as Error).message}`);
-					}
+			else try {
+				const checks = runPredicate(item.verify.fn, item.choices.map(c => values[c.id]));
+				for (const [index, c] of item.choices.entries()) {
+					if (c.id === item.answer && !checks[index]) e(`verify: predicate is false for the answer ${c.id}`);
+					if (c.id !== item.answer && checks[index]) e(`verify: predicate is also true for distractor ${c.id}`);
 				}
+			} catch (err) {
+				e(`verify threw: ${(err as Error).message}`);
 			}
 		}
 	}
@@ -95,15 +96,13 @@ function checkItem(item: SourceItem, where: string, techniqueIds: Set<string>): 
 				e(`accept "${a}" is not equal to value "${item.answer.value}"`);
 			}
 		}
-		if (item.verify) {
-			for (const a of item.answer.accept) {
-				const n = parseNumeric(a);
-				try {
-					if (!runPredicate(item.verify.fn, n ?? a)) e(`verify: predicate is false for accept "${a}"`);
-				} catch (err) {
-					e(`verify threw: ${(err as Error).message}`);
-				}
+		if (item.verify) try {
+			const checks = runPredicate(item.verify.fn, item.answer.accept.map(a => parseNumeric(a) ?? a));
+			for (const [index, a] of item.answer.accept.entries()) {
+				if (!checks[index]) e(`verify: predicate is false for accept "${a}"`);
 			}
+		} catch (err) {
+			e(`verify threw: ${(err as Error).message}`);
 		}
 	}
 
@@ -137,6 +136,8 @@ function compileShortcut(s: {
 }
 
 function compileItem(item: SourceItem, file: SkillFile, world: string): PlayItem {
+	const verified: PlayItem['verified'] = item.meta.status === 'template-verified' ? 'template'
+		: item.meta.status === 'human-verified' ? 'human' : 'ai';
 	const base = {
 		id: item.id,
 		rev: item.rev,
@@ -146,7 +147,7 @@ function compileItem(item: SourceItem, file: SkillFile, world: string): PlayItem
 		difficulty: item.difficulty,
 		timeSec: item.timeSec,
 		explanationHtml: renderRich(item.explanation, { block: true }),
-		verified: item.meta.status === 'human-verified' ? ('human' as const) : ('ai' as const)
+		verified
 	};
 	switch (item.format) {
 		case 'mcq':

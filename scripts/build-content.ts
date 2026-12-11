@@ -4,7 +4,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 import { parse } from 'yaml';
+import { offlineBank } from '../pipeline/offline/bank.ts';
 import { compileContent, type RawFile } from './lib/compile.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -43,7 +45,23 @@ try {
 	process.exit(1);
 }
 
-const result = compileContent({ ...parsed, includeDrafts: process.env.BH_INCLUDE_DRAFTS === '1' });
+const { values: args } = parseArgs({ options: {
+	'report-offline': { type: 'boolean' }, all: { type: 'boolean' }, skill: { type: 'string' },
+	count: { type: 'string' }, 'dry-run': { type: 'boolean' }
+} });
+const limit = args.count === undefined ? undefined : Number(args.count);
+if (limit !== undefined && (!Number.isSafeInteger(limit) || limit < 1)) {
+	console.error('--count must be a positive integer.');
+	process.exit(1);
+}
+
+const generated = offlineBank(parsed.taxonomies, parsed.skills);
+const result = compileContent({
+	...parsed,
+	skills: [...parsed.skills, ...generated.skills],
+	techniques: [...parsed.techniques, ...generated.techniques],
+	includeDrafts: process.env.BH_INCLUDE_DRAFTS === '1'
+});
 
 for (const w of result.warnings) console.warn(`⚠ ${w}`);
 if (result.errors.length) {
@@ -51,6 +69,33 @@ if (result.errors.length) {
 	console.error(`\nContent build failed with ${result.errors.length} error(s).`);
 	process.exit(1);
 }
+
+if (args['report-offline'] || args.skill || args.all || args['dry-run'] || limit !== undefined) {
+	const totals = new Map<string, number>();
+	for (const world of result.worlds) {
+		for (const item of world.items) {
+			if (item.verified === 'template') totals.set(item.skill, (totals.get(item.skill) ?? 0) + 1);
+		}
+	}
+	let generatedCount = 0;
+	let rejectedCount = 0;
+	let reportedCount = 0;
+	for (const { data } of generated.skills) {
+		if (args.skill && data.skill !== args.skill) continue;
+		const accepted = totals.get(data.skill) ?? 0;
+		const rejected = generated.skipped.get(data.skill) ?? 0;
+		generatedCount += data.items.length + rejected;
+		rejectedCount += rejected;
+		reportedCount += accepted;
+		console.log(`${data.skill}: ${accepted} validated, ${rejected} duplicate stems skipped`);
+		if (limit !== undefined) for (const item of data.items.slice(0, limit)) {
+			if ('stem' in item) console.log(`  ${item.id} ${item.stem}`);
+		}
+	}
+	console.log(`${generatedCount} generated, ${reportedCount} ${args['dry-run'] ? 'validated' : 'published'}, ${rejectedCount} rejected, $0.00 API cost`);
+}
+
+if (args['dry-run']) process.exit(0);
 
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(path.join(outDir, 'worlds'), { recursive: true });
