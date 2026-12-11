@@ -104,6 +104,7 @@
 	{/if}
 
 	<GamesEntry />
+	<a class="btn btn-ghost btn-block" href={resolve('/practice')}><Icon name="cards" size={18} /> More practice</a>
 
 	{#each sections as section (section.name)}
 		<div class="section-head">

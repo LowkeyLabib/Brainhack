@@ -10,6 +10,7 @@
 	import GameHeader from '../ui/GameHeader.svelte';
 	import GameIntro from '../ui/GameIntro.svelte';
 	import GameOver from '../ui/GameOver.svelte';
+	import { readChallenge, type Challenge } from '../challenge.ts';
 	import { levelFor, nextProblem, speedPoints, type Problem } from './generators.ts';
 
 	type Phase = 'intro' | 'play' | 'over';
@@ -29,16 +30,18 @@
 	let rng: Rng = Math.random;
 	let endAt = 0;
 	let clock: ReturnType<typeof setInterval> | undefined;
-	let firstSeed: number | null = null;
+	let challenge = $state<Challenge>();
+	let seed = $state(0);
 
-	const duration = $derived(progress.data.settings.timerMode === 'relaxed' ? 120 : 60);
+	const pace = $derived(challenge?.pace ?? progress.data.settings.timerMode);
+	const duration = $derived(pace === 'relaxed' ? 120 : 60);
 	const level = $derived(levelFor(correct));
 	const mult = $derived(comboMultiplier(streak));
 
 	function start() {
 		games.init();
-		rng = makeRng(firstSeed ?? newSeed());
-		firstSeed = null;
+		seed = challenge?.seed ?? newSeed();
+		rng = makeRng(seed);
 		points = correct = answered = streak = maxStreak = 0;
 		input = '';
 		flash = null;
@@ -123,8 +126,7 @@
 
 	onMount(() => {
 		games.init();
-		const s = Number(new URLSearchParams(location.search).get('seed'));
-		if (Number.isInteger(s) && s > 0) firstSeed = s;
+		challenge = readChallenge(location.search);
 	});
 	onDestroy(() => clearInterval(clock));
 
@@ -141,6 +143,7 @@
 
 {#if phase === 'intro'}
 	<GameIntro
+		target={challenge?.target}
 		icon="bolt"
 		name="Speed Math"
 		blurb="{duration} seconds of mental math. How far can you get?"
@@ -211,6 +214,10 @@
 	</main>
 {:else if phase === 'over'}
 	<GameOver
+		game="speed"
+		{seed}
+		{pace}
+		target={challenge?.target}
 		title="Time!"
 		{points}
 		best={games.data.games.speed.best}

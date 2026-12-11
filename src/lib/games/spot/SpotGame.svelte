@@ -11,6 +11,7 @@
 	import GameHeader from '../ui/GameHeader.svelte';
 	import GameIntro from '../ui/GameIntro.svelte';
 	import GameOver from '../ui/GameOver.svelte';
+	import { readChallenge, type Challenge } from '../challenge.ts';
 
 	const ROUND = 8;
 	const BASE = 25;
@@ -39,11 +40,14 @@
 	const revealed = $derived(picked !== null);
 	const right = $derived(item && picked === item.errorIndex);
 	const rule = $derived(item ? SPOT_RULES[item.rule] : undefined);
-	const timed = $derived(progress.data.settings.timerMode === 'normal');
+	let challenge = $state<Challenge>();
+	let seed = $state(0);
+	const pace = $derived(challenge?.pace ?? progress.data.settings.timerMode);
+	const timed = $derived(pace === 'normal');
 
 	/** 8 sentences, at most 2 per rule, so a round mixes conventions. */
-	function pickRound(): SpotItem[] {
-		const rng = makeRng(newSeed());
+	function pickRound(seed: number): SpotItem[] {
+		const rng = makeRng(seed);
 		const per = new Map<string, number>();
 		const out: SpotItem[] = [];
 		for (const it of shuffle(rng, SPOT_ITEMS)) {
@@ -58,7 +62,8 @@
 
 	function start() {
 		games.init();
-		items = pickRound();
+		seed = challenge?.seed ?? newSeed();
+		items = pickRound(seed);
 		idx = 0;
 		points = correct = streak = maxStreak = fastCount = 0;
 		log = [];
@@ -123,7 +128,10 @@
 		}
 	}
 
-	onMount(() => games.init());
+	onMount(() => {
+		games.init();
+		challenge = readChallenge(location.search);
+	});
 </script>
 
 <svelte:window onkeydown={onKey} />
@@ -137,6 +145,7 @@
 
 {#if phase === 'intro'}
 	<GameIntro
+		target={challenge?.target}
 		icon="target"
 		name="Spot the Error"
 		blurb="Each sentence has exactly one grammar or punctuation slip. Find it."
@@ -216,6 +225,10 @@
 	</main>
 {:else if phase === 'over'}
 	<GameOver
+		game="spot"
+		{seed}
+		{pace}
+		target={challenge?.target}
 		title={correct === items.length ? 'Flawless!' : correct >= items.length * 0.75 ? 'Sharp eyes!' : 'Round done'}
 		{points}
 		best={games.data.games.spot.best}

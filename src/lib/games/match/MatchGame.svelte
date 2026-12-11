@@ -11,6 +11,7 @@
 	import GameHeader from '../ui/GameHeader.svelte';
 	import GameIntro from '../ui/GameIntro.svelte';
 	import GameOver from '../ui/GameOver.svelte';
+	import { readChallenge, type Challenge } from '../challenge.ts';
 
 	const PAIR_POINTS = 10;
 	const CLEAN_BOARD_BONUS = 20;
@@ -45,7 +46,10 @@
 	let clock: ReturnType<typeof setInterval> | undefined;
 	let nextTimer: ReturnType<typeof setTimeout> | undefined;
 
-	const duration = $derived(progress.data.settings.timerMode === 'relaxed' ? 180 : 90);
+	let challenge = $state<Challenge>();
+	let seed = $state(0);
+	const pace = $derived(challenge?.pace ?? progress.data.settings.timerMode);
+	const duration = $derived(pace === 'relaxed' ? 180 : 90);
 
 	function loadBoard() {
 		if (order.length === 0 || boardNo % order.length === 0) order = shuffle(rng, MATCH_BOARDS);
@@ -61,7 +65,8 @@
 
 	function start() {
 		games.init();
-		rng = makeRng(newSeed());
+		seed = challenge?.seed ?? newSeed();
+		rng = makeRng(seed);
 		order = [];
 		boardNo = 0;
 		points = pairs = misses = boards = streak = maxStreak = 0;
@@ -145,7 +150,10 @@
 		e.preventDefault();
 	}
 
-	onMount(() => games.init());
+	onMount(() => {
+		games.init();
+		challenge = readChallenge(location.search);
+	});
 	onDestroy(() => {
 		clearInterval(clock);
 		clearTimeout(nextTimer);
@@ -161,9 +169,10 @@
 
 {#if phase === 'intro'}
 	<GameIntro
+		target={challenge?.target}
 		icon="link"
 		name="Match"
-		blurb="Pair SAT words with their meanings before the clock runs out."
+		blurb="Pair vocabulary words with their meanings before the clock runs out."
 		rules={[
 			'Tap a word, then tap its meaning (or the other way round).',
 			'Each board has 4 pairs. Clear it to get the next one.',
@@ -239,6 +248,10 @@
 	</main>
 {:else if phase === 'over'}
 	<GameOver
+		game="match"
+		{seed}
+		{pace}
+		target={challenge?.target}
 		title="Time!"
 		{points}
 		best={games.data.games.match.best}

@@ -4,7 +4,6 @@
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
 	import Icon, { type IconName } from './Icon.svelte';
-	import { loadAllQuestions } from '#lib/content/load.ts';
 	import type { QuestionItem } from '#lib/content/types.ts';
 	import { isDue } from '#lib/engine/review.ts';
 	import { countDue, filterReported } from '#lib/engine/select.ts';
@@ -27,7 +26,10 @@
 	const due = $derived(hasDue && pool ? countDue(filterReported(pool, progress.data.hidden), progress.data.items, now) : 0);
 	afterNavigate(() => (now = Date.now()));
 	$effect(() => {
-		if (hasDue && !pool) loadAllQuestions().then((items) => (pool = items)).catch(() => undefined);
+		if (hasDue && !pool) {
+			void import('#lib/practice/review-bank.ts').then(({ loadReviewQuestions }) => loadReviewQuestions())
+				.then((items) => (pool = items)).catch(() => undefined);
+		}
 	});
 </script>
 

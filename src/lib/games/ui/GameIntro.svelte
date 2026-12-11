@@ -10,6 +10,7 @@
 		rules,
 		keys,
 		best,
+		target,
 		onStart
 	}: {
 		icon: IconName;
@@ -18,6 +19,7 @@
 		rules: string[];
 		keys: string;
 		best: number;
+		target?: number;
 		onStart: () => void;
 	} = $props();
 
@@ -30,6 +32,7 @@
 		<span class="badge" aria-hidden="true"><Icon name={icon} size={40} stroke={2} /></span>
 		<h2>{name}</h2>
 		<p class="dim">{blurb}</p>
+		{#if target !== undefined}<p><strong>Friend challenge</strong> · Score {target} points to match it.</p>{/if}
 		{#if best > 0}<p class="chip best"><Icon name="trophy" size={15} stroke={2.2} /> Best {best} pts</p>{/if}
 	</div>
 	<ul class="rules">

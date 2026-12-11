@@ -3,6 +3,7 @@
 // Getting a due item right moves it up a box; past box 5 it graduates (box 0, no due date).
 // Missing it at any time sends it back to box 1.
 import { startOfDayPlus } from './dates.ts';
+import type { SavedSchedule } from './fsrs.ts';
 
 export const BOX_DAYS = [1, 3, 7, 14, 30] as const;
 export const MAX_BOX = BOX_DAYS.length;
@@ -19,6 +20,7 @@ export interface ItemState {
 	rev: number;
 	/** A twin (same skill + technique) has been served since the last miss. */
 	twinServed: boolean;
+	schedule?: SavedSchedule;
 }
 
 export function newItemState(rev: number): ItemState {

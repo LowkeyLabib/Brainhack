@@ -7,10 +7,11 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import Round, { type MixedRound } from '#lib/components/Round.svelte';
 	import TopBar from '#lib/components/TopBar.svelte';
-	import { findWorld, loadAllQuestions, skillName } from '#lib/content/load.ts';
+	import { findWorld, skillName } from '#lib/content/load.ts';
+	import { loadReviewQuestions } from '#lib/practice/review-bank.ts';
 	import type { QuestionItem, WorldInfo } from '#lib/content/types.ts';
 	import { relativeDay } from '#lib/engine/dates.ts';
-	import { BOX_DAYS } from '#lib/engine/review.ts';
+	import { MAX_BOX } from '#lib/engine/review.ts';
 	import { dueReviewItems, filterReported, pickReview } from '#lib/engine/select.ts';
 	import { games } from '#lib/games/store.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
@@ -26,7 +27,7 @@
 	onMount(() => {
 		progress.init();
 		games.init();
-		loadAllQuestions()
+		loadReviewQuestions()
 			.then((p) => (pool = p))
 			.catch(() => (failed = true));
 	});
@@ -69,7 +70,7 @@
 		}
 		return [...counts.values()];
 	});
-	const boxes = $derived(BOX_DAYS.map((days, i) => ({ box: i + 1, days, count: inReview.filter((it) => current(it)!.box === i + 1).length })));
+	const boxes = $derived(Array.from({ length: MAX_BOX }, (_, i) => ({ box: i + 1, count: inReview.filter((it) => current(it)!.box === i + 1).length })));
 
 	let twinOf = new Map<string, string>();
 	function startReview(boss?: WorldInfo) {
@@ -117,7 +118,7 @@
 		<header>
 			<p class="eyebrow">Spaced review</p>
 			<h1>Review queue</h1>
-			<p class="dim lede">Missed questions come back after 1, 3, 7, 14 and 30 days. Get one right when it's due and it moves up a box.</p>
+			<p class="dim lede">Review dates adapt to your answers. A correct answer when a question is due usually gives you more time before it comes back.</p>
 		</header>
 		{#if pendingBoss}
 			<section class="card pad" aria-labelledby="boss-review-title">
@@ -173,7 +174,6 @@
 						<li class:filled={b.count > 0}>
 							<span class="b-count">{b.count}</span>
 							<span class="b-label">Box {b.box}</span>
-							<span class="b-days dim">{b.days}d</span>
 						</li>
 					{/each}
 				</ol>
@@ -328,9 +328,6 @@
 	.b-label {
 		font-size: 0.75rem;
 		font-weight: 800;
-	}
-	.b-days {
-		font-size: 0.72rem;
 	}
 	.small {
 		font-size: 0.88rem;

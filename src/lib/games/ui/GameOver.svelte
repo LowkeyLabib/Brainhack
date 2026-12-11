@@ -5,7 +5,9 @@
 	import { Tween, prefersReducedMotion } from 'svelte/motion';
 	import { cubicOut } from 'svelte/easing';
 	import Icon from '#lib/components/Icon.svelte';
-	import { progress } from '#lib/state/progress.svelte.ts';
+	import { progress, type TimerMode } from '#lib/state/progress.svelte.ts';
+	import type { GameId } from '../store.svelte.ts';
+	import { challengeLink } from '../challenge.ts';
 
 	let {
 		title,
@@ -14,6 +16,10 @@
 		newBest,
 		xp,
 		stats,
+		game,
+		seed,
+		pace,
+		target,
 		onReplay
 	}: {
 		title: string;
@@ -22,10 +28,26 @@
 		newBest: boolean;
 		xp: number;
 		stats: { label: string; value: string }[];
+		game: GameId;
+		seed: number;
+		pace: TimerMode;
+		target?: number;
 		onReplay: () => void;
 	} = $props();
 
 	let heading = $state<HTMLElement>();
+	let shareLink = $state('');
+	let copied = $state(false);
+
+	async function copyChallenge() {
+		shareLink = challengeLink(resolve(`/games/${game}`), location.href, seed, pace, points);
+		try {
+			await navigator.clipboard.writeText(shareLink);
+			copied = true;
+		} catch {
+			copied = false;
+		}
+	}
 	const shown = new Tween(0, { duration: 900, easing: cubicOut });
 	onMount(() => {
 		const reduce = prefersReducedMotion.current || progress.data.settings.reducedMotion;
@@ -43,6 +65,7 @@
 			{#if newBest}Your best score yet.{:else}Best: {best} pts{/if}
 		</p>
 		{#if xp > 0}<p class="xp">+{xp} XP</p>{/if}
+		{#if target !== undefined}<p>{points >= target ? 'Challenge matched!' : `Challenge score: ${target} pts`}</p>{/if}
 	</div>
 
 	<dl class="stats">
@@ -53,8 +76,12 @@
 
 	<div class="actions">
 		<button class="btn btn-primary btn-block" onclick={onReplay}><Icon name="refresh" size={18} /> Play again</button>
+		<button class="btn btn-ghost btn-block" onclick={copyChallenge}><Icon name="link" size={18} /> Copy challenge link</button>
 		<a class="btn btn-ghost btn-block" href={resolve('/games')}>All games</a>
 	</div>
+	{#if copied}<p class="dim" role="status">Challenge link copied.</p>{:else if shareLink}
+		<label>Challenge link <input class="card" type="url" readonly value={shareLink} onfocus={(e) => e.currentTarget.select()} /></label>
+	{/if}
 </section>
 
 <style>

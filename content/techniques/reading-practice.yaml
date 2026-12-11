@@ -1,0 +1,17 @@
+- id: compare-reported-values
+  name: Compare reported values
+  oneLiner: Read both values in the same units before choosing the conclusion.
+  whenToUse: A passage compares observations across two groups.
+  example: The text gives 18 for one group and 11 for the other. Only the first recorded the larger number.
+
+- id: use-context-clues
+  name: Use context clues
+  oneLiner: Substitute a possible meaning and reread the detail that follows.
+  whenToUse: A question asks what a word means in a particular passage.
+  example: A concise memo takes just a few lines, so concise means brief and clear here.
+
+- id: name-the-link
+  name: Name the link
+  oneLiner: Work out whether the second sentence adds, contrasts, explains, or illustrates the first.
+  whenToUse: Two statements are joined by a missing transition.
+  example: Heavy rain was forecast, but the crowd stayed. The ideas contrast, so Nevertheless fits.

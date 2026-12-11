@@ -6,7 +6,8 @@ import type { QuestionItem } from '#lib/content/types.ts';
 import { dayKey } from '#lib/engine/dates.ts';
 import { levelFromXp } from '#lib/engine/levels.ts';
 import { newSkill, updateSkill, type SkillState } from '#lib/engine/rating.ts';
-import { isInReview, recordReview, serveTwin, type ItemState } from '#lib/engine/review.ts';
+import { isInReview, serveTwin, type ItemState } from '#lib/engine/review.ts';
+import { recordScheduledReview } from '#lib/engine/fsrs.ts';
 import { DAILY_GOALS, meetGoal, newStreak, settleStreak, type DailyGoal, type StreakState } from '#lib/engine/streak.ts';
 
 // The key keeps its original name; the format version lives inside the saved object.
@@ -342,7 +343,7 @@ class ProgressStore {
 	recordAnswer(item: QuestionItem, correct: boolean, now = Date.now()) {
 		const key = `${item.exam}/${item.skill}`;
 		this.data.skills[key] = updateSkill(this.data.skills[key] ?? newSkill(), item.difficulty, correct, now);
-		this.data.items[item.id] = recordReview(this.data.items[item.id], item.rev, correct, now);
+		this.data.items[item.id] = recordScheduledReview(this.data.items[item.id], item.rev, correct, now);
 		this.data.lastPlayed = { world: item.world, skill: item.skill };
 		this.save();
 	}
