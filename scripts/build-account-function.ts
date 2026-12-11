@@ -12,11 +12,10 @@ if (process.env.VERCEL === '1' && existsSync(resolve(output, 'config.json'))) {
 		external: /^node:/
 	});
 	try {
-		await bundle.write({ file: resolve(target, 'handler.cjs'), format: 'cjs', inlineDynamicImports: true });
+		await bundle.write({ file: resolve(target, 'index.cjs'), format: 'cjs', exports: 'default', codeSplitting: false });
 	} finally {
 		await bundle.close();
 	}
-	writeFileSync(resolve(target, 'index.cjs'), "module.exports = require('./handler.cjs').default;\n");
 	writeFileSync(resolve(target, '.vc-config.json'), JSON.stringify({
 		runtime: 'nodejs24.x',
 		handler: 'index.cjs',
