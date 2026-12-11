@@ -86,6 +86,12 @@ Each run writes `pipeline/reports/<time>-<skill>.md` and a `.json` log. They rec
 - token usage,
 - cost, using the prices the endpoint lists for each model.
 
+## Cloud accounts
+
+The site works as a guest with local browser progress. Account creation takes a username and a password of at least six characters. Signed-in browsers save locally and sync XP, streaks, review, and game scores to Postgres when online.
+
+Connect the Neon database to the Vercel project and set `DATABASE_URL` in the server environment. Run `npm run accounts:migrate` once against that database before deploying the account feature. The Vercel build packages the account endpoint alongside the static site. The database connection stays server-side.
+
 ## Deploy
 
 On Cloudflare Pages, use build command `npm run build` and output directory `build`.

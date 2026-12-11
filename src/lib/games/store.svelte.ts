@@ -1,6 +1,7 @@
 // Mini-game best scores and boss trophies. Kept under their own localStorage key so the
 // main progress format (bh:v1) stays untouched. XP still goes through progress.addXp.
 import { browser } from '$app/env';
+import { announceProgressSave } from '#lib/state/progress-events.ts';
 
 export const GAMES_KEY = 'bh:games:v1';
 
@@ -90,6 +91,7 @@ class GamesStore {
 		} catch {
 			// Storage blocked: scores just won't be remembered.
 		}
+		announceProgressSave();
 	}
 
 	/** Record a finished run. Returns true when it beats the previous best. */

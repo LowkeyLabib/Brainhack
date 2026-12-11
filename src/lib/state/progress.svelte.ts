@@ -2,6 +2,7 @@
 // Every read/write is wrapped: storage can be missing (private mode, blocked site data)
 // and the app must still work, just without remembering anything.
 import { browser } from '$app/env';
+import { announceProgressSave } from './progress-events.ts';
 import type { QuestionItem } from '#lib/content/types.ts';
 import { dayKey } from '#lib/engine/dates.ts';
 import { levelFromXp } from '#lib/engine/levels.ts';
@@ -266,6 +267,7 @@ class ProgressStore {
 		} catch {
 			this.storageOk = false;
 		}
+		announceProgressSave();
 	}
 
 	get level() {

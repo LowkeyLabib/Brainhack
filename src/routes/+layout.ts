@@ -12,7 +12,7 @@ export const load: LayoutLoad = ({ url }) => {
 	if (!browser) return;
 	progress.init();
 	const start = resolve('/start');
-	if (progress.needsOnboarding && url.pathname !== start) {
+	if (progress.needsOnboarding && url.pathname !== start && url.pathname !== resolve('/account')) {
 		const next = url.pathname + url.search;
 		redirect(307, next === resolve('/') ? start : `${start}?next=${encodeURIComponent(next)}`);
 	}

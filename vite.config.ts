@@ -13,6 +13,6 @@ export default defineConfig({
 		})
 	],
 	test: {
-		include: ['src/**/*.test.ts', 'scripts/**/*.test.ts', 'pipeline/**/*.test.ts']
+		include: ['src/**/*.test.ts', 'scripts/**/*.test.ts', 'pipeline/**/*.test.ts', 'server/**/*.test.ts']
 	}
 });

@@ -8,6 +8,21 @@
 
 	let { children } = $props();
 
+	onMount(() => {
+		let disconnect: (() => void) | undefined;
+		let stopped = false;
+		const timer = setTimeout(() => {
+			void import('#lib/state/cloud.svelte.ts').then(({ cloud }) => {
+				if (!stopped) disconnect = cloud.connect();
+			});
+		}, 3500);
+		return () => {
+			stopped = true;
+			clearTimeout(timer);
+			disconnect?.();
+		};
+	});
+
 	// A new service worker (a new deploy) waits until the next navigation, then the page
 	// reloads into the new version, so a round in progress is never interrupted.
 	let waitingWorker: ServiceWorker | null = null;
