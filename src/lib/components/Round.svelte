@@ -1,19 +1,47 @@
+<script lang="ts" module>
+	import type { QuestionItem as Q } from '#lib/content/types.ts';
+	/**
+	 * A round across several skills (review queue, Daily Brainhack). Optional: without it the
+	 * round plays one skill from `pool`, as before.
+	 */
+	export interface MixedRound {
+		title: string;
+		exitHref: string;
+		exitLabel: string;
+		/** The round's questions, called at the start of each round. */
+		pick: () => Q[];
+		/** After each answer is recorded. */
+		onAnswer?: (item: Q, correct: boolean) => void;
+		/** At the end; returns extra bonus XP to add (e.g. the once-a-day bonus). */
+		onFinish?: (correct: number, total: number) => number;
+		/** Shown on the results screen when onFinish paid a bonus. */
+		bonusNote?: string;
+		/** Offer "Next round" on the results screen. */
+		replay?: boolean;
+	}
+</script>
+
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { onDestroy, onMount, tick } from 'svelte';
 	import Results, { type RoundLog } from './Results.svelte';
 	import ShortcutCard from './ShortcutCard.svelte';
 	import Icon from './Icon.svelte';
-	import { catalog } from '#lib/content/load.ts';
+	import { catalog, skillName } from '#lib/content/load.ts';
 	import type { ChoiceId, QuestionItem, SkillInfo, WorldInfo } from '#lib/content/types.ts';
 	import { isGridCorrect } from '#lib/engine/answer.ts';
 	import { levelFromXp } from '#lib/engine/levels.ts';
 	import { tier, type Tier } from '#lib/engine/rating.ts';
 	import { answerXp, comboMultiplier, roundBonus, XP, type AnswerXp } from '#lib/engine/scoring.ts';
-	import { pickRound } from '#lib/engine/select.ts';
+	import { filterReported, pickRound } from '#lib/engine/select.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 
-	let { world, skill, pool }: { world: WorldInfo; skill: SkillInfo; pool: QuestionItem[] } = $props();
+	let {
+		world,
+		skill,
+		pool = [],
+		mixed
+	}: { world?: WorldInfo; skill?: SkillInfo; pool?: QuestionItem[]; mixed?: MixedRound } = $props();
 
 	const ROUND_SIZE = 8;
 	const GOT_IT_DELAY_MS = 3000;
@@ -38,6 +66,8 @@
 	let levelBefore = $state(1);
 	let tierBefore = $state<Tier>('none');
 	let tierAfter = $state<Tier>('none');
+	let reported = $state<string | null>(null);
+	let extraBonus = $state(0);
 
 	let shownAt = 0;
 	let elapsed = $state(0);
@@ -62,16 +92,22 @@
 
 	function startRound() {
 		progress.init();
-		const st = progress.skill(world.exam, skill.id);
 		levelBefore = progress.level;
-		tierBefore = tier(st);
-		items = pickRound(pool, st?.rating ?? 1000, progress.data.items, ROUND_SIZE, Date.now());
+		if (mixed) {
+			tierBefore = 'none';
+			items = mixed.pick();
+		} else {
+			const st = progress.skill(world!.exam, skill!.id);
+			tierBefore = tier(st);
+			items = pickRound(filterReported(pool, progress.data.hidden), st?.rating ?? 1000, progress.data.items, ROUND_SIZE, Date.now());
+		}
 		idx = 0;
 		streak = 0;
 		maxCombo = 0;
 		log = [];
 		newCards = [];
 		bonus = 0;
+		extraBonus = 0;
 		showQuestion();
 	}
 
@@ -105,6 +141,7 @@
 			isReview
 		});
 		progress.recordAnswer(item, correct);
+		mixed?.onAnswer?.(item, correct);
 		progress.addXp(xp.total);
 		log.push({ id: item.id, correct, xp: xp.total, timeMs });
 		lastCorrect = correct;
@@ -142,15 +179,32 @@
 
 	function finish() {
 		const correct = log.filter((l) => l.correct).length;
-		bonus = roundBonus(correct, log.length);
+		extraBonus = log.length ? (mixed?.onFinish?.(correct, log.length) ?? 0) : 0;
+		bonus = roundBonus(correct, log.length) + extraBonus;
 		progress.addXp(bonus);
-		tierAfter = tier(progress.skill(world.exam, skill.id));
+		tierAfter = mixed ? 'none' : tier(progress.skill(world!.exam, skill!.id));
 		phase = 'done';
 		announce = `Round complete. ${correct} of ${log.length} correct.`;
 		tick().then(() => {
 			window.scrollTo({ top: 0 });
 			resultsEl?.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
 		});
+	}
+
+	/** Report: hide the question from this player for good; skip it if it hasn't been answered. */
+	function report() {
+		if (!item) return;
+		progress.hideItem(item.id);
+		if (phase === 'question') {
+			reported = null;
+			items.splice(idx, 1);
+			if (idx >= items.length) return finish();
+			showQuestion();
+			announce = 'Reported and skipped. You won’t see that question again.';
+		} else {
+			reported = item.id;
+			tick().then(() => feedbackBtn?.focus());
+		}
 	}
 
 	function onKey(e: KeyboardEvent) {
@@ -193,8 +247,11 @@
 {#if phase === 'done'}
 	<div class="wrap done" bind:this={resultsEl}>
 		<Results
-			{world}
-			{skill}
+			title={mixed ? mixed.title : skill!.name}
+			backHref={mixed ? mixed.exitHref : resolve('/world/[world]', { world: world!.id })}
+			backLabel={mixed ? mixed.exitLabel : `Back to ${world!.name}`}
+			bonusNote={extraBonus > 0 ? mixed?.bonusNote : undefined}
+			starsFromAccuracy={!!mixed}
 			{log}
 			{bonus}
 			{maxCombo}
@@ -203,12 +260,12 @@
 			{tierBefore}
 			{tierAfter}
 			{newCards}
-			onReplay={startRound}
+			onReplay={!mixed || mixed.replay ? startRound : undefined}
 		/>
 	</div>
 {:else}
 	<header class="round-head wrap">
-		<a class="exit" href={resolve('/world/[world]', { world: world.id })} aria-label="Leave round">
+		<a class="exit" href={mixed ? mixed.exitHref : resolve('/world/[world]', { world: world!.id })} aria-label="Leave round">
 			<Icon name="x" size={20} />
 		</a>
 		<div class="segments" aria-label="Question {idx + 1} of {items.length}">
@@ -231,7 +288,7 @@
 				<div class="q-in">
 					<div class="q-top">
 						<p class="skill-label">
-							<span>{skill.name}</span>
+							<span>{mixed ? skillName(item.world, item.skill) : skill!.name}</span>
 							<span class="pips" aria-label="Difficulty {item.difficulty} of 5">
 								{#each [1, 2, 3, 4, 5] as d (d)}<i class:on={d <= item.difficulty}></i>{/each}
 							</span>
@@ -336,6 +393,13 @@
 					<button class="btn btn-primary btn-block" disabled={!canCheck} onclick={check}>Check</button>
 				</div>
 			{/if}
+			<div class="report-row">
+				{#if reported === item.id}
+					<p class="reported" role="status"><Icon name="check" size={15} stroke={3} /> Reported. You won’t see this question again.</p>
+				{:else}
+					<button class="report" onclick={report}><Icon name="flag" size={14} /> Report question</button>
+				{/if}
+			</div>
 		</main>
 	{:else}
 		<main class="wrap q"><p class="dim">Loading questions…</p></main>
@@ -391,7 +455,7 @@
 		animation: bh-pop 0.35s ease;
 	}
 	.segments .bad {
-		background: var(--bad);
+		background: repeating-linear-gradient(-45deg, var(--bad) 0 4px, color-mix(in srgb, var(--bad) 45%, transparent) 4px 7px);
 		animation: bh-pop 0.35s ease;
 	}
 	.combo {
@@ -560,7 +624,7 @@
 	}
 	.choice.correct .letter {
 		background: var(--good);
-		color: #06261a;
+		color: var(--on-good);
 	}
 	.choice.correct .mark {
 		color: var(--good);
@@ -573,7 +637,7 @@
 	}
 	.choice.wrong .letter {
 		background: var(--bad);
-		color: #fff;
+		color: var(--on-bad);
 	}
 	.choice.wrong .mark {
 		color: var(--bad);
@@ -653,11 +717,11 @@
 	}
 	.good .burst {
 		background: var(--good);
-		color: #06261a;
+		color: var(--on-good);
 	}
 	.bad .burst {
 		background: var(--bad);
-		color: #fff;
+		color: var(--on-bad);
 	}
 	.big {
 		flex: 1;
@@ -714,6 +778,32 @@
 	.got-it.waiting {
 		background: color-mix(in srgb, var(--accent) 35%, var(--surface-2));
 		cursor: wait;
+	}
+	.report-row {
+		display: flex;
+		justify-content: center;
+	}
+	.report,
+	.reported {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		min-height: 40px;
+		margin: 0;
+		padding: 0 10px;
+		font-size: 0.85rem;
+		font-weight: 600;
+		color: var(--text-dim);
+	}
+	.report {
+		background: none;
+		border: 0;
+		border-radius: 10px;
+		cursor: pointer;
+	}
+	.report:hover {
+		color: var(--text);
+		text-decoration: underline;
 	}
 	.done {
 		padding-top: 24px;

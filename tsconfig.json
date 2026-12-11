@@ -6,5 +6,5 @@
 		"noUncheckedIndexedAccess": true
 	},
 	"include": ["src", "test", "scripts", "pipeline", "*"],
-	"exclude": ["src/service-worker"]
+	"exclude": ["src/service-worker.ts"]
 }

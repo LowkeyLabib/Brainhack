@@ -8,19 +8,21 @@
 </script>
 
 <script lang="ts">
-	import { resolve } from '$app/paths';
 	import Stars from './Stars.svelte';
 	import Icon from './Icon.svelte';
 	import { onMount } from 'svelte';
 	import { Tween, prefersReducedMotion } from 'svelte/motion';
 	import { cubicOut } from 'svelte/easing';
 	import { catalog } from '#lib/content/load.ts';
-	import type { SkillInfo, WorldInfo } from '#lib/content/types.ts';
 	import { stars, TIER_LABEL, type Tier } from '#lib/engine/rating.ts';
+	import { progress } from '#lib/state/progress.svelte.ts';
 
 	let {
-		world,
-		skill,
+		title,
+		backHref,
+		backLabel,
+		bonusNote,
+		starsFromAccuracy = false,
 		log,
 		bonus,
 		maxCombo,
@@ -31,8 +33,14 @@
 		newCards,
 		onReplay
 	}: {
-		world: WorldInfo;
-		skill: SkillInfo;
+		/** Skill or round name, shown under the headline. */
+		title: string;
+		backHref: string;
+		backLabel: string;
+		/** Extra line when a one-off bonus (e.g. Daily Brainhack) was paid. */
+		bonusNote?: string;
+		/** Mixed rounds have no single skill tier, so stars come from accuracy instead. */
+		starsFromAccuracy?: boolean;
 		log: RoundLog[];
 		bonus: number;
 		maxCombo: number;
@@ -41,7 +49,7 @@
 		tierBefore: Tier;
 		tierAfter: Tier;
 		newCards: string[];
-		onReplay: () => void;
+		onReplay?: () => void;
 	} = $props();
 
 	const correct = $derived(log.filter((l) => l.correct).length);
@@ -52,12 +60,19 @@
 		correct === log.length ? 'Perfect round!' : correct / log.length >= 0.75 ? 'Round clear!' : 'Round done'
 	);
 
+	const heroStars = $derived.by((): 0 | 1 | 2 | 3 => {
+		if (!starsFromAccuracy) return stars(tierAfter);
+		const acc = correct / Math.max(1, log.length);
+		return acc === 1 ? 3 : acc >= 0.75 ? 2 : acc >= 0.5 ? 1 : 0;
+	});
+
 	const celebrate = $derived(correct / Math.max(1, log.length) >= 0.75);
 
 	// XP counts up once the screen appears.
 	const shown = new Tween(0, { duration: 900, easing: cubicOut });
 	onMount(() => {
-		shown.set(xp, { duration: prefersReducedMotion.current ? 0 : 900, delay: prefersReducedMotion.current ? 0 : 350 });
+		const still = prefersReducedMotion.current || progress.data.settings.reducedMotion;
+		shown.set(xp, { duration: still ? 0 : 900, delay: still ? 0 : 350 });
 	});
 
 	const CONFETTI = Array.from({ length: 26 }, (_, k) => ({
@@ -85,9 +100,9 @@
 				{/each}
 			</div>
 		{/if}
-		<Stars count={stars(tierAfter)} size={52} pop />
+		<Stars count={heroStars} size={52} pop />
 		<h1 id="results-title" tabindex="-1">{headline}</h1>
-		<p class="sub">{skill.name} · {correct} of {log.length} correct</p>
+		<p class="sub">{title} · {correct} of {log.length} correct</p>
 		<p class="xp" aria-label="{xp} XP earned">+{Math.round(shown.current)} <span>XP</span></p>
 		{#if levelAfter > levelBefore || tierAfter !== tierBefore}
 			<div class="badges">
@@ -107,6 +122,13 @@
 		<div class="stat"><dt>Avg time</dt><dd>{avgSec}s</dd></div>
 		<div class="stat"><dt>Round bonus</dt><dd>+{bonus}</dd></div>
 	</dl>
+
+	{#if bonusNote}
+		<div class="note">
+			<span class="note-icon" aria-hidden="true"><Icon name="bolt" size={20} /></span>
+			<span><strong>{bonusNote}</strong></span>
+		</div>
+	{/if}
 
 	{#if newCards.length}
 		<div class="note card-note">
@@ -128,8 +150,10 @@
 	{/if}
 
 	<div class="actions">
-		<button class="btn btn-primary btn-block" onclick={onReplay}>Next round <Icon name="arrow" size={18} /></button>
-		<a class="btn btn-ghost btn-block" href={resolve('/world/[world]', { world: world.id })}>Back to {world.name}</a>
+		{#if onReplay}
+			<button class="btn btn-primary btn-block" onclick={onReplay}>Next round <Icon name="arrow" size={18} /></button>
+		{/if}
+		<a class="btn {onReplay ? 'btn-ghost' : 'btn-primary'} btn-block" href={backHref}>{backLabel}</a>
 	</div>
 </section>
 

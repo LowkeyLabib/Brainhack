@@ -1,11 +1,14 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import TopBar from '#lib/components/TopBar.svelte';
+	import BottomNav from '#lib/components/BottomNav.svelte';
+	import DailyCard from '#lib/components/DailyCard.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import Stars from '#lib/components/Stars.svelte';
 	import { catalog, findWorld } from '#lib/content/load.ts';
 	import { stars, tier } from '#lib/engine/rating.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
+	import GamesEntry from '#lib/games/GamesEntry.svelte'; // M4: games entry block
 
 	const exam = catalog.exams[0]!;
 
@@ -60,6 +63,8 @@
 <TopBar />
 
 <main class="wrap home">
+	<DailyCard />
+
 	<section class="card goal" aria-label="Daily goal">
 		<div class="goal-row">
 			<strong>Daily goal</strong>
@@ -98,6 +103,8 @@
 		</a>
 	{/if}
 
+	<GamesEntry />
+
 	{#each sections as section (section.name)}
 		<div class="section-head">
 			<h2>{exam.name} {section.name}</h2>
@@ -135,11 +142,13 @@
 	</footer>
 </main>
 
+<BottomNav />
+
 <style>
 	.home {
 		display: grid;
 		gap: 16px;
-		padding-bottom: 48px;
+		padding-bottom: 24px;
 	}
 	.goal {
 		padding: 14px 16px;

@@ -37,7 +37,9 @@
 	--good: #3ddc97;
 	--good-edge: #1fa877;
 	--good-bg: #10291f;
+	--on-good: #06261a;
 	--bad: #ff5c7a;
+	--on-bad: #2a0611;
 	--bad-bg: #2a1730;
 	--warn: #ffb547;
 	--warn-bg: #33240c;
@@ -69,12 +71,14 @@
 	--primary: #5b3df5;
 	--primary-strong: #4a2ce8;
 	--primary-edge: #3a1fb8;
-	--primary-soft: #8f72ff;
+	--primary-soft: #6446f0;
 	--accent-ink: #4d6a00;
 	--good: #0e7f53;
 	--good-edge: #0a5f3e;
 	--good-bg: #e1f7ec;
+	--on-good: #ffffff;
 	--bad: #d0204a;
+	--on-bad: #ffffff;
 	--bad-bg: #fde8ee;
 	--warn: #a24a06;
 	--warn-bg: #fff1d6;
@@ -97,12 +101,14 @@
 		--primary: #5b3df5;
 		--primary-strong: #4a2ce8;
 		--primary-edge: #3a1fb8;
-		--primary-soft: #8f72ff;
+		--primary-soft: #6446f0;
 		--accent-ink: #4d6a00;
 		--good: #0e7f53;
 		--good-edge: #0a5f3e;
 		--good-bg: #e1f7ec;
+		--on-good: #ffffff;
 		--bad: #d0204a;
+		--on-bad: #ffffff;
 		--bad-bg: #fde8ee;
 		--warn: #a24a06;
 		--warn-bg: #fff1d6;
@@ -226,7 +232,7 @@ button {
 .btn-good {
 	--edge: var(--good-edge);
 	background: var(--good);
-	color: #06261a;
+	color: var(--on-good);
 }
 .btn-ghost {
 	--edge: var(--border);
@@ -371,4 +377,13 @@ button {
 		animation-iteration-count: 1 !important;
 		transition-duration: 0.01ms !important;
 	}
+}
+/* Settings → Reduce motion forces the same, whatever the device says. */
+:root[data-motion='reduce'] *,
+:root[data-motion='reduce'] *::before,
+:root[data-motion='reduce'] *::after {
+	animation-duration: 0.01ms !important;
+	animation-iteration-count: 1 !important;
+	transition-duration: 0.01ms !important;
+	scroll-behavior: auto !important;
 }

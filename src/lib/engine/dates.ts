@@ -24,3 +24,11 @@ export function startOfDayPlus(t: number, days: number): number {
 	d.setDate(d.getDate() + days);
 	return d.getTime();
 }
+
+/** "today", "tomorrow" or "in N days" for a time relative to `now`, by calendar day. */
+export function relativeDay(t: number, now: number): string {
+	const d = daysBetween(dayKey(now), dayKey(t));
+	if (d <= 0) return 'today';
+	if (d === 1) return 'tomorrow';
+	return `in ${d} days`;
+}
