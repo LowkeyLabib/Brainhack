@@ -1,13 +1,15 @@
 // Automatic checks for the hand-written mini-game content.
 import { describe, expect, it } from 'vitest';
-import { MATCH_BOARDS } from './match.ts';
+import { LEGACY_MATCH_BOARDS, MATCH_BOARDS } from './match.ts';
 import { SPOT_ITEMS, SPOT_RULES } from './spot.ts';
 
 const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, ' ');
 
 describe('match boards', () => {
-	it('has at least 20 boards with unique ids', () => {
-		expect(MATCH_BOARDS.length).toBeGreaterThanOrEqual(20);
+	it('has 60 boards with unique ids and keeps the original challenge pool intact', () => {
+		expect(MATCH_BOARDS).toHaveLength(60);
+		expect(LEGACY_MATCH_BOARDS).toHaveLength(30);
+		expect(MATCH_BOARDS.slice(0, 30)).toEqual(LEGACY_MATCH_BOARDS);
 		expect(new Set(MATCH_BOARDS.map((b) => b.id)).size).toBe(MATCH_BOARDS.length);
 	});
 

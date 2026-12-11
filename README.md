@@ -39,7 +39,7 @@ npm run preview   # serve ./build on http://localhost:4173
 
 ### Offline question pipeline
 
-Run `npm run pipeline:all` to generate and validate a bank of at least 20 questions for each SAT skill. The content build runs the same process automatically for development and releases. Generation uses local templates and costs $0 in API tokens.
+Run `npm run pipeline:all` to generate and validate a bank of at least 20 questions for each SAT skill, plus one challenge question per Math skill. The content build runs the same process automatically for development and releases. Generation uses local templates and costs $0 in API tokens.
 
 ```sh
 npm run pipeline:all
@@ -58,6 +58,6 @@ The weekly league counts each correctly answered question once per player per we
 
 ## Deploy
 
-On Cloudflare Pages, use build command `npm run build` and output directory `build`.
+Vercel builds the site and the account function with `npm run build`. The project deploys from `main` and uses the sensitive Production `DATABASE_URL` set by the Neon integration. See [AGENTS.md](AGENTS.md) for the release workflow.
 
 SAT is a trademark of College Board, which is not affiliated with Brainhack.

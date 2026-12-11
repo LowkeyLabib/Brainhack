@@ -20,6 +20,7 @@
 		seed,
 		pace,
 		target,
+		bank,
 		onReplay
 	}: {
 		title: string;
@@ -32,6 +33,7 @@
 		seed: number;
 		pace: TimerMode;
 		target?: number;
+		bank?: 2;
 		onReplay: () => void;
 	} = $props();
 
@@ -40,7 +42,7 @@
 	let copied = $state(false);
 
 	async function copyChallenge() {
-		shareLink = challengeLink(resolve(`/games/${game}`), location.href, seed, pace, points);
+		shareLink = challengeLink(resolve(`/games/${game}`), location.href, seed, pace, points, bank);
 		try {
 			await navigator.clipboard.writeText(shareLink);
 			copied = true;

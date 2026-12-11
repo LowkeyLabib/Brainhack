@@ -2,7 +2,7 @@
 
 A free, game-like exam prep website. Short timed rounds grouped into worlds, a Shortcut card on every miss, spaced repetition for weak spots, and a game layer (XP, streaks, levels, combos, bosses, skill map). It keeps examveda-level depth but plays like a game.
 
-**Status:** in development. Everything runs on its own: no step anywhere waits for a person to review, approve or edit content.
+**Status:** v2 is live on Vercel with Neon. [AGENTS.md](AGENTS.md) tracks the deployed features and remaining work. The original v1 design below records the planned experience. The live project uses a local, zero-token content pipeline and publishes through automatic validation.
 
 ## Constraints
 

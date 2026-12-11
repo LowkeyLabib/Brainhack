@@ -35,6 +35,12 @@ describe('v2 practice', () => {
 		expect(readChallenge('?seed=1&pace=unknown&target=-10')).toEqual({ seed: 1 });
 	});
 
+	it('marks expanded Match challenge links while keeping the original links compatible', () => {
+		const url = new URL(challengeLink('/games/match', 'https://brainhack.test', 10, 'normal', 50, 2));
+		expect(readChallenge(url.search)).toEqual({ seed: 10, pace: 'normal', target: 50, bank: 2 });
+		expect(readChallenge('?seed=10&pace=normal&target=50')).toEqual({ seed: 10, pace: 'normal', target: 50 });
+	});
+
 	it('schedules reviews from new misses while keeping saved items compatible', () => {
 		const now = new Date(2026, 10, 1, 12).getTime();
 		const miss = recordScheduledReview(undefined, 1, false, now);

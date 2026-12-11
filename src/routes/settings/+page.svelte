@@ -211,8 +211,8 @@
 	<section class="card group">
 		<h2>Your progress</h2>
 		<p class="dim small">
-			Saved in this browser only. Clearing site data or using a private window starts you from scratch, so download a
-			backup now and then. A backup also moves your progress to another device.
+			Guest progress is saved in this browser. <a href={resolve('/account')}>Sign in</a> to sync across devices,
+			or download a backup you can import later.
 		</p>
 		<div class="row">
 			<button class="btn btn-primary" onclick={exportProgress}><Icon name="download" size={18} /> Download backup</button>

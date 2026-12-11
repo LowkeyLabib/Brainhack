@@ -14,10 +14,14 @@ describe('offline question generation', () => {
 		const result = compileContent({ taxonomies, ...generated });
 		expect(result.errors).toEqual([]);
 		expect(result.warnings).toEqual([]);
-		const skills = result.catalog.exams[0]!.worlds.flatMap(world => world.skills);
-		expect(skills).toHaveLength(29);
-		expect(skills.every(skill => skill.itemCount === questionsPerSkill)).toBe(true);
-		expect(result.worlds.flatMap(world => world.items).every(item => item.verified === 'template')).toBe(true);
+		const worlds = result.catalog.exams[0]!.worlds;
+		expect(worlds.flatMap(world => world.skills)).toHaveLength(29);
+		for (const world of worlds) {
+			expect(world.skills.every(skill => skill.itemCount === questionsPerSkill + Number(world.section === 'math'))).toBe(true);
+		}
+		const items = result.worlds.flatMap(world => world.items);
+		expect(items.every(item => item.verified === 'template')).toBe(true);
+		expect(items.filter(item => item.id.startsWith('sat-challenge-') && item.difficulty === 4)).toHaveLength(20);
 	});
 
 	it('counts original authored items toward the target and skips matching stems', () => {

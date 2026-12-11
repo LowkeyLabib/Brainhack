@@ -4,6 +4,7 @@ export interface Challenge {
 	seed: number;
 	pace?: TimerMode;
 	target?: number;
+	bank?: 2;
 }
 
 export function readChallenge(search: string): Challenge | undefined {
@@ -15,12 +16,14 @@ export function readChallenge(search: string): Challenge | undefined {
 	return {
 		seed: Number(seed),
 		pace: pace === 'normal' || pace === 'relaxed' ? pace : undefined,
-		target: target && /^\d{1,7}$/.test(target) ? Number(target) : undefined
+		target: target && /^\d{1,7}$/.test(target) ? Number(target) : undefined,
+		...(params.get('bank') === '2' ? { bank: 2 as const } : {})
 	};
 }
 
-export function challengeLink(path: string, base: string, seed: number, pace: TimerMode, score: number): string {
+export function challengeLink(path: string, base: string, seed: number, pace: TimerMode, score: number, bank?: 2): string {
 	const link = new URL(path, base);
 	link.search = new URLSearchParams({ seed: String(seed), pace, target: String(score) }).toString();
+	if (bank) link.searchParams.set('bank', String(bank));
 	return link.href;
 }

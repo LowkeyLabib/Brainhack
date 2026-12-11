@@ -4,6 +4,7 @@ import {
 } from '../../src/lib/content/schema.ts';
 import { mathExercise, type Exercise } from './math.ts';
 import { writingExercise } from './writing.ts';
+import { advancedMath } from './advanced-math.ts';
 
 export const questionsPerSkill = 20;
 const choiceIds = ['A', 'B', 'C', 'D'] as const;
@@ -29,16 +30,16 @@ const techniques: SourceTechnique[] = [
 	}
 ];
 
-function makeItem(skill: string, index: number, exercise: Exercise): SourceItem {
+function makeItem(skill: string, index: number, exercise: Exercise, advanced = false): SourceItem {
 	const { stem, answer, lesson, check } = exercise;
 	const numeric = typeof answer === 'number';
 	const grammar = !numeric && skill !== 'words-in-context' && skill !== 'study-design';
 	const base = {
-		id: `sat-local-${skill}-${String(index + 1).padStart(4, '0')}`,
+		id: advanced ? `sat-challenge-${skill}-0001` : `sat-local-${skill}-${String(index + 1).padStart(4, '0')}`,
 		rev: 1,
 		stem,
-		difficulty: numeric ? (index % 3 === 0 ? 2 : 3) : 2,
-		timeSec: numeric ? 75 : 45,
+		difficulty: advanced ? 4 : numeric ? (index % 3 === 0 ? 2 : 3) : 2,
+		timeSec: advanced ? 95 : numeric ? 75 : 45,
 		explanation: lesson,
 		meta: { author: 'Brainhack', status: 'template-verified' as const, reviewedBy: null },
 		shortcut: {
@@ -51,7 +52,7 @@ function makeItem(skill: string, index: number, exercise: Exercise): SourceItem 
 					: 'A familiar choice can be wrong if the prompt gives different evidence.'
 		}
 	};
-	if (numeric && check && index % 3 === 2) {
+	if (numeric && check && (advanced || index % 3 === 2)) {
 		return { ...base, format: 'grid', answer: { value: String(answer), accept: [String(answer)] }, verify: { fn: check } };
 	}
 	const options: (number | string)[] = numeric ? [answer - 1, answer + 1, answer + 2] : [...(exercise.options ?? [])];
@@ -104,6 +105,15 @@ export function offlineBank(taxonomies: RawFile[], sources: RawFile[]) {
 						knownStems.add(stem);
 					}
 					if (items.length < required) throw new Error(`Insufficient distinct offline questions for ${key}`);
+					const challenge = advancedMath[skill.id];
+					if (challenge) {
+						const stem = `${key}/${challenge.stem.trim().toLowerCase()}`;
+						if (knownStems.has(stem)) skipped.set(skill.id, (skipped.get(skill.id) ?? 0) + 1);
+						else {
+							items.push(makeItem(skill.id, skill.id.length, challenge, true));
+							knownStems.add(stem);
+						}
+					}
 					if (items.length) skills.push({
 						path: `pipeline/offline/${section.id}/${skill.id}.yaml`,
 						data: { exam: 'sat', section: section.id, domain: domain.id, skill: skill.id, items }

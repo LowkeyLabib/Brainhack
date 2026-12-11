@@ -4,7 +4,7 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import { comboMultiplier } from '#lib/engine/scoring.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
-	import { MATCH_BOARDS, type MatchBoard } from '../data/match.ts';
+	import { LEGACY_MATCH_BOARDS, MATCH_BOARDS, type MatchBoard } from '../data/match.ts';
 	import { makeRng, newSeed, shuffle, type Rng } from '../rng.ts';
 	import { gameXp, games } from '../store.svelte.ts';
 	import CountdownRing from '../ui/CountdownRing.svelte';
@@ -19,6 +19,7 @@
 
 	type Phase = 'intro' | 'play' | 'over';
 	type Side = 'word' | 'meaning';
+	type Tile = { side: Side; pair: number };
 	let phase = $state<Phase>('intro');
 	let order: MatchBoard[] = [];
 	let boardNo = $state(0);
@@ -27,7 +28,7 @@
 	let meaningOrder = $state<number[]>([]);
 	let board = $state<MatchBoard | null>(null);
 	let matched = $state<boolean[]>([]);
-	let sel = $state<{ side: Side; pair: number } | null>(null);
+	let sel = $state<Tile | null>(null);
 	let wrong = $state<{ word: number; meaning: number; k: number } | null>(null);
 	let boardMisses = 0;
 	let points = $state(0);
@@ -45,14 +46,19 @@
 	let endAt = 0;
 	let clock: ReturnType<typeof setInterval> | undefined;
 	let nextTimer: ReturnType<typeof setTimeout> | undefined;
+	let drag: { pointer: number; tile: Tile; x: number; y: number; moved: boolean } | undefined;
+	let suppressClick = false;
 
 	let challenge = $state<Challenge>();
 	let seed = $state(0);
 	const pace = $derived(challenge?.pace ?? progress.data.settings.timerMode);
 	const duration = $derived(pace === 'relaxed' ? 180 : 90);
+	const bank = $derived(!challenge || challenge.bank === 2 ? 2 : undefined);
 
 	function loadBoard() {
-		if (order.length === 0 || boardNo % order.length === 0) order = shuffle(rng, MATCH_BOARDS);
+		if (order.length === 0 || boardNo % order.length === 0) {
+			order = shuffle(rng, bank === 2 ? MATCH_BOARDS : LEGACY_MATCH_BOARDS);
+		}
 		const b = order[boardNo % order.length]!;
 		board = b;
 		wordOrder = shuffle(rng, [0, 1, 2, 3]);
@@ -61,6 +67,48 @@
 		sel = null;
 		wrong = null;
 		boardMisses = 0;
+	}
+
+	function beginDrag(e: PointerEvent & { currentTarget: HTMLButtonElement }, side: Side, pair: number) {
+		if (!e.isPrimary || e.button !== 0) return;
+		suppressClick = false;
+		drag = { pointer: e.pointerId, tile: { side, pair }, x: e.clientX, y: e.clientY, moved: false };
+		e.currentTarget.setPointerCapture(e.pointerId);
+	}
+
+	function moveDrag(e: PointerEvent) {
+		if (!drag || drag.pointer !== e.pointerId || drag.moved) return;
+		if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
+		drag.moved = true;
+		sel = drag.tile;
+	}
+
+	function endDrag(e: PointerEvent) {
+		if (!drag || drag.pointer !== e.pointerId) return;
+		const source = drag;
+		drag = undefined;
+		if (!source.moved) return;
+		suppressClick = true;
+		const target = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLButtonElement>('button[data-match-side]');
+		if (!target || target.disabled || target.dataset.matchSide === source.tile.side) {
+			sel = null;
+			return;
+		}
+		choose(source.tile.side === 'word' ? 'meaning' : 'word', Number(target.dataset.matchPair));
+	}
+
+	function cancelDrag(e: PointerEvent) {
+		if (!drag || drag.pointer !== e.pointerId) return;
+		if (drag.moved) sel = null;
+		drag = undefined;
+	}
+
+	function clickTile(e: MouseEvent, side: Side, pair: number) {
+		if (e.detail && suppressClick) {
+			suppressClick = false;
+			return;
+		}
+		choose(side, pair);
 	}
 
 	function start() {
@@ -175,6 +223,7 @@
 		blurb="Pair vocabulary words with their meanings before the clock runs out."
 		rules={[
 			'Tap a word, then tap its meaning (or the other way round).',
+			'You can also drag a tile to its match.',
 			'Each board has 4 pairs. Clear it to get the next one.',
 			'No misses on a board earns a +20 clean-board bonus.'
 		]}
@@ -213,7 +262,14 @@
 							class:wrong={wrong?.word === pi}
 							disabled={done}
 							aria-pressed={sel?.side === 'word' && sel.pair === pi}
-							onclick={() => choose('word', pi)}
+							data-match-side="word"
+							data-match-pair={pi}
+							onpointerdown={(e) => beginDrag(e, 'word', pi)}
+							onpointermove={moveDrag}
+							onpointerup={endDrag}
+							onpointercancel={cancelDrag}
+							onlostpointercapture={cancelDrag}
+							onclick={(e) => clickTile(e, 'word', pi)}
 							onanimationend={() => {
 								if (wrong?.word === pi) wrong = null;
 							}}
@@ -233,7 +289,14 @@
 							class:wrong={wrong?.meaning === pi}
 							disabled={done}
 							aria-pressed={sel?.side === 'meaning' && sel.pair === pi}
-							onclick={() => choose('meaning', pi)}
+							data-match-side="meaning"
+							data-match-pair={pi}
+							onpointerdown={(e) => beginDrag(e, 'meaning', pi)}
+							onpointermove={moveDrag}
+							onpointerup={endDrag}
+							onpointercancel={cancelDrag}
+							onlostpointercapture={cancelDrag}
+							onclick={(e) => clickTile(e, 'meaning', pi)}
 						>
 							<span class="key" aria-hidden="true">{#if done}<Icon name="check" size={14} stroke={3.2} />{:else}{LETTERS[i]}{/if}</span>
 							<span class="txt">{board.pairs[pi]!.meaning}</span>
@@ -251,6 +314,7 @@
 		game="match"
 		{seed}
 		{pace}
+		{bank}
 		target={challenge?.target}
 		title="Time!"
 		{points}
@@ -347,7 +411,8 @@
 			border-color 0.15s,
 			background 0.15s,
 			opacity 0.3s;
-		touch-action: manipulation;
+		touch-action: pan-y;
+		user-select: none;
 	}
 	.tile:hover:not(:disabled) {
 		border-color: var(--primary-soft);
