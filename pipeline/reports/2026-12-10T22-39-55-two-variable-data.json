@@ -1,0 +1,643 @@
+{
+  "blueprint": {
+    "exam": "sat",
+    "section": "math",
+    "domain": "problem-solving-data",
+    "skill": "two-variable-data",
+    "idPrefix": "sat-m-psd-scat",
+    "description": "Digital SAT scatterplots and bivariate data questions test interpreting relationships between two quantitative variables, making predictions using lines or curves of best fit, and calculating or evaluating residuals. Questions present data as coordinated lists, descriptions, or inline tables alongside linear or exponential model equations.",
+    "subskills": [
+      "Predict an outcome value given an input value using a linear or nonlinear best-fit model equation",
+      "Calculate and interpret residuals (difference between actual observed data point and model-predicted value)",
+      "Interpret the slope, rate of change, or intercept of a line of best fit in a real-world bivariate context",
+      "Count or identify data points that satisfy a condition relative to the model (e.g., actual value exceeds predicted value)",
+      "Identify whether a linear, quadratic, or exponential model best fits a bivariate data set presented in text or table",
+      "Evaluate the effect of an outlier on the slope or correlation of a bivariate data set"
+    ],
+    "techniques": [
+      "slope-is-rate",
+      "input-vs-output",
+      "actual-minus-predicted"
+    ],
+    "traps": [
+      "Swapping the order of subtraction in a residual calculation, reversing the sign (doing predicted minus actual instead of actual minus predicted)",
+      "Confusing an observed data point with the model's predicted value on the line of best fit",
+      "Misinterpreting an overestimate by the model as a positive residual instead of a negative residual",
+      "Selecting a linear model for data that grows by a constant percentage multiplier rather than a constant additive step",
+      "Confusing the slope rate of change with the initial value (y-intercept) in contextual best-fit equations"
+    ],
+    "formats": {
+      "mcq": 14,
+      "grid": 6
+    },
+    "difficulty": {
+      "1": 3,
+      "2": 4,
+      "3": 6,
+      "4": 5,
+      "5": 2
+    },
+    "notes": [
+      "No visual plots or charts: present scatterplot data as inline tables, ordered pairs, or descriptive summaries.",
+      "Always distinguish explicitly between the observed data point $(x, y)$ and the model estimate $\\hat{y}$ or $f(x)$ in stems.",
+      "For grid-in residual questions, frame the question to request a clear positive magnitude (e.g., 'by how many units does the actual value exceed...') or ensure negative decimals are correctly parsed.",
+      "Keep best-fit equations realistic with meaningful context (e.g., hours studied vs test score, altitude vs temperature, age vs tree height)."
+    ]
+  },
+  "usage": {
+    "generate": {
+      "calls": 2,
+      "input": 13931,
+      "output": 28408,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.23395649999999998,
+      "bdt": 29.2445625
+    },
+    "revise": {
+      "calls": 1,
+      "input": 9076,
+      "output": 6210,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.060189,
+      "bdt": 7.523625
+    },
+    "solve": {
+      "calls": 16,
+      "input": 6003,
+      "output": 2973,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.00409395,
+      "bdt": 0.48871500000000007
+    },
+    "critic": {
+      "calls": 8,
+      "input": 16044,
+      "output": 2895,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.0457785,
+      "bdt": 5.7223125
+    }
+  },
+  "outcomes": [
+    {
+      "id": "sat-m-psd-scat-0006",
+      "format": "mcq",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "C",
+        "C"
+      ],
+      "key": "C",
+      "flags": [],
+      "stem": "A botanist tracked the growth of a certain species of sunflower after germination. The line of best fit for the data is given by the equation $\\hat{h} = 14.5t + 8.0$, where $\\hat{h}$ is the predicted height, in centimeters, and $t$ is the time, in weeks, after germination ($0 \\le t \\le 10$). Based on the model, what is the predicted height, in centimeters, of a sunflower 6 weeks after germination?"
+    },
+    {
+      "id": "sat-m-psd-scat-0001",
+      "format": "grid",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "5",
+        "5"
+      ],
+      "key": "5",
+      "flags": [],
+      "stem": "A keyboarding instructor recorded the practice time and typing speed of several students. The linear model $\\hat{y} = 2.4x + 35$ estimates the typing speed $\\hat{y}$, in words per minute (WPM), for a student who practiced for $x$ hours. One student practiced for $10\\text{ hours}$ and had an actual typing speed of $64\\text{ WPM}$. What is the residual, in words per minute, for this student? (Residual is defined as $\\text{actual value} - \\text{predicted value}$.)"
+    },
+    {
+      "id": "sat-m-psd-scat-0002",
+      "format": "mcq",
+      "difficulty": 2,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "A",
+        "A"
+      ],
+      "key": "A",
+      "flags": [],
+      "stem": "The atmospheric pressure $P$, in kilopascals ($\\text{kPa}$), at an altitude of $h$ kilometers ($\\text{km}$) above sea level is modeled by the line of best fit $P = -11.2h + 101.3$, where $0 \\le h \\le 6$. Which of the following is the best interpretation of the number $-11.2$ in this context?"
+    },
+    {
+      "id": "sat-m-psd-scat-0003",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "D",
+        "D"
+      ],
+      "key": "D",
+      "flags": [],
+      "stem": "A marine biologist recorded the estimated population $P$ of a newly introduced species of sea anemone in an artificial reef over several years $t$, as shown in the table:\n\n$$\\begin{array}{|c|c|}\n\\hline\n\\text{Year }(t) & \\text{Population }(P) \\\\\n\\hline\n0 & 200 \\\\\n1 & 260 \\\\\n2 & 338 \\\\\n3 & 439 \\\\\n\\hline\n\\end{array}$$\n\nWhich of the following models best describes the relationship between the year $t$ and the population $P$?"
+    },
+    {
+      "id": "sat-m-psd-scat-0007",
+      "format": "grid",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "2",
+        "2"
+      ],
+      "key": "2",
+      "flags": [],
+      "stem": "An automotive engineer measured the mass $x$, in kilograms, and peak output power $y$, in horsepower, for five experimental engines. The table shows the observed values:\n\n$$\\begin{array}{|c|c|c|}\n\\hline\n\\text{Engine} & \\text{Mass }(x) & \\text{Actual power }(y) \\\\\n\\hline\n\\text{A} & 120 & 185 \\\\\n\\text{B} & 140 & 212 \\\\\n\\text{C} & 160 & 250 \\\\\n\\text{D} & 180 & 295 \\\\\n\\text{E} & 200 & 320 \\\\\n\\hline\n\\end{array}$$\n\nThe line of best fit for the data is given by $\\hat{y} = 1.85x - 42$, where $\\hat{y}$ is the predicted peak output power, in horsepower. For how many of the 5 engines is the actual peak output power greater than the predicted peak output power?"
+    },
+    {
+      "id": "sat-m-psd-scat-0004",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "C",
+        "C"
+      ],
+      "key": "C",
+      "flags": [],
+      "stem": "A climatologist developed a linear model to predict the average daily temperature, in degrees Celsius ($^\\circ\\text{C}$), at various weather stations based on each station's elevation. The residual for each station is defined as the actual temperature minus the predicted temperature. For a station at an elevation of $1,400\\text{ meters}$, the actual average daily temperature was $13.6^\\circ\\text{C}$, and the residual was $-2.8^\\circ\\text{C}$. What was the temperature, in $^\\circ\\text{C}$, predicted by the model for this station?"
+    },
+    {
+      "id": "sat-m-psd-scat-0005",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "A",
+        "A"
+      ],
+      "key": "A",
+      "flags": [],
+      "stem": "An environmental engineer evaluated a water filtration system and modeled the relationship between the water flow rate $x$, in liters per minute ($\\text{L/min}$), and the mass of dissolved solids removed per hour $y$, in grams ($\\text{g/h}$). The line of best fit for the data is given by:\n\n$$\\hat{y} = 3.2x + 18.5$$\n\nwhere $5 \\le x \\le 30$. According to the model, by how many liters per minute must the flow rate increase to increase the mass of dissolved solids removed per hour by $24\\text{ grams}$?"
+    },
+    {
+      "id": "sat-m-psd-scat-0008",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "ai-verified",
+      "attempts": 2,
+      "solves": [
+        "C",
+        "C"
+      ],
+      "key": "C",
+      "flags": [],
+      "stem": "An aerospace engineer measured the aerodynamic drag force $F$, in newtons, on a drone component at various airspeeds $v$, in meters per second ($\\text{m/s}$), in a wind tunnel. The recorded data are shown in the table below:\n\n$$\\begin{array}{|c|c|}\n\\hline\n\\text{Airspeed }(v\\text{, m/s}) & \\text{Drag force }(F\\text{, newtons}) \\\\\n\\hline\n10 & 35 \\\\\n20 & 140 \\\\\n30 & 315 \\\\\n40 & 560 \\\\\n50 & 875 \\\\\n\\hline\n\\end{array}$$\n\nWhich of the following functions best models the relationship between the airspeed $v$ and the drag force $F$?"
+    }
+  ],
+  "items": [
+    {
+      "format": "mcq",
+      "difficulty": 1,
+      "timeSec": 35,
+      "passage": null,
+      "stem": "A botanist tracked the growth of a certain species of sunflower after germination. The line of best fit for the data is given by the equation $\\hat{h} = 14.5t + 8.0$, where $\\hat{h}$ is the predicted height, in centimeters, and $t$ is the time, in weeks, after germination ($0 \\le t \\le 10$). Based on the model, what is the predicted height, in centimeters, of a sunflower 6 weeks after germination?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$62.5$"
+        },
+        {
+          "id": "B",
+          "text": "$87.0$"
+        },
+        {
+          "id": "C",
+          "text": "$95.0$"
+        },
+        {
+          "id": "D",
+          "text": "$135.0$"
+        }
+      ],
+      "workings": "Model equation: h_hat = 14.5*t + 8.0.\nSubstitute t = 6:\nh_hat = 14.5*(6) + 8.0 = 87.0 + 8.0 = 95.0.\nTesting choices:\nChoice A: 8.0*(6) + 14.5 = 62.5 (swapped slope and intercept).\nChoice B: 14.5*(6) = 87.0 (forgot y-intercept).\nChoice C: 95.0 (correct).\nChoice D: (14.5 + 8.0)*6 = 135.0 (added slope and intercept before multiplying).\nExactly one choice (C) is correct.",
+      "answer": "C",
+      "accept": null,
+      "shortcut": {
+        "technique": "input-vs-output",
+        "trick": "Substitute the given input $t = 6$ directly into the linear equation and simplify.",
+        "steps": [
+          "Multiply slope by input: $14.5 \\times 6 = 87.0$.",
+          "Add the initial constant: $87.0 + 8.0 = 95.0$."
+        ],
+        "trap": "Multiplying the slope by 6 to get 87.0 but omitting the starting height of 8.0.",
+        "trapChoice": "B"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Swapped the slope and the y-intercept, calculating $8.0(6) + 14.5 = 62.5$."
+        },
+        {
+          "choice": "B",
+          "why": "Calculated $14.5(6) = 87.0$ but forgot to add the initial constant of $8.0$."
+        },
+        {
+          "choice": "D",
+          "why": "Added the rate and initial value first before multiplying by time: $(14.5 + 8.0) \\times 6 = 135.0$."
+        }
+      ],
+      "explanation": "To find the predicted height of the sunflower 6 weeks after germination, substitute $t = 6$ into the given line of best fit:\n\n$$\\hat{h} = 14.5(6) + 8.0$$\n\nFirst, multiply $14.5$ by $6$:\n\n$$14.5 \\times 6 = 87.0$$\n\nNext, add the starting value $8.0$:\n\n$$\\hat{h} = 87.0 + 8.0 = 95.0$$\n\nThus, the predicted height of the sunflower is $95.0\\text{ centimeters}$.",
+      "verify": {
+        "fn": "v => approx(14.5 * 6 + 8.0, v)",
+        "values": {
+          "A": "62.5",
+          "B": "87.0",
+          "C": "95.0",
+          "D": "135.0"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "grid",
+      "difficulty": 1,
+      "timeSec": 45,
+      "passage": null,
+      "stem": "A keyboarding instructor recorded the practice time and typing speed of several students. The linear model $\\hat{y} = 2.4x + 35$ estimates the typing speed $\\hat{y}$, in words per minute (WPM), for a student who practiced for $x$ hours. One student practiced for $10\\text{ hours}$ and had an actual typing speed of $64\\text{ WPM}$. What is the residual, in words per minute, for this student? (Residual is defined as $\\text{actual value} - \\text{predicted value}$.)",
+      "choices": null,
+      "workings": "Given model: y_hat = 2.4*x + 35.\nFor x = 10, predicted speed y_hat = 2.4*(10) + 35 = 24 + 35 = 59 WPM.\nActual observed speed: y = 64 WPM.\nResidual = actual - predicted = 64 - 59 = 5.",
+      "answer": "5",
+      "accept": [
+        "5"
+      ],
+      "shortcut": {
+        "technique": "actual-minus-predicted",
+        "trick": "Plug in $x = 10$ to find the model estimate, then subtract that estimate from the observed value.",
+        "steps": [
+          "Compute predicted: $\\hat{y} = 2.4(10) + 35 = 59$.",
+          "Subtract predicted from actual: $64 - 59 = 5$."
+        ],
+        "trap": "Subtracting actual from predicted ($59 - 64 = -5$) instead of actual minus predicted.",
+        "trapChoice": null
+      },
+      "distractors": null,
+      "explanation": "A residual is defined as the actual observed value minus the model's predicted value:\n\n$$\\text{Residual} = y - \\hat{y}$$\n\nFirst, find the predicted typing speed $\\hat{y}$ by substituting $x = 10$ into the model equation:\n\n$$\\hat{y} = 2.4(10) + 35 = 24 + 35 = 59\\text{ WPM}$$\n\nNext, subtract the predicted value from the actual observed value ($64\\text{ WPM}$):\n\n$$\\text{Residual} = 64 - 59 = 5$$\n\nThe residual for this student is $5\\text{ words per minute}$.",
+      "verify": {
+        "fn": "v => approx(64 - (2.4 * 10 + 35), v)",
+        "values": null
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 2,
+      "timeSec": 45,
+      "passage": null,
+      "stem": "The atmospheric pressure $P$, in kilopascals ($\\text{kPa}$), at an altitude of $h$ kilometers ($\\text{km}$) above sea level is modeled by the line of best fit $P = -11.2h + 101.3$, where $0 \\le h \\le 6$. Which of the following is the best interpretation of the number $-11.2$ in this context?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The atmospheric pressure decreases by approximately $11.2\\text{ kPa}$ for each $1\\text{-km}$ increase in altitude."
+        },
+        {
+          "id": "B",
+          "text": "The atmospheric pressure increases by approximately $101.3\\text{ kPa}$ for each $1\\text{-km}$ increase in altitude."
+        },
+        {
+          "id": "C",
+          "text": "The atmospheric pressure is approximately $11.2\\text{ kPa}$ at sea level ($h = 0$)."
+        },
+        {
+          "id": "D",
+          "text": "The altitude increases by approximately $11.2\\text{ km}$ for each $1\\text{-kPa}$ decrease in atmospheric pressure."
+        }
+      ],
+      "workings": "Equation is P = -11.2*h + 101.3.\nSlope m = -11.2 kPa per km.\nIn context, for each 1 km increase in altitude (h), the pressure (P) decreases by approximately 11.2 kPa.\nCheck choices:\nChoice A: Exactly states that pressure decreases by 11.2 kPa per 1-km increase in altitude. (Correct)\nChoice B: Confuses slope with the y-intercept 101.3.\nChoice C: Confuses slope with the initial value at h = 0.\nChoice D: Inverts the rate of change, making it km per kPa instead of kPa per km.",
+      "answer": "A",
+      "accept": null,
+      "shortcut": {
+        "technique": "slope-is-rate",
+        "trick": "The coefficient of $h$ is the slope, representing the change in $P$ per 1-unit increase in $h$.",
+        "steps": [
+          "Identify the coefficient of $h$: $-11.2$.",
+          "Recognize that a negative slope means a decrease of $11.2\\text{ kPa}$ for each $1\\text{-km}$ increase."
+        ],
+        "trap": "Inverting the relationship and saying the altitude increases by 11.2 km per kPa decrease.",
+        "trapChoice": "D"
+      },
+      "distractors": [
+        {
+          "choice": "B",
+          "why": "Interpreted the y-intercept ($101.3$) as the rate of change per kilometer."
+        },
+        {
+          "choice": "C",
+          "why": "Confused the slope ($-11.2$) with the initial atmospheric pressure at sea level."
+        },
+        {
+          "choice": "D",
+          "why": "Inverted the rate of change, treating altitude as the dependent variable rather than pressure."
+        }
+      ],
+      "explanation": "In a linear model written in slope-intercept form $P = mh + b$, the slope $m$ represents the rate of change of the dependent variable ($P$) with respect to the independent variable ($h$):\n\n$$m = \\frac{\\Delta P}{\\Delta h} = -11.2\\text{ kPa per km}$$\n\nA slope of $-11.2$ indicates that for each unit increase in altitude ($1\\text{ km}$), the predicted atmospheric pressure decreases by approximately $11.2\\text{ kPa}$.\n\nTherefore, choice A is the correct interpretation.",
+      "verify": {
+        "fn": "v => v === 'rate_p_per_h'",
+        "values": {
+          "A": "\"rate_p_per_h\"",
+          "B": "\"intercept_as_rate\"",
+          "C": "\"slope_as_intercept\"",
+          "D": "\"inverted_rate\""
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 50,
+      "passage": null,
+      "stem": "A marine biologist recorded the estimated population $P$ of a newly introduced species of sea anemone in an artificial reef over several years $t$, as shown in the table:\n\n$$\\begin{array}{|c|c|}\n\\hline\n\\text{Year }(t) & \\text{Population }(P) \\\\\n\\hline\n0 & 200 \\\\\n1 & 260 \\\\\n2 & 338 \\\\\n3 & 439 \\\\\n\\hline\n\\end{array}$$\n\nWhich of the following models best describes the relationship between the year $t$ and the population $P$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A linear model, because the population increases by an approximately constant amount of $60$ each year."
+        },
+        {
+          "id": "B",
+          "text": "A linear model, because the population increases by approximately $30\\%$ each year."
+        },
+        {
+          "id": "C",
+          "text": "An exponential model, because the population increases by an approximately constant amount of $80$ each year."
+        },
+        {
+          "id": "D",
+          "text": "An exponential model, because the population increases by approximately $30\\%$ each year."
+        }
+      ],
+      "workings": "Analyze consecutive differences:\nYear 0 to 1: 260 - 200 = 60\nYear 1 to 2: 338 - 260 = 78\nYear 2 to 3: 439 - 338 = 101\nThe differences are not constant, so it is not linear.\nAnalyze consecutive ratios:\n260 / 200 = 1.30 (+30%)\n338 / 260 = 1.30 (+30%)\n439 / 338 = 1.2988... ≈ 1.30 (+30%)\nBecause P increases by a constant percentage (approx 30%) for each 1-unit increase in t, it is best described by an exponential model.\nTesting choices:\nA: claims linear with constant amount of 60 (false, 78 and 101 are not 60).\nB: claims linear with constant percent (contradiction: constant percent is exponential).\nC: claims exponential with constant amount (contradiction: constant amount is linear).\nD: claims exponential with approx 30% per year (correct).",
+      "answer": "D",
+      "accept": null,
+      "shortcut": {
+        "technique": "base-to-percent",
+        "trick": "Check the growth ratio: $\\frac{260}{200} = 1.30$ and $\\frac{338}{260} = 1.30$. A constant multiplier means exponential growth.",
+        "steps": [
+          "Divide consecutive values: $\\frac{260}{200} = 1.30$ and $\\frac{338}{260} = 1.30$.",
+          "Recognize that a constant factor of $1.30$ is a $30\\%$ exponential increase."
+        ],
+        "trap": "Looking only at the first difference ($260 - 200 = 60$) and wrongly concluding the model is linear.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Looked only at the difference between years 0 and 1 ($60$) and ignored that subsequent increases are $78$ and $101$."
+        },
+        {
+          "choice": "B",
+          "why": "Correctly identified the $30\\%$ annual growth rate but mistakenly associated constant percentage growth with a linear model."
+        },
+        {
+          "choice": "C",
+          "why": "Correctly identified an exponential model but incorrectly stated that exponential models grow by a constant additive amount."
+        }
+      ],
+      "explanation": "To determine whether the data is best modeled by a linear or an exponential function, examine how the population changes from year to year.\n\nFirst, check for a constant difference (linear growth):\n- From $t = 0$ to $t = 1$: $260 - 200 = 60$\n- From $t = 1$ to $t = 2$: $338 - 260 = 78$\n- From $t = 2$ to $t = 3$: $439 - 338 = 101$\n\nSince the differences are not constant, a linear model is not appropriate.\n\nNext, check for a constant ratio or percentage change (exponential growth):\n- $\\frac{260}{200} = 1.30$ (a $30\\%$ increase)\n- $\\frac{338}{260} = 1.30$ (a $30\\%$ increase)\n- $\\frac{439}{338} \\approx 1.30$ (a $30\\%$ increase)\n\nBecause the value is multiplied by approximately $1.30$ (increasing by $30\\%$) for each 1-unit increase in $t$, an exponential model best describes the relationship.\n\nTherefore, choice D is correct.",
+      "verify": {
+        "fn": "v => v === 'exponential_percent'",
+        "values": {
+          "A": "\"linear_additive\"",
+          "B": "\"linear_percent\"",
+          "C": "\"exponential_additive\"",
+          "D": "\"exponential_percent\""
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "grid",
+      "difficulty": 3,
+      "timeSec": 60,
+      "passage": null,
+      "stem": "An automotive engineer measured the mass $x$, in kilograms, and peak output power $y$, in horsepower, for five experimental engines. The table shows the observed values:\n\n$$\\begin{array}{|c|c|c|}\n\\hline\n\\text{Engine} & \\text{Mass }(x) & \\text{Actual power }(y) \\\\\n\\hline\n\\text{A} & 120 & 185 \\\\\n\\text{B} & 140 & 212 \\\\\n\\text{C} & 160 & 250 \\\\\n\\text{D} & 180 & 295 \\\\\n\\text{E} & 200 & 320 \\\\\n\\hline\n\\end{array}$$\n\nThe line of best fit for the data is given by $\\hat{y} = 1.85x - 42$, where $\\hat{y}$ is the predicted peak output power, in horsepower. For how many of the 5 engines is the actual peak output power greater than the predicted peak output power?",
+      "choices": null,
+      "workings": "Calculate predicted power y_hat = 1.85*x - 42 for each engine:\n- Engine A: x = 120 -> y_hat = 1.85(120) - 42 = 222 - 42 = 180. Actual y = 185. 185 > 180? YES.\n- Engine B: x = 140 -> y_hat = 1.85(140) - 42 = 259 - 42 = 217. Actual y = 212. 212 > 217? NO.\n- Engine C: x = 160 -> y_hat = 1.85(160) - 42 = 296 - 42 = 254. Actual y = 250. 250 > 254? NO.\n- Engine D: x = 180 -> y_hat = 1.85(180) - 42 = 333 - 42 = 291. Actual y = 295. 295 > 291? YES.\n- Engine E: x = 200 -> y_hat = 1.85(200) - 42 = 370 - 42 = 328. Actual y = 320. 320 > 328? NO.\nEngines where actual > predicted: A and D.\nTotal count = 2.",
+      "answer": "2",
+      "accept": [
+        "2"
+      ],
+      "shortcut": {
+        "technique": "actual-minus-predicted",
+        "trick": "Evaluate $\\hat{y} = 1.85x - 42$ for each engine and count when the actual value exceeds $\\hat{y}$.",
+        "steps": [
+          "Notice $\\hat{y}$ increases by $1.85 \\times 20 = 37$ for each row: $180, 217, 254, 291, 328$.",
+          "Compare actuals to predictions: $185 > 180$ (yes) and $295 > 291$ (yes).",
+          "Count the matching engines: exactly 2."
+        ],
+        "trap": "Counting the points where the predicted power exceeds the actual power (yielding 3 instead of 2).",
+        "trapChoice": null
+      },
+      "distractors": null,
+      "explanation": "To determine how many engines have an actual output power greater than the predicted output power, calculate $\\hat{y} = 1.85x - 42$ for each engine's mass $x$:\n\n- **Engine A** ($x = 120$):\n  $$\\hat{y} = 1.85(120) - 42 = 222 - 42 = 180$$\n  Since actual power $185 > 180$, this engine satisfies the condition.\n\n- **Engine B** ($x = 140$):\n  $$\\hat{y} = 1.85(140) - 42 = 259 - 42 = 217$$\n  Since actual power $212 < 217$, this engine does not satisfy the condition.\n\n- **Engine C** ($x = 160$):\n  $$\\hat{y} = 1.85(160) - 42 = 296 - 42 = 254$$\n  Since actual power $250 < 254$, this engine does not satisfy the condition.\n\n- **Engine D** ($x = 180$):\n  $$\\hat{y} = 1.85(180) - 42 = 333 - 42 = 291$$\n  Since actual power $295 > 291$, this engine satisfies the condition.\n\n- **Engine E** ($x = 200$):\n  $$\\hat{y} = 1.85(200) - 42 = 370 - 42 = 328$$\n  Since actual power $320 < 328$, this engine does not satisfy the condition.\n\nExactly $2$ engines (Engine A and Engine D) have an actual peak output power greater than the predicted peak output power.",
+      "verify": {
+        "fn": "n => n === [[120, 185], [140, 212], [160, 250], [180, 295], [200, 320]].filter(([x, y]) => y > 1.85 * x - 42).length",
+        "values": null
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 45,
+      "passage": null,
+      "stem": "A climatologist developed a linear model to predict the average daily temperature, in degrees Celsius ($^\\circ\\text{C}$), at various weather stations based on each station's elevation. The residual for each station is defined as the actual temperature minus the predicted temperature. For a station at an elevation of $1,400\\text{ meters}$, the actual average daily temperature was $13.6^\\circ\\text{C}$, and the residual was $-2.8^\\circ\\text{C}$. What was the temperature, in $^\\circ\\text{C}$, predicted by the model for this station?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10.8"
+        },
+        {
+          "id": "B",
+          "text": "15.0"
+        },
+        {
+          "id": "C",
+          "text": "16.4"
+        },
+        {
+          "id": "D",
+          "text": "19.2"
+        }
+      ],
+      "workings": "Residual is defined as Residual = Actual - Predicted.\nGiven:\nActual = 13.6\nResidual = -2.8\n\nEquation:\n-2.8 = 13.6 - Predicted\nPredicted = 13.6 - (-2.8) = 13.6 + 2.8 = 16.4.\n\nChoice A is 10.8 (Actual + Residual = 13.6 - 2.8 = 10.8, reversing the subtraction order).\nChoice B is 15.0 (arithmetic error).\nChoice C is 16.4 (correct).\nChoice D is 19.2 (16.4 + 2.8).\n\nExactly one choice is correct: C.",
+      "answer": "C",
+      "accept": null,
+      "shortcut": {
+        "technique": "actual-minus-predicted",
+        "trick": "Use $\\text{Predicted} = \\text{Actual} - \\text{Residual}$. Subtracting a negative means adding: $13.6 - (-2.8) = 16.4$.",
+        "steps": [
+          "Recall the residual formula: $\\text{Residual} = \\text{Actual} - \\text{Predicted}$.",
+          "Rearrange to solve for the predicted value: $\\text{Predicted} = \\text{Actual} - \\text{Residual}$.",
+          "Substitute the given values: $13.6 - (-2.8) = 13.6 + 2.8 = 16.4$."
+        ],
+        "trap": "Calculating $\\text{Actual} + \\text{Residual} = 13.6 + (-2.8) = 10.8$, which reverses the direction of the residual.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Added the negative residual directly to the actual value ($13.6 + (-2.8) = 10.8$), incorrectly defining residual as predicted minus actual."
+        },
+        {
+          "choice": "B",
+          "why": "Averaged the actual value and the correct predicted value or made an arithmetic estimation error."
+        },
+        {
+          "choice": "D",
+          "why": "Added the magnitude of the residual twice to the actual value ($13.6 + 2 \\times 2.8 = 19.2$)."
+        }
+      ],
+      "explanation": "The residual of a data point is defined as the difference between the observed actual value and the model's predicted value:\n\n$$\\text{Residual} = y_{\\text{actual}} - y_{\\text{predicted}}$$\n\nSubstitute the known values from the problem:\n\n$$-2.8 = 13.6 - y_{\\text{predicted}}$$\n\nIsolate $y_{\\text{predicted}}$ by adding it to both sides and adding $2.8$ to both sides:\n\n$$y_{\\text{predicted}} = 13.6 - (-2.8) = 13.6 + 2.8 = 16.4$$\n\nTherefore, the model predicted an average temperature of $16.4^\\circ\\text{C}$ for this station.",
+      "verify": {
+        "fn": "v => approx(13.6 - (-2.8), Number(v))",
+        "values": {
+          "A": "10.8",
+          "B": "15.0",
+          "C": "16.4",
+          "D": "19.2"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 60,
+      "passage": null,
+      "stem": "An environmental engineer evaluated a water filtration system and modeled the relationship between the water flow rate $x$, in liters per minute ($\\text{L/min}$), and the mass of dissolved solids removed per hour $y$, in grams ($\\text{g/h}$). The line of best fit for the data is given by:\n\n$$\\hat{y} = 3.2x + 18.5$$\n\nwhere $5 \\le x \\le 30$. According to the model, by how many liters per minute must the flow rate increase to increase the mass of dissolved solids removed per hour by $24\\text{ grams}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "7.5"
+        },
+        {
+          "id": "B",
+          "text": "13.3"
+        },
+        {
+          "id": "C",
+          "text": "76.8"
+        },
+        {
+          "id": "D",
+          "text": "95.3"
+        }
+      ],
+      "workings": "Model equation: y_hat = 3.2x + 18.5\nSlope m = 3.2 grams removed per hour per L/min of flow rate.\nWe want to find the change in flow rate, Delta x, needed for Delta y = 24 grams.\nIn a linear model:\nDelta y = m * Delta x\n24 = 3.2 * Delta x\nDelta x = 24 / 3.2 = 7.5 L/min.\n\nDistractor checks:\nChoice A: 7.5 (correct)\nChoice B: (24 + 18.5) / 3.2 = 42.5 / 3.2 = 13.28 -> 13.3 (added the y-intercept)\nChoice C: 3.2 * 24 = 76.8 (multiplied instead of divided)\nChoice D: 3.2(24) + 18.5 = 76.8 + 18.5 = 95.3 (plugged 24 in as x)\n\nExactly one choice is correct: A.",
+      "answer": "A",
+      "accept": null,
+      "shortcut": {
+        "technique": "delta-change",
+        "trick": "For a change in output, divide by the slope and ignore the constant: $\\Delta x = \\frac{\\Delta y}{m} = \\frac{24}{3.2} = 7.5$.",
+        "steps": [
+          "Identify that the question asks for a change in input, so use $\\Delta y = m \\Delta x$.",
+          "Substitute the slope $3.2$ and $\\Delta y = 24$: $24 = 3.2 \\Delta x$.",
+          "Solve for $\\Delta x$: $\\Delta x = \\frac{24}{3.2} = 7.5$."
+        ],
+        "trap": "Plugging $24$ in for $x$ in the equation to calculate $\\hat{y} = 3.2(24) + 18.5 = 95.3$, treating the output increase as an input value.",
+        "trapChoice": "D"
+      },
+      "distractors": [
+        {
+          "choice": "B",
+          "why": "Included the constant term $18.5$ in the change calculation: solved $(24 + 18.5) / 3.2 \\approx 13.3$."
+        },
+        {
+          "choice": "C",
+          "why": "Multiplied the desired increase by the slope ($3.2 \\times 24 = 76.8$) instead of dividing."
+        },
+        {
+          "choice": "D",
+          "why": "Substituted $24$ for the input $x$ and computed $\\hat{y} = 3.2(24) + 18.5 = 95.3$."
+        }
+      ],
+      "explanation": "In any linear model $\\hat{y} = mx + b$, the slope $m$ represents the rate of change of the output with respect to the input:\n\n$$m = \\frac{\\Delta y}{\\Delta x}$$\n\nThis means that the change in output $\\Delta y$ across a change in input $\\Delta x$ is given by:\n\n$$\\Delta y = m \\cdot \\Delta x$$\n\nThe constant term $b = 18.5$ represents the baseline output and does not affect changes between two states.\n\nSubstitute $m = 3.2$ and the desired increase $\\Delta y = 24$:\n\n$$24 = 3.2 \\cdot \\Delta x$$\n\n$$\\Delta x = \\frac{24}{3.2} = 7.5$$\n\nTo increase the mass of dissolved solids removed by $24\\text{ grams}$, the flow rate must increase by $7.5\\text{ L/min}$.",
+      "verify": {
+        "fn": "v => approx(24 / 3.2, Number(v))",
+        "values": {
+          "A": "7.5",
+          "B": "13.3",
+          "C": "76.8",
+          "D": "95.3"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 70,
+      "passage": null,
+      "stem": "An aerospace engineer measured the aerodynamic drag force $F$, in newtons, on a drone component at various airspeeds $v$, in meters per second ($\\text{m/s}$), in a wind tunnel. The recorded data are shown in the table below:\n\n$$\\begin{array}{|c|c|}\n\\hline\n\\text{Airspeed }(v\\text{, m/s}) & \\text{Drag force }(F\\text{, newtons}) \\\\\n\\hline\n10 & 35 \\\\\n20 & 140 \\\\\n30 & 315 \\\\\n40 & 560 \\\\\n50 & 875 \\\\\n\\hline\n\\end{array}$$\n\nWhich of the following functions best models the relationship between the airspeed $v$ and the drag force $F$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "F = 10.5v - 70"
+        },
+        {
+          "id": "B",
+          "text": "F = 35(2)^{\\frac{v-10}{10}}"
+        },
+        {
+          "id": "C",
+          "text": "F = 0.35v^2"
+        },
+        {
+          "id": "D",
+          "text": "F = 0.70v^2 - 35"
+        }
+      ],
+      "workings": "Let us check each model against the table data:\n(10, 35), (20, 140), (30, 315), (40, 560), (50, 875).\n\nFirst differences in F for Delta v = 10:\n140 - 35 = 105\n315 - 140 = 175\n560 - 315 = 245\n875 - 560 = 315\n\nSecond differences:\n175 - 105 = 70\n245 - 175 = 70\n315 - 245 = 70\n\nBecause the second differences are constant, the data is modeled by a quadratic function: F = a v^2.\nUsing (10, 35):\n35 = a(10)^2 = 100a => a = 0.35.\n\nTesting other choices:\nChoice A: F = 10.5(10) - 70 = 35, F = 10.5(20) - 70 = 140, but at v = 30: F = 10.5(30) - 70 = 245 != 315.\nChoice B: At v = 20: F = 35(2)^1 = 70 != 140.\nChoice C: F = 0.35(10)^2 = 35, 0.35(20)^2 = 140, 0.35(30)^2 = 315, 0.35(40)^2 = 560, 0.35(50)^2 = 875. Matches all points perfectly.\nChoice D: At v = 10: F = 0.70(100) - 35 = 35, but at v = 20: F = 0.70(400) - 35 = 245 != 140.\n\nTherefore, Choice C is the only correct model.",
+      "answer": "C",
+      "accept": null,
+      "shortcut": {
+        "technique": "backsolve",
+        "trick": "Plug in a later point like $v = 30$ from the table; only $0.35(30)^2 = 315$ matches the required drag force.",
+        "steps": [
+          "Notice choices A, C, and D all match at $v = 10$.",
+          "Test $v = 30$, where the table requires $F = 315$.",
+          "Calculate $0.35(30)^2 = 315$, which immediately eliminates the other models."
+        ],
+        "trap": "Checking only the first one or two data points, which causes linear and incorrect quadratic models to look correct.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Calculated the slope using only the first two data points ($m = 10.5$) and mistakenly assumed the relationship is linear."
+        },
+        {
+          "choice": "B",
+          "why": "Assumed an exponential doubling relationship with base 2 based on $v = 10$, which gives $F = 70$ at $v = 20$ instead of $140$."
+        },
+        {
+          "choice": "D",
+          "why": "Substituted $v = 10$ into $F = 0.70v^2 - 35$ and found it matched $35$, without checking subsequent points where it fails."
+        }
+      ],
+      "explanation": "To determine what type of function best models the data, look at the changes in the drag force $F$ for equal step increases in airspeed ($\\Delta v = 10\\text{ m/s}$):\n\n- From $v = 10$ to $v = 20$: $\\Delta F = 140 - 35 = 105$\n- From $v = 20$ to $v = 30$: $\\Delta F = 315 - 140 = 175$\n- From $v = 30$ to $v = 40$: $\\Delta F = 560 - 315 = 245$\n- From $v = 40$ to $v = 50$: $\\Delta F = 875 - 560 = 315$\n\nBecause the first differences are not constant, the relationship cannot be linear. Next, compute the second differences:\n\n- $175 - 105 = 70$\n- $245 - 175 = 70$\n- $315 - 245 = 70$\n\nConstant second differences indicate that the relationship between $v$ and $F$ is quadratic: $F = a v^2$.\n\nSubstitute the point $(10, 35)$ to determine $a$:\n\n$$35 = a(10)^2 = 100a \\implies a = 0.35$$\n\nVerifying with the remaining data points:\n- $v = 20$: $0.35(20^2) = 0.35(400) = 140$\n- $v = 30$: $0.35(30^2) = 0.35(900) = 315$\n- $v = 40$: $0.35(40^2) = 0.35(1600) = 560$\n- $v = 50$: $0.35(50^2) = 0.35(2500) = 875$\n\nAll points fit the model $F = 0.35v^2$.",
+      "verify": {
+        "fn": "obj => { const o = typeof obj === 'string' ? JSON.parse(obj) : obj; const evalF = v => { if (o.type === 'linear') return o.m * v + o.b; if (o.type === 'exp') return o.a * Math.pow(o.b, (v - 10) / 10); if (o.type === 'quad') return o.a * v * v + o.c; return NaN; }; const pts = [[10, 35], [20, 140], [30, 315], [40, 560], [50, 875]]; return pts.every(([v, f]) => approx(evalF(v), f)); }",
+        "values": {
+          "A": "{\"type\":\"linear\",\"m\":10.5,\"b\":-70}",
+          "B": "{\"type\":\"exp\",\"a\":35,\"b\":2}",
+          "C": "{\"type\":\"quad\",\"a\":0.35,\"c\":0}",
+          "D": "{\"type\":\"quad\",\"a\":0.7,\"c\":-35}"
+        }
+      },
+      "newTechnique": null
+    }
+  ]
+}

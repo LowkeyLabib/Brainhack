@@ -1,0 +1,418 @@
+exam: sat
+section: math
+domain: problem-solving-data
+skill: percentages
+items:
+  - id: sat-m-psd-pct-0001
+    rev: 1
+    difficulty: 2
+    timeSec: 45
+    format: mcq
+    stem: During a seasonal sale, a hardware store applied a 20% discount to all power tools. If the sale price of a cordless drill was \$96.00, what was the original price of the cordless drill before the discount?
+    choices:
+      - id: A
+        text: \$115.20
+      - id: B
+        text: \$116.00
+      - id: C
+        text: \$120.00
+      - id: D
+        text: \$125.00
+    answer: C
+    shortcut:
+      technique: target-the-ask
+      trick: "A $20\\%$ discount means \\$96 is $80\\%$ of the original price, so divide by $0.80$: $96 \\div 0.8 = 120$."
+      steps:
+        - Recognize that the sale price represents $100\% - 20\% = 80\%$ of original
+        - Calculate $96 \div 0.80 = 120$
+      trap: Adding 20% of $96 ($96 \times 1.20 = 115.20) instead of dividing by 0.80.
+      trapChoice: A
+    distractors:
+      A: Calculated $20\%$ of the sale price and added it ($96 \times 1.20 = 115.20$), failing to realize the $20\%$ discount was applied to the larger original price.
+      B: Simply added \$20 to the discounted price of \$96 instead of treating 20 as a percentage.
+      D: Treated \$96 as if it were the result of a different discount or divided by an incorrect decimal.
+    explanation: |-
+      Let $x$ represent the original price of the cordless drill.
+  
+      A $20\%$ discount means the customer pays $100\% - 20\% = 80\%$ of the original price:
+  
+      $$0.80x = 96$$
+  
+      Solve for $x$ by dividing both sides by $0.80$:
+  
+      $$x = \frac{96}{0.80} = 120$$
+  
+      The original price of the drill was \$120.00.
+    verify:
+      fn: ans => approx(96 / (1 - 0.20), ans)
+      values:
+        A: 115.2
+        B: 116
+        C: 120
+        D: 125
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-psd-pct-0002
+    rev: 1
+    difficulty: 3
+    timeSec: 50
+    format: mcq
+    stem: The retail price of a brand of headphones increased by 20% from January to June, and then decreased by 15% from June to December. What was the overall percent change in the price of the headphones from January to December?
+    choices:
+      - id: A
+        text: A 2% decrease
+      - id: B
+        text: A 2% increase
+      - id: C
+        text: A 5% increase
+      - id: D
+        text: A 35% increase
+    answer: B
+    shortcut:
+      technique: plug-clean-number
+      trick: "Start with \\$100: $100 \\times 1.20 = 120$, then $120 \\times 0.85 = 102$, giving a net $2\\%$ increase."
+      steps:
+        - "Pick $100$ as the starting price: $100 \\times 1.20 = 120$"
+        - "Apply the $15\\%$ decrease: $120 \\times 0.85 = 102$"
+        - "Compare with $100$: an increase of $2$, or $2\\%$"
+      trap: Subtracting the percentages directly (20% - 15% = 5%) rather than multiplying the consecutive multipliers.
+      trapChoice: C
+    distractors:
+      A: Correctly determined the magnitude of $2\%$ change but reversed the direction, mistaking an increase for a decrease.
+      C: Subtracted the percentages directly ($20\% - 15\% = 5\%$), ignoring that the $15\%$ decrease applies to the higher June price rather than the initial January price.
+      D: Added the two percentage amounts together ($20\% + 15\% = 35\%$) rather than treating the second change as a decrease.
+    explanation: |-
+      To determine the overall percent change across successive percentage adjustments, multiply the growth factors.
+  
+      Let the initial price in January be $P$.
+      - An increase of $20\%$ corresponds to a multiplier of $1 + 0.20 = 1.20$.
+      - A decrease of $15\%$ corresponds to a multiplier of $1 - 0.15 = 0.85$.
+  
+      The final price in December is:
+  
+      $$P_{\text{final}} = P \times 1.20 \times 0.85 = P \times 1.02$$
+  
+      A multiplier of $1.02$ represents $1 + 0.02$, which is an overall increase of $2\%$.
+  
+      Alternatively, pick a clean starting value of \$100:
+      1. After a $20\%$ increase, the price is \$120.
+      2. A $15\%$ decrease of \$120 is $0.15 \times 120 = 18$.
+      3. The price becomes $120 - 18 = 102$.
+  
+      From \$100 to \$102 is an increase of $2\%$.
+    verify:
+      fn: ans => approx((1.20 * 0.85 - 1) * 100, ans)
+      values:
+        A: -2
+        B: 2
+        C: 5
+        D: 35
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-psd-pct-0003
+    rev: 1
+    difficulty: 1
+    timeSec: 35
+    format: mcq
+    stem: In an inventory audit, a warehouse manager noted that there were 180 boxes of packing tape on Monday. After a delivery arrived on Tuesday, there were 225 boxes of packing tape. By what percentage did the number of boxes of packing tape increase from Monday to Tuesday?
+    choices:
+      - id: A
+        text: 20%
+      - id: B
+        text: 25%
+      - id: C
+        text: 45%
+      - id: D
+        text: 125%
+    answer: B
+    shortcut:
+      technique: target-the-ask
+      trick: "Divide the change by the original amount: $\\frac{225 - 180}{180} = \\frac{45}{180} = 0.25 = 25\\%$."
+      steps:
+        - "Find the increase: $225 - 180 = 45$"
+        - "Divide by the starting value: $\\frac{45}{180} = 0.25 = 25\\%$"
+      trap: Dividing the increase of 45 by the new total 225 instead of the starting base 180, yielding 20%.
+      trapChoice: A
+    distractors:
+      A: Divided the increase by the final number of boxes ($45 / 225 = 0.20$) instead of the original number ($180$).
+      C: Reported the absolute difference in boxes ($225 - 180 = 45$) rather than calculating the percentage increase.
+      D: Calculated the final amount as a percentage of the original amount ($225 / 180 = 125\%$) rather than the percentage increase.
+    explanation: |-
+      To find the percentage increase, divide the difference between the new value and the original value by the original value, then convert to a percentage:
+  
+      $$\text{Percent Increase} = \frac{\text{New} - \text{Original}}{\text{Original}} \times 100\%$$
+  
+      Substitute the given quantities:
+  
+      $$\text{Percent Increase} = \frac{225 - 180}{180} \times 100\% = \frac{45}{180} \times 100\% = 0.25 \times 100\% = 25\%$$
+  
+      The number of boxes increased by $25\%$.
+    verify:
+      fn: p => approx((225 - 180) / 180 * 100, p)
+      values:
+        A: 20
+        B: 25
+        C: 45
+        D: 125
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-psd-pct-0004
+    rev: 1
+    difficulty: 1
+    timeSec: 30
+    format: grid
+    stem: A small business allocated \$4,500 of its \$18,000 monthly operating budget to marketing. What percentage of the monthly operating budget was allocated to marketing? (Disregard the percent symbol when entering your response. For example, if your answer is 12%, enter 12.)
+    answer:
+      value: "25"
+      accept:
+        - "25"
+    shortcut:
+      technique: target-the-ask
+      trick: "Divide the part by the total: $\\frac{4{,}500}{18{,}000} = \\frac{1}{4} = 25\\%$."
+      steps:
+        - "Set up the ratio: $\\frac{4{,}500}{18{,}000}$"
+        - Simplify to $\frac{1}{4}$, which equals $25\%$
+      trap: Inverting the fraction or forgetting to multiply by 100 to convert to a percent.
+    explanation: |-
+      To determine what percentage the marketing allocation represents of the total monthly budget, divide the part by the whole and multiply by $100\%$:
+  
+      $$\text{Percentage} = \frac{\text{Marketing Budget}}{\text{Total Budget}} \times 100\%$$
+  
+      Substitute the given values:
+  
+      $$\text{Percentage} = \frac{4{,}500}{18{,}000} \times 100\% = 0.25 \times 100\% = 25\%$$
+  
+      Therefore, $25\%$ of the monthly operating budget was allocated to marketing.
+    verify:
+      fn: ans => approx((4500 / 18000) * 100, ans)
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-psd-pct-0005
+    rev: 1
+    difficulty: 3
+    timeSec: 50
+    format: grid
+    stem: The number of members in Club A is 25% greater than the number of members in Club B. The number of members in Club B is $k\%$ of the number of members in Club A. What is the value of $k$?
+    answer:
+      value: "80"
+      accept:
+        - "80"
+    shortcut:
+      technique: plug-clean-number
+      trick: Let Club B have $100$ members, so Club A has $125$; then $\frac{100}{125} = 0.80 = 80\%$.
+      steps:
+        - Set $B = 100$, so $A = 100 \times 1.25 = 125$
+        - "Find $B$ as a fraction of $A$: $\\frac{100}{125} = \\frac{4}{5} = 0.80$"
+        - "Convert to a percent: $80\\%$, so $k = 80$"
+      trap: Assuming that if A is 25% greater than B, then B must be 25% less than A (yielding 75 instead of 80).
+    explanation: |-
+      Let $B$ be the number of members in Club B, and let $A$ be the number of members in Club A.
+  
+      Since Club A has $25\%$ more members than Club B:
+  
+      $$A = 1.25B$$
+  
+      We need to find what percent Club B is of Club A, which means solving for $\frac{B}{A} \times 100\%$:
+  
+      $$\frac{B}{A} = \frac{B}{1.25B} = \frac{1}{1.25} = \frac{1}{\frac{5}{4}} = \frac{4}{5} = 0.80$$
+  
+      Converting $0.80$ to a percentage gives $80\%$. Therefore, $k = 80$.
+  
+      *Check with numbers:*
+      If Club B has $100$ members, Club A has $125$ members. The percentage of Club A's membership represented by Club B is:
+  
+      $$\frac{100}{125} \times 100 = 80$$
+    verify:
+      fn: k => approx((1 / 1.25) * 100, k)
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-psd-pct-0006
+    rev: 1
+    difficulty: 4
+    timeSec: 75
+    format: mcq
+    stem: A laboratory tested two water filtration systems, System A and System B. Initially, the daily volume of water filtered by System A was 60% greater than the daily volume filtered by System B. After engineers modified both systems, the daily volume filtered by System A decreased by 25%, while the daily volume filtered by System B decreased by 20%. After the modifications, the daily volume of water filtered by System A was what percent greater than the daily volume filtered by System B?
+    choices:
+      - id: A
+        text: 15%
+      - id: B
+        text: 35%
+      - id: C
+        text: 50%
+      - id: D
+        text: 150%
+    answer: C
+    shortcut:
+      technique: plug-clean-number
+      trick: Assign System B an initial volume of 100, then follow the concrete numbers step by step.
+      steps:
+        - Let initial $B = 100$, which makes initial $A = 160$.
+        - "Apply the decreases: modified $A = 160 \\times 0.75 = 120$ and modified $B = 100 \\times 0.80 = 80$."
+        - "Compute the percent greater: $\\frac{120 - 80}{80} \\times 100\\% = 50\\%$."
+      trap: Calculating what percent System A is of System B (120 / 80 = 150%) rather than what percent greater it is.
+      trapChoice: D
+    distractors:
+      A: "Combined the percentage changes by direct addition and subtraction: $(60\\% - 25\\%) - 20\\% = 15\\%$."
+      B: Subtracted System A's 25% decrease from its initial 60% advantage ($60\% - 25\% = 35\%$) while ignoring the change to System B.
+      D: Calculated the percentage of System B's volume that System A represents ($\frac{120}{80} \times 100\% = 150\%$) instead of the percentage by which it exceeds System B.
+    explanation: |-
+      To solve this problem easily, choose a clean starting value for System B.
+  
+      Assume the initial daily volume filtered by System B is $100\text{ gallons}$.
+  
+      Because System A initially filters 60% more water than System B:
+      $$\text{Initial } A = 100 \times (1 + 0.60) = 160\text{ gallons}$$
+  
+      Next, calculate each system's volume after the modifications:
+      - System A decreases by 25%: $160 \times (1 - 0.25) = 160 \times 0.75 = 120\text{ gallons}$
+      - System B decreases by 20%: $100 \times (1 - 0.20) = 80\text{ gallons}$
+  
+      To find what percent greater System A is than System B, divide the difference between their new volumes by System B's new volume:
+      $$\frac{120 - 80}{80} \times 100\% = \frac{40}{80} \times 100\% = 50\%$$
+  
+      After the modifications, System A filtered 50% more water per day than System B.
+    verify:
+      fn: v => approx(((1.60 * 0.75 - 1.00 * 0.80) / (1.00 * 0.80)) * 100, v)
+      values:
+        A: 15
+        B: 35
+        C: 50
+        D: 150
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-psd-pct-0007
+    rev: 1
+    difficulty: 4
+    timeSec: 85
+    format: mcq
+    stem: A researcher recorded the number of visitors to a wildlife reserve over three consecutive years. In Year 2, the number of visitors increased by $p\%$ compared to Year 1, where $p > 0$. In Year 3, the number of visitors decreased by $q\%$ compared to Year 2. If the number of visitors in Year 3 was equal to the number of visitors in Year 1, which of the following equations correctly expresses $q$ in terms of $p$?
+    choices:
+      - id: A
+        text: $q = p$
+      - id: B
+        text: $q = \frac{p}{100 + p}$
+      - id: C
+        text: $q = \frac{100p}{100 - p}$
+      - id: D
+        text: $q = \frac{100p}{100 + p}$
+    answer: D
+    shortcut:
+      technique: plug-clean-number
+      trick: "Pick a clean value like $p = 100$: doubling the total requires a $50\\%$ decrease to return to the original, so find the formula giving $q = 50$."
+      steps:
+        - Let Year 1 have 100 visitors and choose $p = 100$, so Year 2 has 200 visitors.
+        - To return to 100 visitors in Year 3, the count must drop by 100 out of 200, meaning $q = 50$.
+        - Plug $p = 100$ into the choices; only $\frac{100(100)}{100 + 100} = 50$ produces $50$.
+      trap: Assuming that a percentage increase of $p\%$ is undone by an identical percentage decrease of $p\%$ ($q = p$).
+      trapChoice: A
+    distractors:
+      A: Assumed that an increase of $p\%$ is reversed by an equal decrease of $p\%$, failing to account for the larger base in Year 2.
+      B: Found the decimal fraction $\frac{q}{100}$ rather than the percentage $q$, omitting the multiplier of 100.
+      C: Made a sign error when solving the algebraic equation, using $100 - p$ in the denominator instead of $100 + p$.
+    explanation: |-
+      Let $V_1$ represent the number of visitors in Year 1.
+  
+      In Year 2, the number of visitors increases by $p\%$:
+      $$V_2 = V_1 \left(1 + \frac{p}{100}\right)$$
+  
+      In Year 3, the number of visitors decreases by $q\%$ relative to Year 2:
+      $$V_3 = V_2 \left(1 - \frac{q}{100}\right) = V_1 \left(1 + \frac{p}{100}\right)\left(1 - \frac{q}{100}\right)$$
+  
+      Since the number of visitors in Year 3 equals the number in Year 1, set $V_3 = V_1$:
+      $$V_1 = V_1 \left(1 + \frac{p}{100}\right)\left(1 - \frac{q}{100}\right)$$
+  
+      Divide both sides by $V_1$:
+      $$1 = \left(\frac{100 + p}{100}\right)\left(1 - \frac{q}{100}\right)$$
+  
+      Multiply both sides by $\frac{100}{100 + p}$:
+      $$1 - \frac{q}{100} = \frac{100}{100 + p}$$
+  
+      Isolate $\frac{q}{100}$:
+      $$\frac{q}{100} = 1 - \frac{100}{100 + p} = \frac{(100 + p) - 100}{100 + p} = \frac{p}{100 + p}$$
+  
+      Multiply by 100 to solve for $q$:
+      $$q = \frac{100p}{100 + p}$$
+    verify:
+      fn: q => { const p = 25; const y1 = 100; const y2 = y1 * (1 + p / 100); const y3 = y2 * (1 - q / 100); return approx(y1, y3); }
+      values:
+        A: 25
+        B: 0.2
+        C: 33.333333333333336
+        D: 20
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-psd-pct-0008
+    rev: 1
+    difficulty: 3
+    timeSec: 60
+    format: mcq
+    stem: A customer purchased an electric guitar that was on sale for 30% off its original price. A sales tax of 8% was applied to the discounted price. If the customer paid a final total of \$189.00 including sales tax, what was the original price of the guitar before the discount and sales tax?
+    choices:
+      - id: A
+        text: \$227.50
+      - id: B
+        text: \$242.31
+      - id: C
+        text: \$245.70
+      - id: D
+        text: \$250.00
+    answer: D
+    shortcut:
+      technique: target-the-ask
+      trick: Combine consecutive percentage multipliers into a single factor, then divide the final price by that factor.
+      steps:
+        - "Multiply the discount factor by the tax factor: $0.70 \\times 1.08 = 0.756$."
+        - "Divide the total paid by the combined factor: $\\frac{189}{0.756} = 250$."
+      trap: Finding the pre-tax price (\$175) and then incorrectly adding 30% to it ($175 \times 1.30 = 227.50$) instead of dividing by 0.70.
+      trapChoice: A
+    distractors:
+      A: Determined the pre-tax price correctly as \$175.00, but attempted to reverse the 30% discount by multiplying \$175.00 by 1.30 instead of dividing by 0.70.
+      B: Subtracted the percentages directly ($-30\% + 8\% = -22\%$) and divided \$189.00 by $0.78$.
+      C: Ignored the sales tax entirely and multiplied the final price of \$189.00 by 1.30.
+    explanation: |-
+      Let $x$ represent the original price of the guitar before any discount or sales tax.
+  
+      A discount of 30% reduces the price to $(1 - 0.30)x = 0.70x$.
+  
+      A sales tax of 8% is then applied to this discounted price, giving a final cost of:
+      $$0.70x \times (1 + 0.08) = 0.70x \times 1.08 = 0.756x$$
+  
+      Set this equal to the final amount paid:
+      $$0.756x = 189$$
+  
+      Solve for $x$:
+      $$x = \frac{189}{0.756} = 250$$
+  
+      The original price of the guitar was \$250.00.
+    verify:
+      fn: v => approx(189 / (0.70 * 1.08), v)
+      values:
+        A: 227.5
+        B: 242.31
+        C: 245.7
+        D: 250
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null

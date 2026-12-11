@@ -1,0 +1,649 @@
+{
+  "blueprint": {
+    "exam": "sat",
+    "section": "rw",
+    "domain": "conventions",
+    "skill": "verb-tense-form",
+    "idPrefix": "sat-rw-con-tense",
+    "description": "Digital SAT Verb Tense and Form questions test whether a verb correctly expresses the timeline of an action (tense), its completion or continuation (aspect), and its grammatical status as a finite predicate versus a non-finite participle or infinitive. The question features a short academic or historical passage with one blank (____) and asks which choice completes the text so that it conforms to the conventions of Standard English.",
+    "subskills": [
+      "Simple past versus simple present: matching explicit temporal anchors (historical dates, 'currently', 'today') and narrative context",
+      "Present perfect ('has/have + past participle') with duration markers indicating actions continuing to the present ('since', 'for decades', 'over the past century')",
+      "Past perfect ('had + past participle') to sequence an action that occurred and finished before another distinct past action",
+      "Finite main verb versus non-finite verbal: avoiding sentence fragments created by lone participles ('-ing') or infinitives ('to + verb')",
+      "Conditional and modal framing: coordinating hypothetical constructions ('would/could + base verb') with past counterfactual clauses",
+      "Standard irregular verb forms and past participles (e.g., 'began' vs. 'begun', 'arose' vs. 'arisen')"
+    ],
+    "techniques": [
+      "timeline-anchor",
+      "earlier-past-had",
+      "ing-is-not-a-verb"
+    ],
+    "traps": [
+      "Using past perfect ('had + verb') for a single historical event simply because it happened long ago",
+      "Choosing present perfect ('has studied') despite a strict, finished past date (e.g., 'in 1945') that mandates simple past",
+      "Selecting a participle ('-ing') or infinitive ('to + verb') that sounds natural rhythmically but creates a sentence fragment lacking a finite verb",
+      "Defaulting to present tense because an academic or scientific topic feels universally true, even though the sentence records a specific past experiment",
+      "Choosing future tense ('will') instead of conditional past ('would') when describing an outcome projected from a past perspective"
+    ],
+    "formats": {
+      "mcq": 20,
+      "grid": 0
+    },
+    "difficulty": {
+      "1": 3,
+      "2": 4,
+      "3": 6,
+      "4": 5,
+      "5": 2
+    },
+    "notes": [
+      "Place the text in `passage` with exactly one blank written as ____, and use the stem: 'Which choice completes the text so that it conforms to the conventions of Standard English?'",
+      "Keep subject-verb number agreement consistent across all four choices (e.g., all choices singular or all plural) so tense, aspect, and verb form are the only tested variables.",
+      "All four options must be variations of the exact same verb lemma (e.g., 'recorded', 'records', 'has recorded', 'recording').",
+      "Every passage must contain an unambiguous clue—such as an explicit date, duration phrase ('since 2010'), or nearby finite verb—making exactly one tense correct."
+    ]
+  },
+  "usage": {
+    "generate": {
+      "calls": 2,
+      "input": 11431,
+      "output": 6711,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.067479,
+      "bdt": 8.434875
+    },
+    "revise": {
+      "calls": 0,
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0,
+      "bdt": 0
+    },
+    "solve": {
+      "calls": 16,
+      "input": 4277,
+      "output": 3198,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.0039786,
+      "bdt": 0.47897249999999997
+    },
+    "critic": {
+      "calls": 8,
+      "input": 14376,
+      "output": 3514,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.047919,
+      "bdt": 5.9898750000000005
+    }
+  },
+  "outcomes": [
+    {
+      "id": "sat-rw-con-tense-0002",
+      "format": "mcq",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "D",
+        "D"
+      ],
+      "key": "D",
+      "flags": [],
+      "stem": "In 1968, Apollo 8 astronaut William Anders ____ the iconic Earthrise photograph, capturing the vivid blue planet rising above the desolate lunar horizon and galvanizing the modern environmental movement. Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "id": "sat-rw-con-tense-0003",
+      "format": "mcq",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "A",
+        "A"
+      ],
+      "key": "A",
+      "flags": [],
+      "stem": "During a 2018 archaeological survey of the Petén jungle in Guatemala, aerial lidar imaging ____ an extensive network of ancient Mayan roadways hidden beneath the dense tree canopy. Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "id": "sat-rw-con-tense-0004",
+      "format": "mcq",
+      "difficulty": 2,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "C",
+        "C"
+      ],
+      "key": "C",
+      "flags": [],
+      "stem": "Since launching its open-access digital archive in 2012, the National Library of Wales ____ thousands of historic manuscripts and photographs freely available to researchers around the globe. Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "id": "sat-rw-con-tense-0001",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "D",
+        "D"
+      ],
+      "key": "D",
+      "flags": [],
+      "stem": "Before oceanographer Sylvia Earle led the first all-female team of aquanauts during the Tektite II mission in 1970, she ____ more than one thousand hours underwater investigating coral reef ecosystems. Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "id": "sat-rw-con-tense-0005",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "B",
+        "B"
+      ],
+      "key": "B",
+      "flags": [],
+      "stem": "When agricultural engineer George Washington Carver began experimenting with crop rotation in the late 1890s, he recognized that planting cotton year after year ____ the fertility of Southern soil unless farmers periodically alternated with nitrogen-fixing legumes. Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "id": "sat-rw-con-tense-0006",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "B",
+        "B"
+      ],
+      "key": "B",
+      "flags": [],
+      "stem": "Commissioned in 1928 to design a new public library for Stockholm, Swedish architect Gunnar Asplund ____ neoclassical proportions with modern functionalist principles, creating an enduring landmark of twentieth-century architecture. Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "id": "sat-rw-con-tense-0007",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "B",
+        "B"
+      ],
+      "key": "B",
+      "flags": [],
+      "stem": "Over the past four decades, marine ecologist Jane Lubchenco ____ rocky intertidal communities along the Pacific coast, gathering crucial empirical data on how keystone predators regulate biodiversity in marine ecosystems. Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "id": "sat-rw-con-tense-0008",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "B",
+        "B"
+      ],
+      "key": "B",
+      "flags": [],
+      "stem": "By the time the James Webb Space Telescope launched into orbit in December 2021, aerospace engineers ____ its sunshield through more than a decade of acoustic and thermal vacuum testing to ensure the membrane would deploy successfully in space. Which choice completes the text so that it conforms to the conventions of Standard English?"
+    }
+  ],
+  "items": [
+    {
+      "format": "mcq",
+      "difficulty": 1,
+      "timeSec": 30,
+      "passage": "In 1968, Apollo 8 astronaut William Anders ____ the iconic Earthrise photograph, capturing the vivid blue planet rising above the desolate lunar horizon and galvanizing the modern environmental movement.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "takes"
+        },
+        {
+          "id": "B",
+          "text": "is taking"
+        },
+        {
+          "id": "C",
+          "text": "has taken"
+        },
+        {
+          "id": "D",
+          "text": "took"
+        }
+      ],
+      "workings": "The sentence begins with the explicit historical time anchor 'In 1968', referring to a finished event in the past. Standard English requires the simple past tense for an action completed at a defined past time. Testing the choices: A ('takes') is simple present; B ('is taking') is present continuous; C ('has taken') is present perfect, which cannot be paired with a specific completed past date; D ('took') is simple past, correctly matching 'In 1968'. Therefore, choice D is the only correct answer.",
+      "answer": "D",
+      "accept": null,
+      "shortcut": {
+        "technique": "timeline-anchor",
+        "trick": "A specific, completed historical date like 'In 1968' requires the simple past tense.",
+        "steps": [
+          "Scan the sentence for temporal clues: 'In 1968' fixes the timeline in the completed past.",
+          "Match the explicit past date to the simple past tense.",
+          "Select 'took' (choice D)."
+        ],
+        "trap": "Selecting 'has taken' because the photograph continues to be famous today, overlooking that an explicit past year requires the simple past.",
+        "trapChoice": "C"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Uses the simple present tense for an event that occurred and concluded at a specific historical point in 1968."
+        },
+        {
+          "choice": "B",
+          "why": "Uses the present continuous tense, which incorrectly portrays a completed 1968 event as ongoing in the present."
+        },
+        {
+          "choice": "C",
+          "why": "Uses the present perfect tense, which cannot be paired with a finished past time anchor like 'In 1968'."
+        }
+      ],
+      "explanation": "The introductory prepositional phrase 'In 1968' anchors the action to a specific, completed point in the past.\n\nIn Standard English, actions completed at a definite time in the past must be expressed in the simple past tense ('took'). Present tenses ('takes', 'is taking') and the present perfect ('has taken') incorrectly shift the timeframe to the present or link it to current time.",
+      "verify": null,
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 1,
+      "timeSec": 35,
+      "passage": "During a 2018 archaeological survey of the Petén jungle in Guatemala, aerial lidar imaging ____ an extensive network of ancient Mayan roadways hidden beneath the dense tree canopy.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "revealed"
+        },
+        {
+          "id": "B",
+          "text": "revealing"
+        },
+        {
+          "id": "C",
+          "text": "to reveal"
+        },
+        {
+          "id": "D",
+          "text": "having revealed"
+        }
+      ],
+      "workings": "The sentence begins with an introductory prepositional phrase ('During a 2018 archaeological survey...'). The main clause subject is 'aerial lidar imaging'. The blank must provide the finite main verb for this subject to form a complete independent clause. Testing the choices: A ('revealed') is a finite past-tense verb that forms a complete sentence; B ('revealing') is a present participle, leaving the clause without a main verb; C ('to reveal') is an infinitive, also non-finite; D ('having revealed') is a non-finite participle phrase. Therefore, choice A is the only option that provides a finite verb.",
+      "answer": "A",
+      "accept": null,
+      "shortcut": {
+        "technique": "ing-is-not-a-verb",
+        "trick": "An independent clause requires a finite verb; an -ing word alone cannot serve as the main verb.",
+        "steps": [
+          "Identify the subject: 'aerial lidar imaging'.",
+          "Notice that the clause lacks a main predicate.",
+          "Eliminate non-finite verbals ('revealing', 'to reveal', 'having revealed') and select finite 'revealed'."
+        ],
+        "trap": "Selecting 'revealing' because the -ing participle sounds descriptive and natural, but it fails to provide the required finite verb for the clause.",
+        "trapChoice": "B"
+      },
+      "distractors": [
+        {
+          "choice": "B",
+          "why": "A present participle cannot serve as the main finite verb of the clause, resulting in a sentence fragment."
+        },
+        {
+          "choice": "C",
+          "why": "An infinitive cannot act as the main finite verb of an independent clause, leaving the subject without a predicate."
+        },
+        {
+          "choice": "D",
+          "why": "A perfect participle verbal phrase cannot function as the primary predicate of the sentence."
+        }
+      ],
+      "explanation": "The sentence contains an introductory prepositional modifier followed by the subject 'aerial lidar imaging.' To avoid a sentence fragment, the main clause requires a finite verb that can serve as its predicate.\n\nChoice A ('revealed') is a finite verb in the simple past tense, completing the independent clause. Choices B, C, and D are non-finite verb forms (participles and an infinitive) that leave the subject without a main verb.",
+      "verify": null,
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 2,
+      "timeSec": 40,
+      "passage": "Since launching its open-access digital archive in 2012, the National Library of Wales ____ thousands of historic manuscripts and photographs freely available to researchers around the globe.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "made"
+        },
+        {
+          "id": "B",
+          "text": "makes"
+        },
+        {
+          "id": "C",
+          "text": "has made"
+        },
+        {
+          "id": "D",
+          "text": "will make"
+        }
+      ],
+      "workings": "The sentence opens with the dependent phrase 'Since launching its open-access digital archive in 2012'. The preposition 'Since' indicates an action or state that commenced at a point in the past (2012) and continues into the present moment. In Standard English, this duration requires the present perfect aspect ('has/have + past participle'). The subject is singular ('the National Library of Wales'). Testing choices: A ('made') is simple past, failing to convey the ongoing nature up to the present; B ('makes') is simple present, omitting the inception in 2012; C ('has made') is singular present perfect, matching 'Since... in 2012'; D ('will make') is future tense. Therefore, C is the correct answer.",
+      "answer": "C",
+      "accept": null,
+      "shortcut": {
+        "technique": "timeline-anchor",
+        "trick": "The duration marker 'Since' signals an action that started in the past and continues to the present, requiring the present perfect 'has made'.",
+        "steps": [
+          "Spot the duration anchor: 'Since launching... in 2012'.",
+          "Recall that 'since + past point' pairs with the present perfect ('has/have + past participle').",
+          "Match the singular subject to 'has made' (choice C)."
+        ],
+        "trap": "Noticing '2012' and choosing the simple past 'made', overlooking that 'Since' denotes an action continuing up to the present.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Uses the simple past tense, which fails to convey that the ongoing availability began in 2012 and continues to the present as signaled by 'Since'."
+        },
+        {
+          "choice": "B",
+          "why": "Uses the simple present tense, omitting the temporal duration established by 'Since launching... in 2012'."
+        },
+        {
+          "choice": "D",
+          "why": "Uses the future tense, which contradicts the context of an archive that was already launched in 2012."
+        }
+      ],
+      "explanation": "The introductory dependent clause begins with 'Since launching... in 2012.' In Standard English, the marker 'since' denotes an action or condition that originated in the past and persists into the present.\n\nThis continuous timeframe mandates the present perfect tense ('has made'). The simple past 'made' (choice A) would imply an action strictly confined to a finished past window, ignoring the continuous duration indicated by 'Since.'",
+      "verify": null,
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 45,
+      "passage": "Before oceanographer Sylvia Earle led the first all-female team of aquanauts during the Tektite II mission in 1970, she ____ more than one thousand hours underwater investigating coral reef ecosystems.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "has logged"
+        },
+        {
+          "id": "B",
+          "text": "logs"
+        },
+        {
+          "id": "C",
+          "text": "is logging"
+        },
+        {
+          "id": "D",
+          "text": "had logged"
+        }
+      ],
+      "workings": "The sentence describes two actions that took place in the past: Sylvia Earle logging underwater hours, and Sylvia Earle leading the Tektite II mission in 1970. The mission is described in the simple past ('led'). The logging of hours happened and was completed prior to that 1970 event ('Before [she] led... she [blank]'). When sequencing an event that occurred before another distinct past event, Standard English calls for the past perfect tense ('had + past participle'). Testing the choices: A ('has logged') is present perfect, which incorrectly links the past milestone directly to the present; B ('logs') and C ('is logging') are present tenses; D ('had logged') is the past perfect, correctly sequencing the earlier past event before the 1970 mission. Choice D is correct.",
+      "answer": "D",
+      "accept": null,
+      "shortcut": {
+        "technique": "earlier-past-had",
+        "trick": "Use 'had + past participle' to show an action that was completed before another past event ('led').",
+        "steps": [
+          "Identify the timeline: Earle 'led' the mission in 1970 (simple past).",
+          "Determine that her underwater hours accumulated prior to that 1970 mission.",
+          "Choose the past perfect 'had logged' (choice D) to sequence the earlier past action."
+        ],
+        "trap": "Choosing 'has logged' because it describes accumulated experience, forgetting that present perfect connects to the present rather than a point before 1970.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Uses the present perfect tense, which improperly anchors the completion of the dives to the present day rather than before the 1970 mission."
+        },
+        {
+          "choice": "B",
+          "why": "Uses the simple present tense, which clashes with the historical narrative established by the past-tense verb 'led'."
+        },
+        {
+          "choice": "C",
+          "why": "Uses the present progressive tense, inappropriately framing an action completed prior to 1970 as ongoing now."
+        }
+      ],
+      "explanation": "The dependent clause sets a clear past reference point: Sylvia Earle 'led' an aquanaut team in 1970. The main clause describes an experience that occurred prior to that 1970 event.\n\nTo establish that one past action occurred and concluded before another past action, Standard English requires the past perfect tense ('had logged'). The present perfect 'has logged' (choice A) is incorrect because it bridges the past to the present day, rather than to the historical 1970 milestone.",
+      "verify": null,
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 45,
+      "passage": "When agricultural engineer George Washington Carver began experimenting with crop rotation in the late 1890s, he recognized that planting cotton year after year ____ the fertility of Southern soil unless farmers periodically alternated with nitrogen-fixing legumes.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "will ruin"
+        },
+        {
+          "id": "B",
+          "text": "would ruin"
+        },
+        {
+          "id": "C",
+          "text": "has ruined"
+        },
+        {
+          "id": "D",
+          "text": "ruins"
+        }
+      ],
+      "workings": "The narrative is framed in the past: 'began experimenting' and 'recognized that'. Carver's recognition in the late 1890s concerned a potential future outcome viewed from that past perspective ('unless farmers periodically alternated'). In indirect discourse or conditional projections originating in the past, the modal auxiliary 'would' (future-in-the-past / past conditional) is required rather than the present modal 'will'. Testing choices: A ('will ruin') uses the present modal, creating an improper tense shift away from 'began' and 'recognized'; B ('would ruin') correctly provides the future-in-the-past modal; C ('has ruined') indicates a completed present result; D ('ruins') is simple present, clashing with the past-tense frame. Therefore, B is correct.",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "timeline-anchor",
+        "trick": "In a sentence framed by past verbs ('began', 'recognized'), a projected future outcome uses 'would', not 'will'.",
+        "steps": [
+          "Check the narrative tense: 'began' and 'recognized' establish a past timeframe.",
+          "Identify the projection: Carver is anticipating a prospective result from that past standpoint.",
+          "Select the past modal 'would ruin' (choice B) rather than present 'will ruin'."
+        ],
+        "trap": "Choosing 'will ruin' to describe a future outcome, failing to shift into the conditional past ('would') required by the past-tense framing ('recognized').",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Uses the present-perspective modal 'will' instead of the past conditional 'would', clashing with the past-tense frame verbs 'began' and 'recognized'."
+        },
+        {
+          "choice": "C",
+          "why": "Uses the present perfect tense, which describes an already-completed occurrence rather than a prospective hypothetical outcome."
+        },
+        {
+          "choice": "D",
+          "why": "Uses the simple present tense, which breaks the past-tense narrative established by 'began', 'recognized', and 'alternated'."
+        }
+      ],
+      "explanation": "The governing verbs of the sentence ('began' and 'recognized') place Carver's thoughts firmly in the historical past. Carver is projecting a future consequence (soil depletion) as viewed from his vantage point in the late 1890s.\n\nWhen projecting a future consequence or conditional outcome from a past perspective, Standard English requires the modal 'would' ('would ruin') rather than the present modal 'will' ('will ruin'). Choices C and D improperly introduce present tenses into a historical narrative.",
+      "verify": null,
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 40,
+      "passage": "Commissioned in 1928 to design a new public library for Stockholm, Swedish architect Gunnar Asplund ____ neoclassical proportions with modern functionalist principles, creating an enduring landmark of twentieth-century architecture.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "combining"
+        },
+        {
+          "id": "B",
+          "text": "combined"
+        },
+        {
+          "id": "C",
+          "text": "to combine"
+        },
+        {
+          "id": "D",
+          "text": "having combined"
+        }
+      ],
+      "workings": "1. Analyze the sentence structure: 'Commissioned in 1928 to design a new public library for Stockholm' is a participial modifier setting up the subject 'Swedish architect Gunnar Asplund'.\n2. Following the blank, the phrase is 'neoclassical proportions with modern functionalist principles', followed by another modifier ', creating an enduring landmark...'\n3. The sentence currently lacks a main finite verb for the subject 'Gunnar Asplund'. Without a finite verb, the sentence is a fragment.\n4. Evaluate choices:\n- A ('combining'): A present participle. Non-finite; results in a sentence fragment.\n- B ('combined'): Simple past finite verb. Provides the necessary predicate for 'Gunnar Asplund'.\n- C ('to combine'): An infinitive. Non-finite; results in a sentence fragment.\n- D ('having combined'): A perfect participle. Non-finite; results in a sentence fragment.\nTherefore, B is the only grammatically complete choice.",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "ing-is-not-a-verb",
+        "trick": "A complete sentence requires a finite main verb; participles ending in '-ing' or infinitives cannot stand alone as the predicate.",
+        "steps": [
+          "Scan the sentence: the subject is 'Swedish architect Gunnar Asplund', flanked by two participial modifying phrases.",
+          "Check whether the sentence has a main verb: without one in the blank, it is an incomplete sentence fragment.",
+          "Eliminate non-finite verbals ('combining', 'to combine', 'having combined') and pick the finite past verb 'combined'."
+        ],
+        "trap": "Choosing the participle 'combining' because it flows smoothly with the surrounding modifiers, leaving the sentence without a main verb.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Creates a sentence fragment because a present participle ('combining') cannot serve as the finite main verb of an independent clause."
+        },
+        {
+          "choice": "C",
+          "why": "Creates a sentence fragment because an infinitive ('to combine') cannot act as the main predicate for the subject."
+        },
+        {
+          "choice": "D",
+          "why": "Creates a sentence fragment because a compound participle ('having combined') is non-finite and cannot establish an independent clause."
+        }
+      ],
+      "explanation": "A complete sentence in Standard English requires at least one independent clause containing a grammatical subject and a finite verb. The sentence opens with an introductory participial phrase ('Commissioned in 1928...') modifying the subject 'Swedish architect Gunnar Asplund', and ends with another participial phrase ('creating an enduring landmark...').\n\nTo make the sentence grammatically complete, the blank must supply a finite main verb that links to 'Gunnar Asplund'. Choice B ('combined') is the past-tense finite verb that fulfills this role. All other options ('combining', 'to combine', and 'having combined') are non-finite verbals that turn the entire statement into a sentence fragment.",
+      "verify": null,
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 45,
+      "passage": "Over the past four decades, marine ecologist Jane Lubchenco ____ rocky intertidal communities along the Pacific coast, gathering crucial empirical data on how keystone predators regulate biodiversity in marine ecosystems.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "investigated"
+        },
+        {
+          "id": "B",
+          "text": "has investigated"
+        },
+        {
+          "id": "C",
+          "text": "had investigated"
+        },
+        {
+          "id": "D",
+          "text": "investigates"
+        }
+      ],
+      "workings": "1. Identify the temporal anchor: 'Over the past four decades'.\n2. This time marker denotes an interval that began in the past and continues directly up to the present moment.\n3. In Standard English, an action that begins in the past and extends to or continues into the present requires the present perfect tense ('has/have + past participle').\n4. Evaluate choices:\n- A ('investigated'): Simple past. Denotes a completed action wholly contained in the past, conflicting with 'Over the past four decades' which includes the present.\n- B ('has investigated'): Present perfect. Correctly matches the unfinished time duration that extends into the present.\n- C ('had investigated'): Past perfect. Requires an action completed prior to another past event; there is no secondary past anchor here.\n- D ('investigates'): Simple present. Expresses current habitual action, but does not convey an action spanning across the preceding forty years.\nTherefore, B is correct.",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "timeline-anchor",
+        "trick": "When a time phrase spans from the past through the present (like 'over the past four decades'), use the present perfect ('has/have + participle').",
+        "steps": [
+          "Locate the temporal clue: 'Over the past four decades' spans from forty years ago up to the present moment.",
+          "Recognize that an ongoing period extending to the present requires present perfect tense.",
+          "Select 'has investigated', rejecting simple past ('investigated') and past perfect ('had investigated')."
+        ],
+        "trap": "Choosing simple past 'investigated' by assuming any mention of 'decades' refers strictly to finished past history.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Uses simple past tense, which incorrectly implies the investigation ended in the past rather than extending through the present."
+        },
+        {
+          "choice": "C",
+          "why": "Uses past perfect tense, which requires an action completed before a second past event rather than an ongoing timeline."
+        },
+        {
+          "choice": "D",
+          "why": "Uses simple present tense, which describes a current routine but cannot express an action spanning forty years."
+        }
+      ],
+      "explanation": "The introductory prepositional phrase 'Over the past four decades' establishes a duration that began forty years ago and continues into the present day. In Standard English, when an action or state extends from the past to include the present moment, the present perfect tense ('has/have + past participle') is required.\n\nChoice B ('has investigated') properly employs the present perfect tense to bridge the historical beginning of the research with its ongoing present relevance. Choice A ('investigated') incorrectly frames the work as an event entirely concluded in the past, while Choice C ('had investigated') requires a past reference point that does not exist in the passage.",
+      "verify": null,
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 45,
+      "passage": "By the time the James Webb Space Telescope launched into orbit in December 2021, aerospace engineers ____ its sunshield through more than a decade of acoustic and thermal vacuum testing to ensure the membrane would deploy successfully in space.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "have subjected"
+        },
+        {
+          "id": "B",
+          "text": "had subjected"
+        },
+        {
+          "id": "C",
+          "text": "subjected"
+        },
+        {
+          "id": "D",
+          "text": "subject"
+        }
+      ],
+      "workings": "1. Analyze the timeline and temporal markers: The dependent clause starts with 'By the time the James Webb Space Telescope launched into orbit in December 2021...'\n2. The launch is a completed past event ('launched', simple past).\n3. The main clause describes testing that took place 'through more than a decade' prior to that 2021 launch.\n4. An action that was completed before another specified event in the past must be expressed using the past perfect tense ('had + past participle').\n5. Evaluate choices:\n- A ('have subjected'): Present perfect. Cannot be used to describe an action completed before a past milestone.\n- B ('had subjected'): Past perfect. Accurately indicates that the testing preceded the December 2021 launch.\n- C ('subjected'): Simple past. Fails to convey the antecedent completion of the decade of testing relative to 'launched'.\n- D ('subject'): Present tense. Incompatible with a past timeline.\nTherefore, B is correct.",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "earlier-past-had",
+        "trick": "When an action happened before another past event (signaled by 'By the time [past tense]'), use the past perfect 'had + participle'.",
+        "steps": [
+          "Identify the past anchor: 'By the time the James Webb Space Telescope launched... in December 2021'.",
+          "Determine the sequence: the decade of testing occurred before the 2021 launch.",
+          "Select the past perfect verb 'had subjected' to mark the earlier of the two past events."
+        ],
+        "trap": "Picking simple past 'subjected' and failing to sequence the testing before the 2021 launch date.",
+        "trapChoice": "C"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Uses present perfect tense, which connects past actions to the current moment rather than sequencing an action completed before a past event."
+        },
+        {
+          "choice": "C",
+          "why": "Uses simple past tense, failing to show that the decade of testing concluded prior to the past launch date."
+        },
+        {
+          "choice": "D",
+          "why": "Uses simple present tense, directly contradicting the historical past timeframe established by 'launched in December 2021'."
+        }
+      ],
+      "explanation": "The sentence establishes two distinct events in the past: the decade of testing and the telescope's launch in December 2021. The phrase 'By the time [past event]' indicates that the action in the main clause occurred and concluded prior to the launch.\n\nIn Standard English, an event that occurred before another past milestone must be expressed in the past perfect tense ('had + past participle'). Therefore, choice B ('had subjected') is correct. Choice C ('subjected') treats the two events as simultaneous or undifferentiated, while choice A ('have subjected') incorrectly places the completion of the action in the present.",
+      "verify": null,
+      "newTechnique": null
+    }
+  ]
+}

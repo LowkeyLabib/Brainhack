@@ -1,0 +1,641 @@
+{
+  "blueprint": {
+    "exam": "sat",
+    "section": "math",
+    "domain": "geometry-trig",
+    "skill": "circles",
+    "idPrefix": "sat-m-geo-circ",
+    "description": "Digital SAT Circle questions evaluate standard equations of circles in the xy-plane, converting general quadratic forms into center-radius form by completing the square, and key geometric circle properties. Questions test radii, center coordinates, arc length, sector area, central versus inscribed angles, and tangents intersecting circles.",
+    "subskills": [
+      "Identify the center $(h, k)$ and radius $r$ from the standard equation $(x - h)^2 + (y - k)^2 = r^2$",
+      "Complete the square on quadratic equations of the form $x^2 + y^2 + Ax + By = C$ to determine center or radius",
+      "Calculate arc length or sector area given the central angle in degrees or radians",
+      "Apply central and inscribed angle theorems to find angle measures or intercepted arc lengths",
+      "Use circle tangent properties, such as a tangent line being perpendicular to the radius at the point of tangency",
+      "Determine whether points lie on, inside, or outside a circle, or find circle intersections with horizontal or vertical lines"
+    ],
+    "techniques": [
+      "circle-standard-form",
+      "arc-sector-proportion",
+      "pythagorean-triples"
+    ],
+    "traps": [
+      "Treating the constant on the right side of $(x - h)^2 + (y - k)^2 = r^2$ as the radius instead of $r^2$",
+      "Failing to invert the signs when extracting the center $(h, k)$ from $(x - h)^2 + (y - k)^2 = r^2$",
+      "Forgetting to add $(b/2)^2$ to both sides of the equation when completing the square",
+      "Confusing diameter with radius when computing arc length, circumference, or sector area",
+      "Treating an inscribed angle as equal to the central angle instead of half the measure of the intercepted arc"
+    ],
+    "formats": {
+      "mcq": 14,
+      "grid": 6
+    },
+    "difficulty": {
+      "1": 3,
+      "2": 4,
+      "3": 6,
+      "4": 5,
+      "5": 2
+    },
+    "notes": [
+      "No visual diagrams; describe geometric relationships fully in text (e.g., 'In circle O with radius 5, points A and B lie on the circle...').",
+      "For student-produced numeric questions, ask for clean values or multiples of $\\pi$ (e.g., 'If the area of the sector is $k\\pi$, what is the value of $k$?').",
+      "Clearly indicate whether angles are measured in degrees or radians in the question stem.",
+      "For completing the square items, ensure $x^2$ and $y^2$ share identical coefficients that factor cleanly."
+    ]
+  },
+  "usage": {
+    "generate": {
+      "calls": 2,
+      "input": 13614,
+      "output": 18011,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.1555035,
+      "bdt": 19.4379375
+    },
+    "revise": {
+      "calls": 0,
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0,
+      "bdt": 0
+    },
+    "solve": {
+      "calls": 12,
+      "input": 3299,
+      "output": 1713,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.0022356,
+      "bdt": 0.26590749999999996
+    },
+    "critic": {
+      "calls": 5,
+      "input": 7547,
+      "output": 836,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.017590500000000002,
+      "bdt": 2.1988125
+    }
+  },
+  "outcomes": [
+    {
+      "id": "sat-m-geo-circ-0003",
+      "format": "mcq",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "A",
+        "A"
+      ],
+      "key": "A",
+      "flags": [],
+      "stem": "In the $xy$-plane, the graph of the equation $(x + 4)^2 + (y - 9)^2 = 36$ is a circle. What is the radius of the circle?"
+    },
+    {
+      "id": "sat-m-geo-circ-0001",
+      "format": "grid",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "25",
+        "25"
+      ],
+      "key": "25",
+      "flags": [],
+      "stem": "A circle has a radius of $10$. A sector of the circle has a central angle of $90^\\circ$. The area of the sector is $k\\pi$. What is the value of $k$?"
+    },
+    {
+      "id": "sat-m-geo-circ-0002",
+      "format": "mcq",
+      "difficulty": 2,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "C",
+        "C"
+      ],
+      "key": "C",
+      "flags": [],
+      "stem": "In the $xy$-plane, the equation $x^2 + y^2 - 8x + 6y = 11$ represents a circle. What are the coordinates of the center of the circle?"
+    },
+    {
+      "id": "sat-m-geo-circ-0004",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "B",
+        "B"
+      ],
+      "key": "B",
+      "flags": [],
+      "stem": "In a circle with center $O$, line segment $AB$ is tangent to the circle at point $B$. Point $C$ lies on segment $AO$ and on the circle. If the radius of the circle is $5$ and the length of segment $AB$ is $12$, what is the length of segment $AC$?"
+    },
+    {
+      "id": "sat-m-geo-circ-0005",
+      "format": "grid",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "8",
+        "8"
+      ],
+      "key": "8",
+      "flags": [],
+      "stem": "In the $xy$-plane, the graph of the equation $(x - 3)^2 + (y - 5)^2 = 25$ is a circle. The horizontal line $y = 8$ intersects the circle at two points, $P$ and $Q$. What is the distance between point $P$ and point $Q$?"
+    },
+    {
+      "id": "(rejected #6)",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "rejected",
+      "attempts": 1,
+      "solves": [],
+      "key": "B",
+      "flags": [
+        "pipeline error: budget reached ($0.17 of $0.16437510000000044); stopping"
+      ],
+      "stem": "Points $A$, $B$, and $C$ lie on a circle with center $O$. The measure of inscribed angle $\\angle ABC$ is $40^\\circ$. If the radius of the circle is $9$, what is the length of minor arc $AC$?"
+    },
+    {
+      "id": "(rejected #7)",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "rejected",
+      "attempts": 1,
+      "solves": [],
+      "key": "C",
+      "flags": [
+        "pipeline error: budget reached ($0.17 of $0.16437510000000044); stopping"
+      ],
+      "stem": "In the $xy$-plane, the equation $3x^2 + 3y^2 - 24x + 12y = 15$ defines a circle. What is the diameter of the circle?"
+    },
+    {
+      "id": "(rejected #8)",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "rejected",
+      "attempts": 1,
+      "solves": [],
+      "key": "C",
+      "flags": [
+        "pipeline error: budget reached ($0.17 of $0.16437510000000044); stopping"
+      ],
+      "stem": "In the $xy$-plane, a circle with center $(3, 4)$ is tangent to the $y$-axis. A line passing through the origin $(0, 0)$ is tangent to the circle at point $P$. What is the length of line segment $OP$?"
+    }
+  ],
+  "items": [
+    {
+      "format": "mcq",
+      "difficulty": 1,
+      "timeSec": 30,
+      "passage": null,
+      "stem": "In the $xy$-plane, the graph of the equation $(x + 4)^2 + (y - 9)^2 = 36$ is a circle. What is the radius of the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6$"
+        },
+        {
+          "id": "B",
+          "text": "$12$"
+        },
+        {
+          "id": "C",
+          "text": "$18$"
+        },
+        {
+          "id": "D",
+          "text": "$36$"
+        }
+      ],
+      "workings": "Standard equation of a circle: $(x - h)^2 + (y - k)^2 = r^2$. Here, $r^2 = 36$, so $r = \\sqrt{36} = 6$. Choice A is 6, B is 12 (diameter), C is 18 (36/2), D is 36 (r^2). Exactly A is correct.",
+      "answer": "A",
+      "accept": null,
+      "shortcut": {
+        "technique": "circle-standard-form",
+        "trick": "In $(x - h)^2 + (y - k)^2 = r^2$, the radius is $\\sqrt{r^2} = \\sqrt{36} = 6$.",
+        "steps": [
+          "Identify the constant on the right-hand side of standard form: $r^2 = 36$.",
+          "Take the positive square root: $r = \\sqrt{36} = 6$."
+        ],
+        "trap": "Treating the constant 36 on the right-hand side as the radius itself without taking the square root.",
+        "trapChoice": "D"
+      },
+      "distractors": [
+        {
+          "choice": "B",
+          "why": "Confused the diameter of the circle ($2r = 12$) with the radius."
+        },
+        {
+          "choice": "C",
+          "why": "Divided the right-hand constant by 2 ($36 / 2 = 18$) instead of taking its square root."
+        },
+        {
+          "choice": "D",
+          "why": "Treated the constant on the right side of the equation ($36$) as the radius instead of $r^2$."
+        }
+      ],
+      "explanation": "The standard equation of a circle in the $xy$-plane with center $(h, k)$ and radius $r$ is:\n\n$$(x - h)^2 + (y - k)^2 = r^2$$\n\nComparing the given equation $(x + 4)^2 + (y - 9)^2 = 36$ to the standard form shows that:\n\n$$r^2 = 36$$\n\nTaking the principal square root of both sides gives:\n\n$$r = \\sqrt{36} = 6$$\n\nTherefore, the radius of the circle is $6$.",
+      "verify": {
+        "fn": "r => approx(Math.sqrt(36), r)",
+        "values": {
+          "A": "6",
+          "B": "12",
+          "C": "18",
+          "D": "36"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "grid",
+      "difficulty": 1,
+      "timeSec": 40,
+      "passage": null,
+      "stem": "A circle has a radius of $10$. A sector of the circle has a central angle of $90^\\circ$. The area of the sector is $k\\pi$. What is the value of $k$?",
+      "choices": null,
+      "workings": "Total area of the circle is \\pi r^2 = \\pi (10^2) = 100\\pi. The central angle is 90 degrees out of 360 degrees, which is 90/360 = 1/4 of the circle. Sector area = (1/4)(100\\pi) = 25\\pi. The question specifies area = k\\pi, so k = 25.",
+      "answer": "25",
+      "accept": [
+        "25"
+      ],
+      "shortcut": {
+        "technique": "arc-sector-proportion",
+        "trick": "Multiply the total circle area factor by the angle fraction: $\\frac{90}{360} \\times 10^2 = 25$.",
+        "steps": [
+          "Square the radius to get the full circle factor: $r^2 = 10^2 = 100$.",
+          "Multiply by the angle fraction: $\\frac{90^\\circ}{360^\\circ} \\times 100 = \\frac{1}{4} \\times 100 = 25$."
+        ],
+        "trap": "Using the circumference formula $2\\pi r$ instead of the area formula $\\pi r^2$, which yields $\\frac{1}{4}(20) = 5$.",
+        "trapChoice": null
+      },
+      "distractors": null,
+      "explanation": "The area of a sector with central angle $\\theta$ (in degrees) and radius $r$ is given by:\n\n$$\\text{Area} = \\frac{\\theta}{360^\\circ} \\times \\pi r^2$$\n\nSubstitute $\\theta = 90^\\circ$ and $r = 10$ into the formula:\n\n$$\\text{Area} = \\frac{90^\\circ}{360^\\circ} \\times \\pi (10)^2 = \\frac{1}{4} \\times 100\\pi = 25\\pi$$\n\nSince the area is given as $k\\pi$, the value of $k$ is $25$.",
+      "verify": {
+        "fn": "k => approx((90 / 360) * Math.PI * 10 * 10, k * Math.PI)",
+        "values": null
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 2,
+      "timeSec": 50,
+      "passage": null,
+      "stem": "In the $xy$-plane, the equation $x^2 + y^2 - 8x + 6y = 11$ represents a circle. What are the coordinates of the center of the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(-8, 6)$"
+        },
+        {
+          "id": "B",
+          "text": "$(-4, 3)$"
+        },
+        {
+          "id": "C",
+          "text": "$(4, -3)$"
+        },
+        {
+          "id": "D",
+          "text": "$(8, -6)$"
+        }
+      ],
+      "workings": "Group terms: (x^2 - 8x) + (y^2 + 6y) = 11. Complete the square: (x - 4)^2 - 16 + (y + 3)^2 - 9 = 11 => (x - 4)^2 + (y + 3)^2 = 36. Center is (h, k) = (4, -3). Choices: A is (-8, 6), B is (-4, 3), C is (4, -3), D is (8, -6). Only C is correct.",
+      "answer": "C",
+      "accept": null,
+      "shortcut": {
+        "technique": "circle-standard-form",
+        "trick": "In $x^2 + y^2 + Ax + By = C$, the center is $\\left(-\\frac{A}{2}, -\\frac{B}{2}\\right) = (4, -3)$.",
+        "steps": [
+          "Divide the $x$-coefficient by $-2$: $\\frac{-(-8)}{2} = 4$.",
+          "Divide the $y$-coefficient by $-2$: $\\frac{-(6)}{2} = -3$."
+        ],
+        "trap": "Dividing the coefficients by 2 to get $(-4, 3)$ but forgetting that standard form $(x - h)^2 + (y - k)^2$ inverts the signs to $(h, k)$.",
+        "trapChoice": "B"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Used the linear coefficients directly without dividing by 2 or inverting signs."
+        },
+        {
+          "choice": "B",
+          "why": "Divided the linear coefficients by 2 but forgot to invert the signs when writing $(h, k)$."
+        },
+        {
+          "choice": "D",
+          "why": "Inverted the signs of the linear coefficients but forgot to divide them by 2."
+        }
+      ],
+      "explanation": "To find the center of the circle, complete the square for both $x$ and $y$ terms:\n\n$$x^2 - 8x + y^2 + 6y = 11$$\n\nTake half of the $x$-coefficient ($-8 / 2 = -4$) and square it ($(-4)^2 = 16$). Take half of the $y$-coefficient ($6 / 2 = 3$) and square it ($3^2 = 9$). Add both values to both sides:\n\n$$(x^2 - 8x + 16) + (y^2 + 6y + 9) = 11 + 16 + 9$$\n\n$$(x - 4)^2 + (y + 3)^2 = 36$$\n\nIn standard form $(x - h)^2 + (y - k)^2 = r^2$, the center is $(h, k)$. Therefore, the center of the circle is $(4, -3)$.",
+      "verify": {
+        "fn": "([h, k]) => approx(h, -(-8) / 2) && approx(k, -(6) / 2)",
+        "values": {
+          "A": "[-8, 6]",
+          "B": "[-4, 3]",
+          "C": "[4, -3]",
+          "D": "[8, -6]"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 60,
+      "passage": null,
+      "stem": "In a circle with center $O$, line segment $AB$ is tangent to the circle at point $B$. Point $C$ lies on segment $AO$ and on the circle. If the radius of the circle is $5$ and the length of segment $AB$ is $12$, what is the length of segment $AC$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$7$"
+        },
+        {
+          "id": "B",
+          "text": "$8$"
+        },
+        {
+          "id": "C",
+          "text": "$13$"
+        },
+        {
+          "id": "D",
+          "text": "$18$"
+        }
+      ],
+      "workings": "Segment AB is tangent to the circle at B, so radius OB is perpendicular to AB. Triangle ABO is a right triangle with right angle at B. Leg OB = 5 (radius), leg AB = 12. Hypotenuse AO = sqrt(5^2 + 12^2) = sqrt(25 + 144) = sqrt(169) = 13. Point C lies on segment AO and on the circle, so CO = 5 (radius). Then AC = AO - CO = 13 - 5 = 8. Choices: A is 12 - 5 = 7, B is 8, C is 13 (hypotenuse AO), D is 13 + 5 = 18. Only B is correct.",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "pythagorean-triples",
+        "trick": "Recognize the 5-12-13 right triangle $\\triangle ABO$, then subtract radius $CO = 5$ from hypotenuse $AO = 13$.",
+        "steps": [
+          "A tangent line is perpendicular to the radius at the point of tangency, so $\\angle ABO = 90^\\circ$.",
+          "Use the 5-12-13 Pythagorean triple to find hypotenuse $AO = 13$.",
+          "Subtract the radius $CO = 5$ from $AO$: $AC = 13 - 5 = 8$."
+        ],
+        "trap": "Solving for the hypotenuse $AO = 13$ and selecting it without subtracting radius $CO$ to find segment $AC$.",
+        "trapChoice": "C"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Subtracted the radius from the tangent segment ($12 - 5 = 7$) instead of finding the hypotenuse first."
+        },
+        {
+          "choice": "C",
+          "why": "Found the full length of hypotenuse $AO = 13$ and forgot to subtract radius $CO$ to isolate $AC$."
+        },
+        {
+          "choice": "D",
+          "why": "Added the radius to the hypotenuse ($13 + 5 = 18$) instead of subtracting it from $AO$."
+        }
+      ],
+      "explanation": "A line tangent to a circle is perpendicular to the radius drawn to the point of tangency. Therefore, radius $OB$ is perpendicular to tangent segment $AB$, making $\\triangle ABO$ a right triangle with right angle at $B$.\n\nThe legs of $\\triangle ABO$ are $OB = 5$ and $AB = 12$. Using the Pythagorean theorem (or recognizing the 5-12-13 Pythagorean triple):\n\n$$AO = \\sqrt{OB^2 + AB^2} = \\sqrt{5^2 + 12^2} = \\sqrt{25 + 144} = \\sqrt{169} = 13$$\n\nPoint $C$ lies on segment $AO$ and on the circle, so segment $CO$ is a radius of the circle, meaning $CO = 5$. Since $C$ lies between $A$ and $O$:\n\n$$AC = AO - CO = 13 - 5 = 8$$\n\nThus, the length of segment $AC$ is $8$.",
+      "verify": {
+        "fn": "v => approx(Math.sqrt(12 * 12 + 5 * 5) - 5, v)",
+        "values": {
+          "A": "7",
+          "B": "8",
+          "C": "13",
+          "D": "18"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "grid",
+      "difficulty": 3,
+      "timeSec": 65,
+      "passage": null,
+      "stem": "In the $xy$-plane, the graph of the equation $(x - 3)^2 + (y - 5)^2 = 25$ is a circle. The horizontal line $y = 8$ intersects the circle at two points, $P$ and $Q$. What is the distance between point $P$ and point $Q$?",
+      "choices": null,
+      "workings": "Substitute y = 8 into the circle equation: (x - 3)^2 + (8 - 5)^2 = 25 => (x - 3)^2 + 3^2 = 25 => (x - 3)^2 + 9 = 25 => (x - 3)^2 = 16. Then x - 3 = 4 or x - 3 = -4 => x = 7 or x = -1. The intersection points are (-1, 8) and (7, 8). The distance between P and Q is |7 - (-1)| = 8. Geometrically, center is (3, 5), radius is 5. Line y = 8 is at distance 8 - 5 = 3 from center. By 3-4-5 right triangle, half-chord is 4, full chord is 2 * 4 = 8.",
+      "answer": "8",
+      "accept": [
+        "8"
+      ],
+      "shortcut": {
+        "technique": "pythagorean-triples",
+        "trick": "The line is at distance $|8 - 5| = 3$ from the center; a 3-4-5 triangle gives half the chord as 4, so $PQ = 2 \\times 4 = 8$.",
+        "steps": [
+          "Find the center $(3, 5)$ and radius $r = \\sqrt{25} = 5$.",
+          "Find the perpendicular distance from the center to $y = 8$: $|8 - 5| = 3$.",
+          "Apply the 3-4-5 triangle to find half the chord ($4$), then double it: $2 \\times 4 = 8$."
+        ],
+        "trap": "Calculating the horizontal distance from the center to one intersection point ($4$) and forgetting to double it for the full distance between $P$ and $Q$.",
+        "trapChoice": null
+      },
+      "distractors": null,
+      "explanation": "To find the points of intersection, substitute $y = 8$ into the equation of the circle:\n\n$$(x - 3)^2 + (8 - 5)^2 = 25$$\n\n$$(x - 3)^2 + 3^2 = 25$$\n\n$$(x - 3)^2 + 9 = 25$$\n\nSubtract $9$ from both sides:\n\n$$(x - 3)^2 = 16$$\n\nTake the square root of both sides:\n\n$$x - 3 = 4 \\quad \\text{or} \\quad x - 3 = -4$$\n\n$$x = 7 \\quad \\text{or} \\quad x = -1$$\n\nThus, the points of intersection are $P(-1, 8)$ and $Q(7, 8)$.\n\nSince both points lie on the horizontal line $y = 8$, the distance between them is the difference between their $x$-coordinates:\n\n$$\\text{Distance} = 7 - (-1) = 8$$",
+      "verify": {
+        "fn": "d => approx(2 * Math.sqrt(25 - Math.pow(8 - 5, 2)), d)",
+        "values": null
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 50,
+      "passage": null,
+      "stem": "Points $A$, $B$, and $C$ lie on a circle with center $O$. The measure of inscribed angle $\\angle ABC$ is $40^\\circ$. If the radius of the circle is $9$, what is the length of minor arc $AC$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2\\pi$"
+        },
+        {
+          "id": "B",
+          "text": "$4\\pi$"
+        },
+        {
+          "id": "C",
+          "text": "$8\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$18\\pi$"
+        }
+      ],
+      "workings": "By the Inscribed Angle Theorem, the measure of the intercepted minor arc AC (and therefore the central angle AOC) is twice the inscribed angle: 2 * 40° = 80°. The circumference of the circle is C = 2 * pi * r = 2 * pi * 9 = 18*pi. The length of minor arc AC is (80 / 360) * 18*pi = (2/9) * 18*pi = 4*pi. Testing choices: A gives 2*pi (using 40° instead of 80°), B gives 4*pi (correct), C gives 8*pi (using diameter 18 as radius), D gives 18*pi (sector area). Exactly choice B is correct.",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "arc-sector-proportion",
+        "trick": "Double the inscribed angle to find the central angle ($80^\\circ$), then take $\\frac{80}{360}$ of the circumference.",
+        "steps": [
+          "Find central angle: $\\angle AOC = 2 \\times 40^\\circ = 80^\\circ$.",
+          "Compute circumference: $C = 2\\pi(9) = 18\\pi$.",
+          "Calculate arc length: $\\frac{80^\\circ}{360^\\circ} \\times 18\\pi = 4\\pi$."
+        ],
+        "trap": "Treating the inscribed angle measure as equal to the central angle measure without doubling it, leading to $2\\pi$.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Treated the inscribed angle $40^\\circ$ as the central angle, calculating $\\frac{40}{360} \\times 18\\pi = 2\\pi$."
+        },
+        {
+          "choice": "C",
+          "why": "Used the diameter instead of the radius in the circumference formula, calculating $\\frac{80}{360} \\times 36\\pi = 8\\pi$."
+        },
+        {
+          "choice": "D",
+          "why": "Calculated the area of sector $AOC$ ($\n\\frac{80}{360} \\times \\pi(9^2) = 18\\pi$) instead of the arc length."
+        }
+      ],
+      "explanation": "By the Inscribed Angle Theorem, an inscribed angle is half the measure of its intercepted arc. Therefore, the measure of minor arc $AC$ (and its corresponding central angle $\\angle AOC$) is:\n\n$$\\text{Central Angle} = 2 \\times 40^\\circ = 80^\\circ$$\n\nThe total circumference of the circle is:\n\n$$C = 2\\pi r = 2\\pi(9) = 18\\pi$$\n\nThe length of minor arc $AC$ is the fraction of the circumference corresponding to an $80^\\circ$ central angle:\n\n$$\\text{Arc length} = \\frac{80^\\circ}{360^\\circ} \\times 18\\pi = \\frac{2}{9} \\times 18\\pi = 4\\pi$$",
+      "verify": {
+        "fn": "k => approx(k * Math.PI, (2 * 40 / 360) * 2 * Math.PI * 9)",
+        "values": {
+          "A": "2",
+          "B": "4",
+          "C": "8",
+          "D": "18"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 60,
+      "passage": null,
+      "stem": "In the $xy$-plane, the equation $3x^2 + 3y^2 - 24x + 12y = 15$ defines a circle. What is the diameter of the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\sqrt{5}$"
+        },
+        {
+          "id": "B",
+          "text": "$5$"
+        },
+        {
+          "id": "C",
+          "text": "$10$"
+        },
+        {
+          "id": "D",
+          "text": "$25$"
+        }
+      ],
+      "workings": "Divide the entire equation by 3: x^2 + y^2 - 8x + 4y = 5. Group terms and complete the square for x and y: (x^2 - 8x + 16) + (y^2 + 4y + 4) = 5 + 16 + 4. (x - 4)^2 + (y + 2)^2 = 25. Thus, r^2 = 25, which means the radius r = 5. The diameter is 2 * r = 2 * 5 = 10. Check choices: A is sqrt(5) (forgot completion constants), B is 5 (radius instead of diameter), C is 10 (correct), D is 25 (r^2). Exactly choice C is correct.",
+      "answer": "C",
+      "accept": null,
+      "shortcut": {
+        "technique": "circle-standard-form",
+        "trick": "Divide by 3 first, complete the square to get $r^2 = 25$, then double the radius $r = 5$ to get diameter $10$.",
+        "steps": [
+          "Divide by 3: $x^2 + y^2 - 8x + 4y = 5$.",
+          "Complete the squares: $(x - 4)^2 + (y + 2)^2 = 5 + 4^2 + 2^2 = 25$, so $r = 5$.",
+          "Double the radius: $\\text{Diameter} = 2 \\times 5 = 10$."
+        ],
+        "trap": "Stopping at the radius $r = 5$ without doubling to answer the question's ask for the diameter.",
+        "trapChoice": "B"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Forgot to add the completed square constants $(16 + 4)$ to the right side, concluding $r = \\sqrt{5}$."
+        },
+        {
+          "choice": "B",
+          "why": "Correctly determined the radius $r = 5$, but forgot that the question asked for the diameter ($2r = 10$)."
+        },
+        {
+          "choice": "D",
+          "why": "Reported the value of $r^2 = 25$ from the right side of the standard equation instead of the diameter."
+        }
+      ],
+      "explanation": "First, divide every term in the equation by $3$ so the coefficients of $x^2$ and $y^2$ are $1$:\n\n$$x^2 + y^2 - 8x + 4y = 5$$\n\nGroup the $x$ and $y$ terms together and complete the square for each variable:\n\n$$(x^2 - 8x) + (y^2 + 4y) = 5$$\n\nAdd $\\left(\\frac{-8}{2}\\right)^2 = 16$ and $\\left(\\frac{4}{2}\\right)^2 = 4$ to both sides of the equation:\n\n$$(x^2 - 8x + 16) + (y^2 + 4y + 4) = 5 + 16 + 4$$\n\n$$(x - 4)^2 + (y + 2)^2 = 25$$\n\nComparing this to the standard form $(x - h)^2 + (y - k)^2 = r^2$, we see that $r^2 = 25$, so the radius is $r = 5$.\n\nThe question asks for the diameter of the circle:\n\n$$\\text{Diameter} = 2r = 2(5) = 10$$",
+      "verify": {
+        "fn": "d => { const r2 = 15/3 + Math.pow(-24/(2*3), 2) + Math.pow(12/(2*3), 2); return approx(d, 2 * Math.sqrt(r2)); }",
+        "values": {
+          "A": "2.236068",
+          "B": "5",
+          "C": "10",
+          "D": "25"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 60,
+      "passage": null,
+      "stem": "In the $xy$-plane, a circle with center $(3, 4)$ is tangent to the $y$-axis. A line passing through the origin $(0, 0)$ is tangent to the circle at point $P$. What is the length of line segment $OP$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$3$"
+        },
+        {
+          "id": "C",
+          "text": "$4$"
+        },
+        {
+          "id": "D",
+          "text": "$5$"
+        }
+      ],
+      "workings": "Center is C = (3, 4). The circle is tangent to the y-axis (the line x = 0), so the radius r is the perpendicular distance from (3, 4) to x = 0, which is |3 - 0| = 3. The origin is O(0, 0). The distance from O to center C is OC = sqrt((3-0)^2 + (4-0)^2) = sqrt(9 + 16) = 5. Since line OP is tangent to the circle at P, radius CP is perpendicular to OP, making triangle OPC a right triangle with right angle at P and hypotenuse OC. By the Pythagorean theorem, OP^2 + CP^2 = OC^2, so OP^2 + 3^2 = 5^2, giving OP = sqrt(25 - 9) = sqrt(16) = 4. Test choices: A is 5 - 3 = 2 (closest distance along OC), B is 3 (radius, or used r = 4), C is 4 (correct), D is 5 (hypotenuse OC). Exactly C is correct.",
+      "answer": "C",
+      "accept": null,
+      "shortcut": {
+        "technique": "pythagorean-triples",
+        "trick": "Tangency to the $y$-axis gives $r = 3$. Tangent is perpendicular to radius, so $OP = \\sqrt{OC^2 - r^2} = \\sqrt{5^2 - 3^2} = 4$.",
+        "steps": [
+          "Radius is the distance from $(3,4)$ to $x=0$, so $r = 3$.",
+          "Distance from origin to center is $OC = \\sqrt{3^2 + 4^2} = 5$.",
+          "In right $\\triangle OPC$, $OP = \\sqrt{5^2 - 3^2} = 4$ via the 3-4-5 triple."
+        ],
+        "trap": "Finding the distance from the origin to the circle's center ($OC = 5$) or closest point ($5 - 3 = 2$) instead of the tangent segment.",
+        "trapChoice": "D"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Subtracted the radius from the distance to the center ($5 - 3 = 2$), which gives the distance from the origin to the nearest point on the circle."
+        },
+        {
+          "choice": "B",
+          "why": "Swapped the coordinates when finding the radius, incorrectly using $r = 4$ and computing $OP = \\sqrt{5^2 - 4^2} = 3$."
+        },
+        {
+          "choice": "D",
+          "why": "Calculated the distance from the origin to the center of the circle ($OC = 5$) rather than to the tangency point $P$."
+        }
+      ],
+      "explanation": "Let $C = (3, 4)$ be the center of the circle.\n\nSince the circle is tangent to the $y$-axis (the line $x = 0$), the radius $r$ equals the horizontal distance from the center $(3, 4)$ to the $y$-axis:\n\n$$r = |3 - 0| = 3$$\n\nNext, calculate the distance from the origin $O(0, 0)$ to the center $C(3, 4)$ using the distance formula:\n\n$$OC = \\sqrt{(3 - 0)^2 + (4 - 0)^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5$$\n\nA tangent line to a circle is perpendicular to the radius drawn to the point of tangency. Therefore, radius $CP$ is perpendicular to segment $OP$, forming a right triangle $\\triangle OPC$ where the hypotenuse is $OC = 5$ and one leg is $CP = r = 3$.\n\nBy the Pythagorean theorem:\n\n$$OP^2 + CP^2 = OC^2$$\n\n$$OP^2 + 3^2 = 5^2$$\n\n$$OP^2 + 9 = 25$$\n\n$$OP^2 = 16 \\implies OP = 4$$",
+      "verify": {
+        "fn": "len => { const xc = 3, yc = 4; const r = Math.abs(xc); const oc = Math.hypot(xc, yc); return approx(len, Math.sqrt(oc*oc - r*r)); }",
+        "values": {
+          "A": "2",
+          "B": "3",
+          "C": "4",
+          "D": "5"
+        }
+      },
+      "newTechnique": null
+    }
+  ]
+}

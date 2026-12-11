@@ -498,3 +498,9 @@
   oneLiner: Convert $\sqrt[b]{x^a}$ to $x^{a/b}$, then divide the exponent to split into whole and fractional parts.
   whenToUse: When simplifying or rewriting expressions with roots and powers of a variable into equivalent forms.
   example: $\sqrt[3]{x^7} = x^{7/3} = x^{2 + 1/3} = x^2\sqrt[3]{x}$
+
+- id: halve-diameter-first
+  name: Halve Diameter to Radius
+  oneLiner: "Geometry formulas use radius, not diameter: immediately divide diameter by 2 before squaring."
+  whenToUse: When a problem gives diameter instead of radius for a circle, cylinder, cone, or sphere.
+  example: A cone has diameter $12$ and height $10$. First find $r = 12 / 2 = 6$. Then $V = \frac{1}{3}\pi (6^2)(10) = 120\pi$.

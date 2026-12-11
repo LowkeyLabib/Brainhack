@@ -1,0 +1,645 @@
+{
+  "blueprint": {
+    "exam": "sat",
+    "section": "math",
+    "domain": "geometry-trig",
+    "skill": "lines-angles-triangles",
+    "idPrefix": "sat-m-geo-lat",
+    "description": "Digital SAT questions testing parallel lines cut by transversals, angle chasing, interior and exterior angle sums, isosceles and equilateral triangle properties, the triangle inequality theorem, and side length proportions in similar triangles. Questions are presented purely in text or through structured coordinate/vertex descriptions without external image figures.",
+    "subskills": [
+      "Angle relationships with parallel lines and transversals (alternate interior, corresponding, consecutive interior)",
+      "Interior angle sums and exterior angle theorems for triangles and intersecting lines",
+      "Properties of isosceles and equilateral triangles to find unknown angles and side lengths",
+      "Triangle Inequality Theorem: determining the range of possible lengths for a third side",
+      "Similar triangle proportions in nested triangles or bowtie configurations with parallel lines",
+      "Angle chasing across multi-line or composite geometric figures to solve for target variables"
+    ],
+    "techniques": [
+      "exterior-angle-sum",
+      "triangle-inequality-bounds",
+      "target-the-ask",
+      "backsolve"
+    ],
+    "traps": [
+      "Setting up proportions using the lower segment instead of the full side length in nested similar triangles (e.g., using $AB/BD$ instead of $AB/AD$)",
+      "Using non-strict inequalities for the Triangle Inequality (a side cannot equal the sum of the other two sides; it must be strictly less)",
+      "Assuming two lines are parallel or that a triangle is isosceles/right without explicit textual confirmation",
+      "Confusing alternate interior angles (equal) with consecutive interior angles (supplementary)",
+      "Misaligning corresponding vertices when setting up side ratios in rotated or bowtie similar triangles"
+    ],
+    "formats": {
+      "mcq": 14,
+      "grid": 6
+    },
+    "difficulty": {
+      "1": 3,
+      "2": 4,
+      "3": 6,
+      "4": 5,
+      "5": 2
+    },
+    "notes": [
+      "Never rely on diagrams or images. Describe all geometric configurations explicitly in words (e.g., 'In triangle $ABC$, point $D$ lies on segment $AB$ and point $E$ lies on segment $AC$ such that segment $DE$ is parallel to segment $BC$').",
+      "Always state collinearity explicitly when line extensions or exterior angles are involved (e.g., 'Points $A$, $B$, and $D$ lie on a straight line in that order').",
+      "Do not include right triangle trigonometry (sine, cosine, tangent) or pure Pythagorean theorem problems; those belong to 'Right triangles and trig'.",
+      "Do not include polygon area calculations or 3D volume, which belong strictly to 'Area and volume'."
+    ]
+  },
+  "usage": {
+    "generate": {
+      "calls": 2,
+      "input": 13630,
+      "output": 18648,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.160305,
+      "bdt": 20.038125
+    },
+    "revise": {
+      "calls": 0,
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0,
+      "bdt": 0
+    },
+    "solve": {
+      "calls": 16,
+      "input": 4544,
+      "output": 3459,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.0041154,
+      "bdt": 0.49292625
+    },
+    "critic": {
+      "calls": 8,
+      "input": 13802,
+      "output": 1408,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.03126299999999999,
+      "bdt": 3.9078749999999998
+    }
+  },
+  "outcomes": [
+    {
+      "id": "sat-m-geo-lat-0004",
+      "format": "mcq",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "A",
+        "A"
+      ],
+      "key": "A",
+      "flags": [],
+      "stem": "In $\\triangle ABC$, the measure of $\\angle A$ is $48^\\circ$ and the measure of $\\angle B$ is $74^\\circ$. What is the measure of $\\angle C$?"
+    },
+    {
+      "id": "sat-m-geo-lat-0003",
+      "format": "grid",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "117",
+        "117"
+      ],
+      "key": "117",
+      "flags": [],
+      "stem": "Two parallel lines, $L_1$ and $L_2$, are intersected by a transversal line $T$. One of the interior angles formed by $L_1$ and $T$ has a measure of $63^\\circ$. What is the degree measure of its consecutive (same-side) interior angle formed by $L_2$ and $T$?"
+    },
+    {
+      "id": "sat-m-geo-lat-0002",
+      "format": "mcq",
+      "difficulty": 2,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "C",
+        "C"
+      ],
+      "key": "C",
+      "flags": [],
+      "stem": "In $\\triangle PQR$, side $PQ$ is extended past point $Q$ to a point $S$ such that points $P$, $Q$, and $S$ lie on a straight line in that order. The measure of the exterior angle $\\angle RQS$ is $116^\\circ$. If the measure of $\\angle P$ is $42^\\circ$, what is the measure of $\\angle R$?"
+    },
+    {
+      "id": "sat-m-geo-lat-0001",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "C",
+        "C"
+      ],
+      "key": "C",
+      "flags": [],
+      "stem": "In $\\triangle ABC$, point $D$ lies on segment $AB$ and point $E$ lies on segment $AC$ such that segment $DE$ is parallel to segment $BC$. The length of $AD$ is $6$, the length of $DB$ is $9$, and the length of $DE$ is $8$. What is the length of segment $BC$?"
+    },
+    {
+      "id": "sat-m-geo-lat-0007",
+      "format": "grid",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "12",
+        "12"
+      ],
+      "key": "12",
+      "flags": [],
+      "stem": "A triangle has side lengths of $7$, $13$, and $x$, where $x$ is an integer. What is the difference between the maximum possible value of $x$ and the minimum possible value of $x$?"
+    },
+    {
+      "id": "sat-m-geo-lat-0005",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "A",
+        "A"
+      ],
+      "key": "A",
+      "flags": [],
+      "stem": "In the geometric configuration described, line segment $AC$ intersects line segment $BD$ at point $E$ such that segment $AB$ is parallel to segment $CD$. The length of segment $AB$ is $14$, the length of segment $CD$ is $35$, and the total length of segment $AC$ is $42$. What is the length of segment $AE$?"
+    },
+    {
+      "id": "sat-m-geo-lat-0008",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "B",
+        "B"
+      ],
+      "key": "B",
+      "flags": [],
+      "stem": "In $\\triangle ABC$, the length of side $AB$ is $9$ and the length of side $BC$ is $14$. In $\\triangle ACD$, the length of side $CD$ is $5$ and the length of side $AD$ is $18$. If the length of side $AC$ is an integer, how many different possible values are there for the length of side $AC$?"
+    },
+    {
+      "id": "sat-m-geo-lat-0006",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "C",
+        "C"
+      ],
+      "key": "C",
+      "flags": [],
+      "stem": "In $\\triangle ABC$, point $D$ lies on side $AC$ such that points $A$, $D$, and $C$ lie on a line segment in that order. Segment $BD$ is drawn such that $AB = BD = DC$. If the degree measure of $\\angle C$ is $34^\\circ$, what is the degree measure of $\\angle ABC$?"
+    }
+  ],
+  "items": [
+    {
+      "format": "mcq",
+      "difficulty": 1,
+      "timeSec": 30,
+      "passage": null,
+      "stem": "In $\\triangle ABC$, the measure of $\\angle A$ is $48^\\circ$ and the measure of $\\angle B$ is $74^\\circ$. What is the measure of $\\angle C$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "58°"
+        },
+        {
+          "id": "B",
+          "text": "68°"
+        },
+        {
+          "id": "C",
+          "text": "122°"
+        },
+        {
+          "id": "D",
+          "text": "132°"
+        }
+      ],
+      "workings": "Interior angles of a triangle sum to 180°. Let m∠C = x. Then 48 + 74 + x = 180 -> 122 + x = 180 -> x = 58°. Testing choices: A is 58°, correct. B is 68° (arithmetic error 180 - 112 or similar). C is 122° (just 48 + 74). D is 132° (180 - 48). Exactly one choice is defensible.",
+      "answer": "A",
+      "accept": null,
+      "shortcut": {
+        "technique": "target-the-ask",
+        "trick": "Subtract the sum of the two given angles from $180^\\circ$: $180 - (48 + 74) = 58$.",
+        "steps": [
+          "Sum the known angles: $48^\\circ + 74^\\circ = 122^\\circ$.",
+          "Subtract from $180^\\circ$: $180^\\circ - 122^\\circ = 58^\\circ$."
+        ],
+        "trap": "Stopping after adding the two given angles ($48 + 74 = 122$) instead of subtracting from 180°.",
+        "trapChoice": "C"
+      },
+      "distractors": [
+        {
+          "choice": "B",
+          "why": "Made a mental arithmetic error when subtracting 122 from 180 (getting 68 instead of 58)."
+        },
+        {
+          "choice": "C",
+          "why": "Added the two given angles ($48 + 74 = 122$) but forgot to subtract the sum from 180°."
+        },
+        {
+          "choice": "D",
+          "why": "Subtracted only ∠A from 180° ($180 - 48 = 132$), neglecting ∠B entirely."
+        }
+      ],
+      "explanation": "The sum of the interior angle measures of any triangle is $180^\\circ$.\n\nSet up the equation:\n$$\\text{m}\\angle A + \\text{m}\\angle B + \\text{m}\\angle C = 180^\\circ$$\n\nSubstitute the known values:\n$$48^\\circ + 74^\\circ + \\text{m}\\angle C = 180^\\circ$$\n$$122^\\circ + \\text{m}\\angle C = 180^\\circ$$\n$$\\text{m}\\angle C = 180^\\circ - 122^\\circ = 58^\\circ$$",
+      "verify": {
+        "fn": "v => approx(180 - (48 + 74), v)",
+        "values": {
+          "A": "58",
+          "B": "68",
+          "C": "122",
+          "D": "132"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "grid",
+      "difficulty": 1,
+      "timeSec": 35,
+      "passage": null,
+      "stem": "Two parallel lines, $L_1$ and $L_2$, are intersected by a transversal line $T$. One of the interior angles formed by $L_1$ and $T$ has a measure of $63^\\circ$. What is the degree measure of its consecutive (same-side) interior angle formed by $L_2$ and $T$?",
+      "choices": null,
+      "workings": "Consecutive (same-side) interior angles between parallel lines are supplementary. Therefore, the angle is 180 - 63 = 117. Checking for alternative interpretations: transversal intersects parallel lines, consecutive interior angles sum to 180°. 180 - 63 = 117. Correct.",
+      "answer": "117",
+      "accept": [
+        "117"
+      ],
+      "shortcut": {
+        "technique": "target-the-ask",
+        "trick": "Consecutive interior angles are supplementary: compute $180 - 63 = 117$.",
+        "steps": [
+          "Recall that same-side interior angles sum to $180^\\circ$.",
+          "Subtract the given angle: $180 - 63 = 117$."
+        ],
+        "trap": "Confusing consecutive interior angles (supplementary) with alternate interior angles (equal), giving 63.",
+        "trapChoice": null
+      },
+      "distractors": null,
+      "explanation": "When two parallel lines are cut by a transversal, consecutive interior (same-side interior) angles are supplementary, meaning their measures sum to $180^\\circ$.\n\nLet $x$ be the measure of the consecutive interior angle:\n$$63^\\circ + x = 180^\\circ$$\n$$x = 180^\\circ - 63^\\circ = 117^\\circ$$\n\nThus, the measure is $117^\\circ$.",
+      "verify": {
+        "fn": "ans => approx(180 - 63, ans)",
+        "values": null
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 2,
+      "timeSec": 45,
+      "passage": null,
+      "stem": "In $\\triangle PQR$, side $PQ$ is extended past point $Q$ to a point $S$ such that points $P$, $Q$, and $S$ lie on a straight line in that order. The measure of the exterior angle $\\angle RQS$ is $116^\\circ$. If the measure of $\\angle P$ is $42^\\circ$, what is the measure of $\\angle R$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "42°"
+        },
+        {
+          "id": "B",
+          "text": "64°"
+        },
+        {
+          "id": "C",
+          "text": "74°"
+        },
+        {
+          "id": "D",
+          "text": "158°"
+        }
+      ],
+      "workings": "By the Exterior Angle Theorem, an exterior angle of a triangle equals the sum of the two remote interior angles. Here, exterior angle ∠RQS = ∠P + ∠R. 116° = 42° + ∠R -> ∠R = 116 - 42 = 74°. Testing choices: A: 42° (assuming isosceles). B: 64° (supplement of 116, which is interior angle ∠PQR). C: 74° (correct). D: 158° (116 + 42). Exactly one choice is defensible.",
+      "answer": "C",
+      "accept": null,
+      "shortcut": {
+        "technique": "exterior-angle-sum",
+        "trick": "The exterior angle equals the sum of the remote interior angles: $\\text{m}\\angle R = 116^\\circ - 42^\\circ = 74^\\circ$.",
+        "steps": [
+          "Use the exterior angle property: $\\text{m}\\angle RQS = \\text{m}\\angle P + \\text{m}\\angle R$.",
+          "Subtract $42^\\circ$ from $116^\\circ$ to find $\\text{m}\\angle R = 74^\\circ$."
+        ],
+        "trap": "Finding the adjacent interior angle $\\angle PQR = 180^\\circ - 116^\\circ = 64^\\circ$ and mistakenly reporting it instead of $\\angle R$.",
+        "trapChoice": "B"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Incorrectly assumed the triangle was isosceles with ∠R = ∠P = 42°."
+        },
+        {
+          "choice": "B",
+          "why": "Calculated the adjacent interior angle ∠PQR = 180° - 116° = 64° rather than the requested angle ∠R."
+        },
+        {
+          "choice": "D",
+          "why": "Added the exterior angle and remote interior angle (116° + 42° = 158°) instead of subtracting."
+        }
+      ],
+      "explanation": "By the Exterior Angle Theorem, the measure of an exterior angle of a triangle equals the sum of the measures of its two non-adjacent (remote) interior angles.\n\nFor $\\triangle PQR$ with exterior angle $\\angle RQS$ at vertex $Q$:\n$$\\text{m}\\angle RQS = \\text{m}\\angle P + \\text{m}\\angle R$$\n\nSubstitute the known values:\n$$116^\\circ = 42^\\circ + \\text{m}\\angle R$$\n$$\\text{m}\\angle R = 116^\\circ - 42^\\circ = 74^\\circ$$\n\nAlternatively, you can find the interior angle at $Q$ first: $\\text{m}\\angle PQR = 180^\\circ - 116^\\circ = 64^\\circ$. Then sum the angles of $\\triangle PQR$: $\\text{m}\\angle R = 180^\\circ - (42^\\circ + 64^\\circ) = 180^\\circ - 106^\\circ = 74^\\circ$.",
+      "verify": {
+        "fn": "v => approx(116 - 42, v)",
+        "values": {
+          "A": "42",
+          "B": "64",
+          "C": "74",
+          "D": "158"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 60,
+      "passage": null,
+      "stem": "In $\\triangle ABC$, point $D$ lies on segment $AB$ and point $E$ lies on segment $AC$ such that segment $DE$ is parallel to segment $BC$. The length of $AD$ is $6$, the length of $DB$ is $9$, and the length of $DE$ is $8$. What is the length of segment $BC$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "12"
+        },
+        {
+          "id": "B",
+          "text": "15"
+        },
+        {
+          "id": "C",
+          "text": "20"
+        },
+        {
+          "id": "D",
+          "text": "27"
+        }
+      ],
+      "workings": "Since DE || BC, triangle ADE is similar to triangle ABC by AA similarity. The ratio of corresponding sides is AD / AB = DE / BC. Side AB = AD + DB = 6 + 9 = 15. So 6 / 15 = 8 / BC. 6 * BC = 15 * 8 = 120 -> BC = 120 / 6 = 20. Trap: using DB instead of AB: 6 / 9 = 8 / BC -> BC = 72 / 6 = 12 (Choice A). Trap 2: adding 8 + 9 - 2 etc. or 15. Testing choices: A: 12 (trap AD/DB = DE/BC). B: 15 (length of AB). C: 20 (correct). D: 27 (from inverted ratio or 9/6 * 18). Exactly one choice is defensible.",
+      "answer": "C",
+      "accept": null,
+      "shortcut": {
+        "technique": "target-the-ask",
+        "trick": "Find total side $AB = 6 + 9 = 15$, then scale: $BC = DE \\times \\frac{AB}{AD} = 8 \\times \\frac{15}{6} = 20$.",
+        "steps": [
+          "Calculate total side length: $AB = AD + DB = 6 + 9 = 15$.",
+          "Set up the similarity ratio: $\\frac{AD}{AB} = \\frac{DE}{BC} \\implies \\frac{6}{15} = \\frac{8}{BC}$.",
+          "Solve for $BC$: $BC = \\frac{8 \\times 15}{6} = 20$."
+        ],
+        "trap": "Using the lower segment $DB$ instead of the full side $AB$, setting up $\\frac{6}{9} = \\frac{8}{BC}$ to get $BC = 12$.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Used the partial segment DB instead of the full side AB in the proportion: 6/9 = 8/BC gives BC = 12."
+        },
+        {
+          "choice": "B",
+          "why": "Reported the length of side AB (6 + 9 = 15) instead of the length of segment BC."
+        },
+        {
+          "choice": "D",
+          "why": "Set up the proportion using DB / AD for the scaling factor applied to total length: (9/6) × 18 = 27."
+        }
+      ],
+      "explanation": "Because segment $DE$ is parallel to segment $BC$, corresponding angles are congruent:\n$$\\angle ADE \\cong \\angle ABC \\quad \\text{and} \\quad \\angle AED \\cong \\angle ACB$$\n\nTherefore, $\\triangle ADE \\sim \\triangle ABC$ by AA similarity.\n\nIn similar triangles, the ratio of corresponding full sides is constant:\n$$\\frac{AD}{AB} = \\frac{DE}{BC}$$\n\nFirst, find the total length of side $AB$:\n$$AB = AD + DB = 6 + 9 = 15$$\n\nNow substitute the known values into the proportion:\n$$\\frac{6}{15} = \\frac{8}{BC}$$\n\nSimplify the fraction on the left:\n$$\\frac{2}{5} = \\frac{8}{BC}$$\n$$2(BC) = 40$$\n$$BC = 20$$\n\nThe length of segment $BC$ is $20$.",
+      "verify": {
+        "fn": "v => approx((8 * (6 + 9)) / 6, v)",
+        "values": {
+          "A": "12",
+          "B": "15",
+          "C": "20",
+          "D": "27"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "grid",
+      "difficulty": 3,
+      "timeSec": 60,
+      "passage": null,
+      "stem": "A triangle has side lengths of $7$, $13$, and $x$, where $x$ is an integer. What is the difference between the maximum possible value of $x$ and the minimum possible value of $x$?",
+      "choices": null,
+      "workings": "By the Triangle Inequality Theorem, the third side x of a triangle with sides a and b must satisfy |a - b| < x < a + b. Here, 13 - 7 < x < 13 + 7 -> 6 < x < 20. Since x must be an integer, the minimum possible value of x is 7, and the maximum possible value of x is 19. The difference between the maximum and minimum values is 19 - 7 = 12. Let's double check: if x = 7: sides 7, 7, 13. 7 + 7 = 14 > 13. Valid. If x = 6: 7 + 6 = 13 not > 13, degenerate/invalid. If x = 19: 7 + 13 = 20 > 19. Valid. If x = 20: 7 + 13 = 20 not > 20, invalid. Difference = 19 - 7 = 12. Alternatively, (b + a - 1) - (|b - a| + 1) = (20 - 1) - (6 + 1) = 19 - 7 = 12. Value is 12.",
+      "answer": "12",
+      "accept": [
+        "12"
+      ],
+      "shortcut": {
+        "technique": "triangle-inequality-bounds",
+        "trick": "Bounds are $|13 - 7| < x < 13 + 7$, so $6 < x < 20$. Integer range is $7$ to $19$; difference is $19 - 7 = 12$.",
+        "steps": [
+          "Apply the bounds: $|a - b| < x < a + b \\implies 6 < x < 20$.",
+          "Identify integer extremes: $x_{\\min} = 7$ and $x_{\\max} = 19$.",
+          "Subtract: $19 - 7 = 12$."
+        ],
+        "trap": "Using non-strict inequalities ($\\,6 \\le x \\le 20\\,$) to get $20 - 6 = 14$, which forms a flat line, not a triangle.",
+        "trapChoice": null
+      },
+      "distractors": null,
+      "explanation": "By the Triangle Inequality Theorem, the length of any side of a triangle must be strictly greater than the difference of the other two sides and strictly less than their sum:\n$$|13 - 7| < x < 13 + 7$$\n$$6 < x < 20$$\n\nBecause $x$ must be an integer:\n- The minimum possible value of $x$ is $7$ (since $x > 6$).\n- The maximum possible value of $x$ is $19$ (since $x < 20$).\n\nThe question asks for the difference between the maximum possible value of $x$ and the minimum possible value of $x$:\n$$19 - 7 = 12$$",
+      "verify": {
+        "fn": "ans => { const min_x = Math.abs(13 - 7) + 1; const max_x = (13 + 7) - 1; return approx(max_x - min_x, ans); }",
+        "values": null
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 60,
+      "passage": null,
+      "stem": "In the geometric configuration described, line segment $AC$ intersects line segment $BD$ at point $E$ such that segment $AB$ is parallel to segment $CD$. The length of segment $AB$ is $14$, the length of segment $CD$ is $35$, and the total length of segment $AC$ is $42$. What is the length of segment $AE$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "12"
+        },
+        {
+          "id": "B",
+          "text": "16.8"
+        },
+        {
+          "id": "C",
+          "text": "21"
+        },
+        {
+          "id": "D",
+          "text": "30"
+        }
+      ],
+      "workings": "Since AB || CD, alternate interior angles are equal: angle EAB = angle ECD and angle EBA = angle EDC. With vertical angles angle AEB = angle CED, triangle ABE is similar to triangle CDE (AA similarity). Therefore, AE / CE = AB / CD = 14 / 35 = 2 / 5. Since E lies on segment AC, AE + CE = 42, which means CE = 42 - AE. Substituting: AE / (42 - AE) = 2 / 5 => 5*AE = 2(42 - AE) => 5*AE = 84 - 2*AE => 7*AE = 84 => AE = 12. Choice A is correct. Choice B comes from computing 42 * (14/35) = 16.8. Choice C assumes E is the midpoint (42 / 2 = 21). Choice D is CE = 30.",
+      "answer": "A",
+      "accept": null,
+      "shortcut": {
+        "technique": "target-the-ask",
+        "trick": "Use the part-to-whole ratio $\\frac{AE}{AC} = \\frac{AB}{AB + CD}$ to find $AE$ in one step.",
+        "steps": [
+          "Recognize $\\triangle ABE \\sim \\triangle CDE$, so $\\frac{AE}{CE} = \\frac{14}{35} = \\frac{2}{5}$.",
+          "Convert to a part-to-whole ratio: $\\frac{AE}{AC} = \\frac{2}{2 + 5} = \\frac{2}{7}$.",
+          "Multiply by the total length: $AE = \\frac{2}{7} \\times 42 = 12$."
+        ],
+        "trap": "Solving for the other segment $CE = 30$ instead of $AE$, or setting $AE/AC = AB/CD$ to get $16.8$.",
+        "trapChoice": "D"
+      },
+      "distractors": [
+        {
+          "choice": "B",
+          "why": "Set up the incorrect proportion $\\frac{AE}{AC} = \\frac{AB}{CD}$, calculating $42 \\times \\frac{14}{35} = 16.8$ as if $AC$ directly corresponded to $CD$."
+        },
+        {
+          "choice": "C",
+          "why": "Assumed point $E$ is the midpoint of segment $AC$, dividing $42$ by $2$ to get $21$."
+        },
+        {
+          "choice": "D",
+          "why": "Solved for the length of segment $CE$ ($42 - 12 = 30$) instead of the asked segment $AE$."
+        }
+      ],
+      "explanation": "Because line segment $AB$ is parallel to segment $CD$, the transversals $AC$ and $BD$ create pairs of congruent alternate interior angles:\n\n$$\\angle EAB \\cong \\angle ECD \\quad \\text{and} \\quad \\angle EBA \\cong \\angle EDC$$\n\nCombined with the vertical angles $\\angle AEB \\cong \\angle CED$, the two triangles are similar by Angle-Angle (AA) similarity:\n\n$$\\triangle ABE \\sim \\triangle CDE$$\n\nCorresponding side lengths are therefore in the same ratio:\n\n$$\\frac{AE}{CE} = \\frac{AB}{CD} = \\frac{14}{35} = \\frac{2}{5}$$\n\nSince point $E$ lies on segment $AC$, the sum of the two segments is the total length: $AE + CE = AC = 42$, which gives $CE = 42 - AE$. Substitute this into the proportion:\n\n$$\\frac{AE}{42 - AE} = \\frac{2}{5}$$\n\nCross-multiply and solve for $AE$:\n\n$$5(AE) = 2(42 - AE)$$\n\n$$5(AE) = 84 - 2(AE)$$\n\n$$7(AE) = 84$$\n\n$$AE = 12$$\n\nThus, the length of segment $AE$ is $12$.",
+      "verify": {
+        "fn": "v => { const AB = 14, CD = 35, AC = 42; const AE = AC * AB / (AB + CD); return approx(v, AE); }",
+        "values": {
+          "A": "12",
+          "B": "16.8",
+          "C": "21",
+          "D": "30"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 75,
+      "passage": null,
+      "stem": "In $\\triangle ABC$, the length of side $AB$ is $9$ and the length of side $BC$ is $14$. In $\\triangle ACD$, the length of side $CD$ is $5$ and the length of side $AD$ is $18$. If the length of side $AC$ is an integer, how many different possible values are there for the length of side $AC$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "8"
+        },
+        {
+          "id": "B",
+          "text": "9"
+        },
+        {
+          "id": "C",
+          "text": "10"
+        },
+        {
+          "id": "D",
+          "text": "11"
+        }
+      ],
+      "workings": "By the Triangle Inequality Theorem, in triangle ABC: |14 - 9| < AC < 14 + 9 => 5 < AC < 23. In triangle ACD: |18 - 5| < AC < 18 + 5 => 13 < AC < 23. Since AC is shared, both inequalities must be satisfied: max(5, 13) < AC < min(23, 23) => 13 < AC < 23. Since AC is an integer, the possible values are 14, 15, 16, 17, 18, 19, 20, 21, 22. Count = 22 - 14 + 1 = 9 values. Choice B is correct. Choice A is 22 - 14 = 8 (off-by-one). Choice C is 23 - 13 = 10. Choice D is 23 - 13 + 1 = 11 (including endpoints 13 and 23).",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "triangle-inequality-bounds",
+        "trick": "Find the overlap of the two open intervals established by the Triangle Inequality Theorem.",
+        "steps": [
+          "Apply bounds to $\\triangle ABC$: $|14 - 9| < AC < 14 + 9 \\implies 5 < AC < 23$.",
+          "Apply bounds to $\\triangle ACD$: $|18 - 5| < AC < 18 + 5 \\implies 13 < AC < 23$.",
+          "Intersect intervals to get $13 < AC < 23$; the integers from $14$ to $22$ give $22 - 14 + 1 = 9$."
+        ],
+        "trap": "Using non-strict inequalities ($\\le$ and $\\ge$) and including the degenerate bounds $13$ and $23$, giving $11$ values.",
+        "trapChoice": "D"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Subtracted the integer endpoints $22 - 14 = 8$, forgetting to add $1$ when counting integers inclusively."
+        },
+        {
+          "choice": "C",
+          "why": "Subtracted the open interval bounds directly ($23 - 13 = 10$), which overcounts the strictly interior integers by $1$."
+        },
+        {
+          "choice": "D",
+          "why": "Used non-strict inequalities ($\\le$ and $\\ge$), incorrectly including the degenerate boundary lengths $13$ and $23$, yielding $23 - 13 + 1 = 11$."
+        }
+      ],
+      "explanation": "According to the Triangle Inequality Theorem, the length of any side of a triangle must be strictly greater than the positive difference of the other two sides and strictly less than their sum.\n\nApplying this theorem to $\\triangle ABC$ with side lengths $9$, $14$, and $AC$:\n\n$$|14 - 9| < AC < 14 + 9$$\n\n$$5 < AC < 23$$\n\nApplying the theorem to $\\triangle ACD$ with side lengths $5$, $18$, and $AC$:\n\n$$|18 - 5| < AC < 18 + 5$$\n\n$$13 < AC < 23$$\n\nBecause segment $AC$ is a common side shared by both triangles, its length must satisfy both inequalities at the same time. Taking the intersection of the two intervals:\n\n$$\\max(5, 13) < AC < \\min(23, 23)$$\n\n$$13 < AC < 23$$\n\nSince $AC$ must be an integer, the allowable values are the integers strictly between $13$ and $23$:\n\n$$\\{14, 15, 16, 17, 18, 19, 20, 21, 22\\}$$\n\nTo count the number of integers in this set, compute:\n\n$$22 - 14 + 1 = 9$$\n\nThere are $9$ possible integer values for the length of side $AC$.",
+      "verify": {
+        "fn": "v => { const low1 = Math.abs(14 - 9), high1 = 14 + 9; const low2 = Math.abs(18 - 5), high2 = 18 + 5; const low = Math.max(low1, low2); const high = Math.min(high1, high2); const count = (high - 1) - (low + 1) + 1; return v === count; }",
+        "values": {
+          "A": "8",
+          "B": "9",
+          "C": "10",
+          "D": "11"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 75,
+      "passage": null,
+      "stem": "In $\\triangle ABC$, point $D$ lies on side $AC$ such that points $A$, $D$, and $C$ lie on a line segment in that order. Segment $BD$ is drawn such that $AB = BD = DC$. If the degree measure of $\\angle C$ is $34^\\circ$, what is the degree measure of $\\angle ABC$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "44°"
+        },
+        {
+          "id": "B",
+          "text": "68°"
+        },
+        {
+          "id": "C",
+          "text": "78°"
+        },
+        {
+          "id": "D",
+          "text": "112°"
+        }
+      ],
+      "workings": "1. In triangle BDC, BD = DC, so angle DBC = angle C = 34 degrees.\n2. Angle ADB is an exterior angle to triangle BDC at vertex D. By the exterior angle theorem, angle ADB = angle DBC + angle C = 34 + 34 = 68 degrees.\n3. In triangle ABD, AB = BD, so angle A = angle ADB = 68 degrees.\n4. In triangle ABC, the sum of interior angles is 180 degrees: angle ABC = 180 - angle A - angle C = 180 - 68 - 34 = 78 degrees.\nAlternatively, in triangle ABD, angle ABD = 180 - 2(68) = 44 degrees, so angle ABC = angle ABD + angle DBC = 44 + 34 = 78 degrees.\nChoice C is correct.\nChoice A is 44 degrees (just angle ABD).\nChoice B is 68 degrees (angle A or angle ADB).\nChoice D is 180 - 2(34) = 112 degrees (assuming triangle ABC is isosceles with AB = BC).",
+      "answer": "C",
+      "accept": null,
+      "shortcut": {
+        "technique": "exterior-angle-sum",
+        "trick": "Use the exterior angle theorem to find $\\angle ADB = 2(34^\\circ) = 68^\\circ$, then subtract $\\angle A$ and $\\angle C$ from $180^\\circ$.",
+        "steps": [
+          "In isosceles $\\triangle BDC$, $\\angle DBC = \\angle C = 34^\\circ$.",
+          "By the exterior angle theorem, $\\angle ADB = 34^\\circ + 34^\\circ = 68^\\circ$, so $\\angle A = 68^\\circ$ since $AB = BD$.",
+          "Find $\\angle ABC = 180^\\circ - (68^\\circ + 34^\\circ) = 78^\\circ$."
+        ],
+        "trap": "Stopping after finding $\\angle ABD = 44^\\circ$ without adding $\\angle DBC = 34^\\circ$ to get the entire angle $\\angle ABC$.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Calculated only the measure of $\\angle ABD = 180^\\circ - 2(68^\\circ) = 44^\\circ$, forgetting to add $\\angle DBC = 34^\\circ$ to get the full angle $\\angle ABC$."
+        },
+        {
+          "choice": "B",
+          "why": "Found the measure of $\\angle A$ or $\\angle ADB$ ($68^\\circ$) instead of the full angle $\\angle ABC$."
+        },
+        {
+          "choice": "D",
+          "why": "Assumed $\\triangle ABC$ was an isosceles triangle with $AB = BC$, concluding that $\\angle ABC = 180^\\circ - 2(34^\\circ) = 112^\\circ$."
+        }
+      ],
+      "explanation": "First, consider $\\triangle BDC$. We are given that $BD = DC$, which means $\\triangle BDC$ is isosceles with base angles $\\angle DBC$ and $\\angle C$ opposite the equal sides. Therefore:\n\n$$\\angle DBC = \\angle C = 34^\\circ$$\n\nNext, examine $\\angle ADB$. Because points $A$, $D$, and $C$ lie on a straight line in that order, $\\angle ADB$ is an exterior angle to $\\triangle BDC$ at vertex $D$. By the exterior angle theorem, an exterior angle equals the sum of its two remote interior angles:\n\n$$\\angle ADB = \\angle DBC + \\angle C = 34^\\circ + 34^\\circ = 68^\\circ$$\n\nNow, consider $\\triangle ABD$. We are given that $AB = BD$, which means $\\triangle ABD$ is also an isosceles triangle with base angles $\\angle A$ and $\\angle ADB$. Therefore:\n\n$$\\angle A = \\angle ADB = 68^\\circ$$\n\nFinally, we find the degree measure of $\\angle ABC$ using the interior angle sum of the entire triangle $\\triangle ABC$:\n\n$$\\angle A + \\angle ABC + \\angle C = 180^\\circ$$\n\n$$68^\\circ + \\angle ABC + 34^\\circ = 180^\\circ$$\n\n$$102^\\circ + \\angle ABC = 180^\\circ$$\n\n$$\\angle ABC = 78^\\circ$$",
+      "verify": {
+        "fn": "v => { const angleC = 34; const angleADB = 2 * angleC; const angleA = angleADB; const angleABC = 180 - angleA - angleC; return approx(v, angleABC); }",
+        "values": {
+          "A": "44",
+          "B": "68",
+          "C": "78",
+          "D": "112"
+        }
+      },
+      "newTechnique": null
+    }
+  ]
+}

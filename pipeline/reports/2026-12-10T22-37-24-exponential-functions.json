@@ -1,0 +1,169 @@
+{
+  "blueprint": {
+    "exam": "sat",
+    "section": "math",
+    "domain": "advanced-math",
+    "skill": "exponential-functions",
+    "idPrefix": "sat-m-adv-expo",
+    "description": "Digital SAT questions testing exponential models $f(x) = a \\cdot b^x$ and $f(t) = a(1 \\pm r)^{t/k}$. Tasks include interpreting initial values, growth or decay factors, and percent rates of change; converting exponents between different time units; constructing models from two points or verbal descriptions; and distinguishing linear from exponential growth.",
+    "subskills": [
+      "Interpret the initial value $a$ and base/factor $b$ in a real-world exponential model",
+      "Convert between growth/decay factor $b$ and percent change $r$ (e.g., $b = 1.045$ means a $4.5\\%$ increase; $b = 0.88$ means a $12\\%$ decrease)",
+      "Rescale time units in an exponential model (e.g., converting an annual growth rate to a monthly rate, or adjusting $b^{t/k}$ for doubling/half-life periods)",
+      "Construct an exponential equation $y = a \\cdot b^x$ given two data points or a table of values",
+      "Evaluate an exponential function for a given input or solve for an exponent using clean common bases",
+      "Differentiate between linear growth (constant absolute change per step) and exponential growth (constant ratio/percentage change per step)"
+    ],
+    "techniques": [
+      "base-to-percent",
+      "exponent-rescale",
+      "plug-clean-number",
+      "input-vs-output",
+      "backsolve"
+    ],
+    "traps": [
+      "Confusing the decay factor with the percent decrease (e.g., interpreting $0.78^t$ as a $78\\%$ decrease instead of a $22\\%$ decrease)",
+      "Misidentifying linear versus exponential growth when given percentage-based changes versus fixed-dollar additions",
+      "Incorrectly placing the time conversion factor (multiplying the exponent instead of dividing, such as using $12t$ instead of $t/12$ for a monthly rate)",
+      "Assuming the initial value is at $x = 1$ rather than $x = 0$ when deriving $a$",
+      "Confusing the base $b$ with the rate $r$ in $a(1 + r)^t$ (e.g., thinking a $3\\%$ increase means $b = 1.3$ instead of $b = 1.03$)"
+    ],
+    "formats": {
+      "mcq": 14,
+      "grid": 6
+    },
+    "difficulty": {
+      "1": 3,
+      "2": 4,
+      "3": 6,
+      "4": 5,
+      "5": 2
+    },
+    "notes": [
+      "Do not include questions requiring logarithms or complex fractional exponent simplification that belong in Equivalent Expressions or Nonlinear Equations.",
+      "No graphic figures or coordinate plane diagrams; present data points as inline coordinates $(x, y)$ or short text lists.",
+      "Student-produced response (grid-in) questions must have a clean integer, finite decimal, or proper/improper reduced fraction as the answer.",
+      "Keep contexts grounded in realistic Digital SAT scenarios: population growth, radioactive decay, equipment depreciation, investment compound periods, or bacterial cultures."
+    ]
+  },
+  "usage": {
+    "generate": {
+      "calls": 1,
+      "input": 6407,
+      "output": 1094,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.0178155,
+      "bdt": 2.2269375
+    },
+    "revise": {
+      "calls": 0,
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0,
+      "bdt": 0
+    },
+    "solve": {
+      "calls": 2,
+      "input": 565,
+      "output": 318,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.00042974999999999996,
+      "bdt": 0.051585
+    },
+    "critic": {
+      "calls": 1,
+      "input": 1700,
+      "output": 170,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.003825,
+      "bdt": 0.478125
+    }
+  },
+  "outcomes": [
+    {
+      "id": "sat-m-adv-expo-0008",
+      "format": "mcq",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "C",
+        "C"
+      ],
+      "key": "C",
+      "flags": [],
+      "stem": "The function $B(t) = 1{,}800(1.09)^t$ models the estimated number of monarch butterflies in a nature sanctuary $t$ years after an annual count began. According to the model, by what percentage does the estimated number of monarch butterflies increase each year?"
+    }
+  ],
+  "items": [
+    {
+      "format": "mcq",
+      "difficulty": 1,
+      "timeSec": 30,
+      "passage": null,
+      "stem": "The function $B(t) = 1{,}800(1.09)^t$ models the estimated number of monarch butterflies in a nature sanctuary $t$ years after an annual count began. According to the model, by what percentage does the estimated number of monarch butterflies increase each year?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$0.09\\%$"
+        },
+        {
+          "id": "B",
+          "text": "$1.09\\%$"
+        },
+        {
+          "id": "C",
+          "text": "$9\\%$"
+        },
+        {
+          "id": "D",
+          "text": "$109\\%$"
+        }
+      ],
+      "workings": "The exponential model is of the form B(t) = a * (1 + r)^t, where 1 + r = 1.09 is the annual growth factor. Solving for r gives r = 1.09 - 1 = 0.09. Converting the decimal rate r to a percentage: 0.09 * 100% = 9%. Testing the choices: A is 0.09% (the decimal 0.09 written directly as a percent), B is 1.09% (the base written directly as a percent), C is 9% (correct), and D is 109% (the total percentage relative to the previous year, 100% + 9%, rather than the net increase). Exactly choice C is correct.",
+      "answer": "C",
+      "accept": null,
+      "shortcut": {
+        "technique": "base-to-percent",
+        "trick": "Subtract 1 from the base and multiply by $100\\%$ to get the percent increase: $(1.09 - 1) \\times 100\\% = 9\\%$.",
+        "steps": [
+          "Identify the growth factor: $b = 1.09$.",
+          "Subtract 1 to get the decimal rate of increase: $1.09 - 1 = 0.09$.",
+          "Multiply by $100\\%$ to get the percent increase: $9\\%$."
+        ],
+        "trap": "Confusing the growth factor $1.09$ ($109\\%$ of the previous year) with the net percent increase ($9\\%$).",
+        "trapChoice": "D"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Mistook the decimal form of the rate, $0.09$, for $0.09\\%$ instead of multiplying by $100\\%$."
+        },
+        {
+          "choice": "B",
+          "why": "Read the base $1.09$ directly as $1.09\\%$ without subtracting $1$ or converting the decimal properly."
+        },
+        {
+          "choice": "D",
+          "why": "Confused the growth factor $1.09 = 109\\%$ (the total size relative to the previous year) with the net percentage increase."
+        }
+      ],
+      "explanation": "An exponential growth function can be written in the form $B(t) = a(1 + r)^t$, where $a$ is the initial value and $r$ is the fractional rate of increase per period.\n\nIn the given equation, $B(t) = 1{,}800(1.09)^t$, the base represents $1 + r$:\n\n$$1 + r = 1.09$$\n\nSubtract $1$ from both sides to find $r$:\n\n$$r = 1.09 - 1 = 0.09$$\n\nTo convert the decimal rate $0.09$ to a percentage, multiply by $100\\%$:\n\n$$0.09 \\times 100\\% = 9\\%$$\n\nTherefore, the estimated number of monarch butterflies increases by $9\\%$ each year.",
+      "verify": {
+        "fn": "v => approx((1.09 - 1) * 100, v)",
+        "values": {
+          "A": "0.09",
+          "B": "1.09",
+          "C": "9",
+          "D": "109"
+        }
+      },
+      "newTechnique": null
+    }
+  ]
+}

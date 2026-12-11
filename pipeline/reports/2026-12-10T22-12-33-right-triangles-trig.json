@@ -1,0 +1,645 @@
+{
+  "blueprint": {
+    "exam": "sat",
+    "section": "math",
+    "domain": "geometry-trig",
+    "skill": "right-triangles-trig",
+    "idPrefix": "sat-m-geo-rtrig",
+    "description": "Digital SAT right triangles and trigonometry tests side lengths, trigonometric ratios, special right triangles, and complementary angle relationships. Questions often feature geometric descriptions without diagrams, requiring students to relate sine, cosine, tangent, and side ratios across single or similar right triangles.",
+    "subskills": [
+      "Apply the Pythagorean theorem and common integer triples (3-4-5, 5-12-13, 7-24-25, 8-15-17) to find unknown side lengths",
+      "Calculate side lengths in 30-60-90 and 45-45-90 special right triangles given one side",
+      "Evaluate basic trigonometric ratios (sin, cos, tan) using SOH-CAH-TOA from side lengths or coordinates",
+      "Apply the complementary angle identity sin(x) = cos(90° - x) or sin(x) = cos(π/2 - x) to solve equations",
+      "Use similarity in right triangles to determine equivalent trigonometric ratios regardless of scale",
+      "Solve word problems involving angle of elevation, depression, or indirect measurement using right triangle models"
+    ],
+    "techniques": [
+      "sin-cos-complement",
+      "special-right-ratios",
+      "pythagorean-triples",
+      "cross-multiply",
+      "backsolve"
+    ],
+    "traps": [
+      "Confusing the opposite and adjacent legs when evaluating trig ratios from different acute angles in the same triangle",
+      "Setting expressions equal to each other when $\\sin(A) = \\cos(B)$, rather than summing them to $90^\\circ$",
+      "Mixing up the $\\sqrt{3}$ side with the hypotenuse in a 30-60-90 triangle (hypotenuse is $2x$, not $x\\sqrt{3}$)",
+      "Failing to recognize that similar right triangles share identical sine, cosine, and tangent values despite different side lengths",
+      "Squaring legs incorrectly when the hypotenuse is given: solving $a^2 + c^2 = b^2$ instead of $a^2 + b^2 = c^2$"
+    ],
+    "formats": {
+      "mcq": 14,
+      "grid": 6
+    },
+    "difficulty": {
+      "1": 3,
+      "2": 4,
+      "3": 6,
+      "4": 5,
+      "5": 2
+    },
+    "notes": [
+      "No images or graphic drawings. Triangle layouts must be precisely specified in words (e.g., 'In right triangle ABC, angle B is 90 degrees, AB = 15, and BC = 20').",
+      "Grid-in answers must be non-negative integers, decimals, or reduced fractions (e.g., 3/4 or 0.75). Avoid grid-ins that require radical forms.",
+      "Do not overlap with general non-right triangle theorems (Law of Sines/Cosines) or circle properties; focus exclusively on right-angled configurations and acute trigonometric definitions."
+    ]
+  },
+  "usage": {
+    "generate": {
+      "calls": 2,
+      "input": 13758,
+      "output": 23201,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.1946445,
+      "bdt": 24.330562500000003
+    },
+    "revise": {
+      "calls": 2,
+      "input": 13185,
+      "output": 2362,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.0374925,
+      "bdt": 4.6865625
+    },
+    "solve": {
+      "calls": 14,
+      "input": 3994,
+      "output": 2935,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.0034908000000000005,
+      "bdt": 0.417425
+    },
+    "critic": {
+      "calls": 7,
+      "input": 11398,
+      "output": 1322,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.027012,
+      "bdt": 3.3765
+    }
+  },
+  "outcomes": [
+    {
+      "id": "sat-m-geo-rtrig-0004",
+      "format": "mcq",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "A",
+        "A"
+      ],
+      "key": "A",
+      "flags": [],
+      "stem": "In right triangle $PQR$, the measure of angle $Q$ is $90^\\circ$. The length of side $PQ$ is $8$ and the length of side $QR$ is $15$. What is the value of $\\cos(P)$?"
+    },
+    {
+      "id": "sat-m-geo-rtrig-0002",
+      "format": "grid",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "52",
+        "52"
+      ],
+      "key": "52",
+      "flags": [],
+      "stem": "In right triangle $ABC$, the measure of angle $B$ is $90^\\circ$. If $\\sin(A) = \\cos(38^\\circ)$, what is the measure, in degrees, of angle $A$?"
+    },
+    {
+      "id": "sat-m-geo-rtrig-0001",
+      "format": "mcq",
+      "difficulty": 2,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "B",
+        "B"
+      ],
+      "key": "B",
+      "flags": [],
+      "stem": "In right triangle $XYZ$, the measure of angle $Y$ is $90^\\circ$ and the measure of angle $Z$ is $30^\\circ$. If the length of side $XY$ is $9$, what is the length of side $XZ$?"
+    },
+    {
+      "id": "sat-m-geo-rtrig-0003",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "B",
+        "B"
+      ],
+      "key": "B",
+      "flags": [],
+      "stem": "If $\\sin((5x - 14)^\\circ) = \\cos((3x + 8)^\\circ)$, where $(5x - 14)^\\circ$ and $(3x + 8)^\\circ$ are the measures of two acute angles, what is the value of $x$?"
+    },
+    {
+      "id": "sat-m-geo-rtrig-0005",
+      "format": "grid",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "36",
+        "36"
+      ],
+      "key": "36",
+      "flags": [],
+      "stem": "In right triangle $ABC$, the measure of angle $B$ is $90^\\circ$. If $\\tan(A) = \\frac{5}{12}$ and the length of side $AC$ is $39$, what is the length of side $AB$?"
+    },
+    {
+      "id": "sat-m-geo-rtrig-0006",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "C",
+        "C"
+      ],
+      "key": "C",
+      "flags": [],
+      "stem": "In right triangle $RST$, the measure of angle $S$ is $90^\\circ$, $RS = 28$, and $ST = 96$. Triangle $UVW$ is similar to triangle $RST$, where vertices $U$, $V$, and $W$ correspond to vertices $R$, $S$, and $T$, respectively, and each side length of triangle $UVW$ is $\\frac{1}{4}$ the length of the corresponding side of triangle $RST$. What is the value of $\\cos(W)$?"
+    },
+    {
+      "id": "(rejected #7)",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "rejected",
+      "attempts": 2,
+      "solves": [],
+      "key": "C",
+      "flags": [
+        "sat-m-geo-rtrig-9999: verify: predicate is false for the answer C",
+        "revision failed: revise (google/gemini-3.8-flash): output hit max_tokens (24000)"
+      ],
+      "stem": "A surveyor stands on level ground at point $A$, facing a vertical antenna tower. The angle of elevation from point $A$ to the top of the tower is $30^\\circ$. The surveyor walks $60\\text{ meters}$ directly toward the base of the tower to point $B$. From point $B$, the angle of elevation to the top of the tower is $60^\\circ$. What is the height, in meters, of the tower?"
+    },
+    {
+      "id": "sat-m-geo-rtrig-0007",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "C",
+        "C"
+      ],
+      "key": "C",
+      "flags": [],
+      "stem": "In right triangle $PQR$, the measure of angle $Q$ is $90^\\circ$. Point $S$ lies on hypotenuse $PR$ such that segment $QS$ is perpendicular to $PR$. If $PS = 4$ and $SR = 9$, what is the value of $\\tan(P)$?"
+    }
+  ],
+  "items": [
+    {
+      "format": "mcq",
+      "difficulty": 1,
+      "timeSec": 35,
+      "passage": null,
+      "stem": "In right triangle $PQR$, the measure of angle $Q$ is $90^\\circ$. The length of side $PQ$ is $8$ and the length of side $QR$ is $15$. What is the value of $\\cos(P)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{8}{17}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{15}{17}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{8}{15}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{15}{8}$"
+        }
+      ],
+      "workings": "In right triangle PQR with right angle Q, the side adjacent to angle P is PQ = 8 and the side opposite to angle P is QR = 15. The hypotenuse PR is sqrt(8^2 + 15^2) = sqrt(64 + 225) = sqrt(289) = 17. By definition, cos(P) = adjacent / hypotenuse = PQ / PR = 8/17. Choice A is 8/17. Choice B is 15/17 = sin(P). Choice C is 8/15 = adjacent / opposite = cot(P). Choice D is 15/8 = tan(P). Exactly choice A is correct.",
+      "answer": "A",
+      "accept": null,
+      "shortcut": {
+        "technique": "pythagorean-triples",
+        "trick": "Recognize the 8-15-17 Pythagorean triple to find the hypotenuse is 17, then use $\\cos(P) = \\frac{\\text{adjacent}}{\\text{hypotenuse}} = \\frac{8}{17}$.",
+        "steps": [
+          "Identify the hypotenuse using the 8-15-17 triple: $PR = 17$.",
+          "Apply cosine ratio: $\\cos(P) = \\frac{PQ}{PR} = \\frac{8}{17}$."
+        ],
+        "trap": "Finding $\\sin(P) = \\frac{15}{17}$ by taking opposite over hypotenuse instead of adjacent over hypotenuse.",
+        "trapChoice": "B"
+      },
+      "distractors": [
+        {
+          "choice": "B",
+          "why": "Calculated $\\sin(P) = \\frac{\\text{opposite}}{\\text{hypotenuse}} = \\frac{15}{17}$ instead of $\\cos(P)$."
+        },
+        {
+          "choice": "C",
+          "why": "Calculated the ratio of adjacent to opposite ($\\frac{8}{15}$) instead of adjacent over hypotenuse."
+        },
+        {
+          "choice": "D",
+          "why": "Calculated $\\tan(P) = \\frac{\\text{opposite}}{\\text{adjacent}} = \\frac{15}{8}$ instead of $\\cos(P)$."
+        }
+      ],
+      "explanation": "To find $\\cos(P)$, first determine the hypotenuse of right triangle $PQR$.\n\nUsing the Pythagorean theorem with legs $PQ = 8$ and $QR = 15$:\n\n$$PR = \\sqrt{8^2 + 15^2} = \\sqrt{64 + 225} = \\sqrt{289} = 17$$\n\nBy definition, the cosine of an acute angle in a right triangle is the ratio of the length of the adjacent leg to the hypotenuse:\n\n$$\\cos(P) = \\frac{PQ}{PR} = \\frac{8}{17}$$",
+      "verify": {
+        "fn": "v => approx(8 / 17, v)",
+        "values": {
+          "A": "0.470588235",
+          "B": "0.882352941",
+          "C": "0.533333333",
+          "D": "1.875"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "grid",
+      "difficulty": 1,
+      "timeSec": 30,
+      "passage": null,
+      "stem": "In right triangle $ABC$, the measure of angle $B$ is $90^\\circ$. If $\\sin(A) = \\cos(38^\\circ)$, what is the measure, in degrees, of angle $A$?",
+      "choices": null,
+      "workings": "For acute angles in a right triangle, sin(A) = cos(90° - A). Since sin(A) = cos(38°), we have A + 38° = 90°. Therefore, A = 90 - 38 = 52. The answer is 52.",
+      "answer": "52",
+      "accept": [
+        "52"
+      ],
+      "shortcut": {
+        "technique": "sin-cos-complement",
+        "trick": "For acute angles, $\\sin(A) = \\cos(B)$ means $A + B = 90^\\circ$, so subtract the given angle from $90^\\circ$.",
+        "steps": [
+          "Apply the identity: $A + 38^\\circ = 90^\\circ$.",
+          "Subtract: $A = 90 - 38 = 52$."
+        ],
+        "trap": "Assuming sine and cosine take identical angle measures and entering 38.",
+        "trapChoice": null
+      },
+      "distractors": null,
+      "explanation": "In any right triangle, the two acute angles are complementary and sum to $90^\\circ$. The complementary angle relationship for trigonometric ratios states that:\n\n$$\\sin(A) = \\cos(90^\\circ - A)$$\n\nGiven that $\\sin(A) = \\cos(38^\\circ)$, the angles $A$ and $38^\\circ$ must sum to $90^\\circ$:\n\n$$A + 38^\\circ = 90^\\circ$$\n\n$$A = 90^\\circ - 38^\\circ = 52^\\circ$$",
+      "verify": {
+        "fn": "ans => ans === 90 - 38",
+        "values": null
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 2,
+      "timeSec": 40,
+      "passage": null,
+      "stem": "In right triangle $XYZ$, the measure of angle $Y$ is $90^\\circ$ and the measure of angle $Z$ is $30^\\circ$. If the length of side $XY$ is $9$, what is the length of side $XZ$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$9\\sqrt{3}$"
+        },
+        {
+          "id": "B",
+          "text": "$18$"
+        },
+        {
+          "id": "C",
+          "text": "$18\\sqrt{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$27$"
+        }
+      ],
+      "workings": "Angle Y = 90°, angle Z = 30°, which implies angle X = 60°. Side XY is opposite the 30° angle, so XY = 9 is the shorter leg. Side XZ is opposite the 90° angle, so XZ is the hypotenuse. In a 30-60-90 triangle, side lengths are in ratio x : x*sqrt(3) : 2x. Since x = 9, the hypotenuse XZ = 2x = 18. Testing choices: A is 9*sqrt(3) (the longer leg YZ), B is 18 (correct), C is 18*sqrt(3), D is 27. Exactly B is correct.",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "special-right-ratios",
+        "trick": "In a 30-60-90 triangle, the hypotenuse is always twice the shorter leg opposite the $30^\\circ$ angle.",
+        "steps": [
+          "Recognize $XY = 9$ as the side opposite the $30^\\circ$ angle.",
+          "Multiply by 2 to find the hypotenuse: $XZ = 2 \\times 9 = 18$."
+        ],
+        "trap": "Confusing the hypotenuse ratio with the longer leg and multiplying by $\\sqrt{3}$ instead of 2.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Found the length of the longer leg $YZ = 9\\sqrt{3}$ rather than the hypotenuse $XZ$."
+        },
+        {
+          "choice": "C",
+          "why": "Multiplied the hypotenuse by $\\sqrt{3}$ instead of identifying the correct side ratio."
+        },
+        {
+          "choice": "D",
+          "why": "Multiplied the shorter leg by 3 instead of 2."
+        }
+      ],
+      "explanation": "Because angle $Y = 90^\\circ$ and angle $Z = 30^\\circ$, triangle $XYZ$ is a 30-60-90 special right triangle, and angle $X = 60^\\circ$.\n\nThe side opposite the $30^\\circ$ angle is $XY = 9$, which represents the shorter leg of the triangle. In a 30-60-90 right triangle, side lengths scale according to the ratio:\n\n$$1 : \\sqrt{3} : 2$$\n\nwhere $1$ is the shorter leg (opposite $30^\\circ$), $\\sqrt{3}$ is the longer leg (opposite $60^\\circ$), and $2$ is the hypotenuse (opposite $90^\\circ$).\n\nSide $XZ$ is the hypotenuse across from the $90^\\circ$ angle, so its length is twice the shorter leg:\n\n$$XZ = 2 \\times XY = 2(9) = 18$$",
+      "verify": {
+        "fn": "v => approx(18, v)",
+        "values": {
+          "A": "15.588457",
+          "B": "18",
+          "C": "31.176915",
+          "D": "27"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 50,
+      "passage": null,
+      "stem": "If $\\sin((5x - 14)^\\circ) = \\cos((3x + 8)^\\circ)$, where $(5x - 14)^\\circ$ and $(3x + 8)^\\circ$ are the measures of two acute angles, what is the value of $x$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$11$"
+        },
+        {
+          "id": "B",
+          "text": "$12$"
+        },
+        {
+          "id": "C",
+          "text": "$22$"
+        },
+        {
+          "id": "D",
+          "text": "$46$"
+        }
+      ],
+      "workings": "For acute angles, sin(A) = cos(B) <=> A + B = 90°. Here A = 5x - 14 and B = 3x + 8. (5x - 14) + (3x + 8) = 90 => 8x - 6 = 90 => 8x = 96 => x = 12. Check acute: A = 5(12) - 14 = 46°, B = 3(12) + 8 = 44°. Both are acute and 46 + 44 = 90. If student sets equal: 5x - 14 = 3x + 8 => 2x = 22 => x = 11 (choice A). If student forgets to divide 22 by 2: 22 (choice C). If student solves for the angle measure A = 46 (choice D). Exactly B is correct.",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "sin-cos-complement",
+        "trick": "When sine equals cosine for acute angles, add the two expressions and set the sum to $90$.",
+        "steps": [
+          "Set the sum to 90: $(5x - 14) + (3x + 8) = 90$.",
+          "Combine terms: $8x - 6 = 90$.",
+          "Add 6 and divide by 8: $8x = 96 \\implies x = 12$."
+        ],
+        "trap": "Setting the two expressions equal to each other instead of adding them to equal $90$.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Equated the two expressions ($5x - 14 = 3x + 8$), incorrectly treating sine and cosine as equal functions."
+        },
+        {
+          "choice": "C",
+          "why": "Equated the expressions to get $2x = 22$, but forgot to divide by 2 to solve for $x$."
+        },
+        {
+          "choice": "D",
+          "why": "Found the measure of the first angle, $5(12) - 14 = 46^\\circ$, instead of the value of $x$."
+        }
+      ],
+      "explanation": "For any two acute angles $A$ and $B$, $\\sin(A) = \\cos(B)$ if and only if the angles are complementary, meaning their sum is $90^\\circ$.\n\nSet the sum of the two angle expressions equal to $90$:\n\n$$(5x - 14) + (3x + 8) = 90$$\n\nCombine like terms:\n\n$$8x - 6 = 90$$\n\nAdd $6$ to both sides:\n\n$$8x = 96$$\n\nDivide by $8$:\n\n$$x = 12$$\n\nChecking the angle measures: $5(12) - 14 = 46^\\circ$ and $3(12) + 8 = 44^\\circ$. Both are acute and sum to $90^\\circ$, confirming the solution.",
+      "verify": {
+        "fn": "v => v === 12",
+        "values": {
+          "A": "11",
+          "B": "12",
+          "C": "22",
+          "D": "46"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "grid",
+      "difficulty": 3,
+      "timeSec": 55,
+      "passage": null,
+      "stem": "In right triangle $ABC$, the measure of angle $B$ is $90^\\circ$. If $\\tan(A) = \\frac{5}{12}$ and the length of side $AC$ is $39$, what is the length of side $AB$?",
+      "choices": null,
+      "workings": "Angle B = 90°, so AC is the hypotenuse, AC = 39. tan(A) = opposite / adjacent = BC / AB = 5/12. Let BC = 5k and AB = 12k. By the Pythagorean theorem, AC = sqrt((5k)^2 + (12k)^2) = sqrt(25k^2 + 144k^2) = sqrt(169k^2) = 13k. We are given AC = 39, so 13k = 39 => k = 3. The question asks for the length of side AB, which is adjacent to A: AB = 12k = 12(3) = 36.",
+      "answer": "36",
+      "accept": [
+        "36"
+      ],
+      "shortcut": {
+        "technique": "pythagorean-triples",
+        "trick": "Recognize the 5-12-13 triple: divide the hypotenuse 39 by 13 to get a scale factor of 3, then multiply 12 by 3.",
+        "steps": [
+          "Recognize that $\\tan(A) = 5/12$ corresponds to a 5-12-13 right triangle ratio.",
+          "Find the scale factor from the hypotenuse: $39 / 13 = 3$.",
+          "Multiply the adjacent leg ratio by 3: $12 \\times 3 = 36$."
+        ],
+        "trap": "Solving for the opposite side $BC = 5 \\times 3 = 15$ instead of the adjacent side $AB$.",
+        "trapChoice": null
+      },
+      "distractors": null,
+      "explanation": "In right triangle $ABC$ with right angle at $B$, side $AC$ is the hypotenuse.\n\nThe tangent of angle $A$ is the ratio of the opposite leg to the adjacent leg:\n\n$$\\tan(A) = \\frac{BC}{AB} = \\frac{5}{12}$$\n\nThis means $BC = 5k$ and $AB = 12k$ for some positive constant $k$. Using the Pythagorean theorem to express the hypotenuse $AC$:\n\n$$AC = \\sqrt{(5k)^2 + (12k)^2} = \\sqrt{25k^2 + 144k^2} = \\sqrt{169k^2} = 13k$$\n\nSince $AC = 39$:\n\n$$13k = 39 \\implies k = 3$$\n\nNow, calculate the length of side $AB$:\n\n$$AB = 12k = 12(3) = 36$$",
+      "verify": {
+        "fn": "ans => approx(ans, 36)",
+        "values": null
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 50,
+      "passage": null,
+      "stem": "In right triangle $RST$, the measure of angle $S$ is $90^\\circ$, $RS = 28$, and $ST = 96$. Triangle $UVW$ is similar to triangle $RST$, where vertices $U$, $V$, and $W$ correspond to vertices $R$, $S$, and $T$, respectively, and each side length of triangle $UVW$ is $\\frac{1}{4}$ the length of the corresponding side of triangle $RST$. What is the value of $\\cos(W)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{6}{25}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{7}{25}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{24}{25}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{24}{7}$"
+        }
+      ],
+      "workings": "In right triangle RST with right angle at S, the legs are RS = 28 and ST = 96. Notice that 28 = 4(7) and 96 = 4(24), which corresponds to a scaled 7-24-25 Pythagorean triple. The hypotenuse RT is therefore 4(25) = 100. Because triangle UVW is similar to triangle RST with vertex W corresponding to T, angle W is congruent to angle T. Trigonometric ratios depend only on angle measures, not the scale of the triangle, so cos(W) = cos(T). In triangle RST, cos(T) = (adjacent leg to T) / (hypotenuse) = ST / RT = 96 / 100 = 24/25. Test choices: A is (1/4)*(24/25) = 6/25 (incorrectly scaled the ratio); B is sin(W) = 28/100 = 7/25; C is 24/25 (correct); D is adjacent/opposite = 96/28 = 24/7. Exactly choice C is correct.",
+      "answer": "C",
+      "accept": null,
+      "shortcut": {
+        "technique": "pythagorean-triples",
+        "trick": "Similar triangles have identical trigonometric ratios; recognize the 7-24-25 triple to find the ratio without scaling.",
+        "steps": [
+          "Divide 28 and 96 by 4 to spot the 7-24-25 triple; the hypotenuse is 100.",
+          "Identify that angle $W$ corresponds to angle $T$, so $\\cos(W) = \\cos(T) = \\frac{\\text{adjacent}}{\\text{hypotenuse}} = \\frac{96}{100}$.",
+          "Reduce $\\frac{96}{100}$ to $\\frac{24}{25}$, ignoring the $\\frac{1}{4}$ scale factor completely."
+        ],
+        "trap": "Multiplying the trigonometric ratio by the linear scale factor of 1/4 to get 6/25.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Multiplied the cosine value by the scale factor of 1/4, failing to recognize that trigonometric ratios are invariant under scaling."
+        },
+        {
+          "choice": "B",
+          "why": "Found the sine of angle W (opposite over hypotenuse, 28/100 = 7/25) instead of the cosine."
+        },
+        {
+          "choice": "D",
+          "why": "Found the cotangent ratio (adjacent over opposite, 96/28 = 24/7) instead of adjacent over hypotenuse."
+        }
+      ],
+      "explanation": "Because triangle $UVW$ is similar to triangle $RST$, corresponding angles are congruent: the measure of angle $W$ is equal to the measure of angle $T$. The trigonometric ratios of an angle depend only on the angle measure, not on the side lengths of the triangle. Therefore, $\\cos(W) = \\cos(T)$.\n\nIn right triangle $RST$, angle $S$ is the right angle, so the hypotenuse is $RT$. Use the Pythagorean theorem to find $RT$:\n\n$$RT = \\sqrt{RS^2 + ST^2} = \\sqrt{28^2 + 96^2} = \\sqrt{784 + 9216} = \\sqrt{10000} = 100$$\n\nAlternatively, divide the legs by their greatest common divisor, $4$, to get $7$ and $24$. This reveals the standard $7\\text{-}24\\text{-}25$ Pythagorean triple, so $RT = 4 \\times 25 = 100$.\n\nNow find $\\cos(T)$ using adjacent over hypotenuse:\n\n$$\\cos(T) = \\frac{ST}{RT} = \\frac{96}{100} = \\frac{24}{25}$$\n\nSince $\\cos(W) = \\cos(T)$, the value of $\\cos(W)$ is $\\frac{24}{25}$.",
+      "verify": {
+        "fn": "v => approx(Number(v), 24 / 25)",
+        "values": {
+          "A": "0.24",
+          "B": "0.28",
+          "C": "0.96",
+          "D": "3.428571"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 75,
+      "passage": null,
+      "stem": "A surveyor stands on level ground at point $A$, facing a vertical antenna tower. The angle of elevation from point $A$ to the top of the tower is $30^\\circ$. The surveyor walks $60\\text{ meters}$ directly toward the base of the tower to point $B$. From point $B$, the angle of elevation to the top of the tower is $60^\\circ$. What is the height, in meters, of the tower?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$20\\sqrt{3}$"
+        },
+        {
+          "id": "B",
+          "text": "$30$"
+        },
+        {
+          "id": "C",
+          "text": "$30\\sqrt{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$60\\sqrt{3}$"
+        }
+      ],
+      "workings": "Let T be the top of the tower and C be the base of the tower on the ground. Triangle TCA is a right triangle with right angle at C. In triangle TAB, the exterior angle at B is 60 degrees, and the remote interior angle at A is 30 degrees. Therefore, the angle ATB = 60 - 30 = 30 degrees. Since angle TAB = angle ATB = 30 degrees, triangle TAB is isosceles with TB = AB = 60 meters. Now consider right triangle TCB: angle TCB = 90 degrees, angle TBC = 60 degrees, and hypotenuse TB = 60. The height of the tower is TC = TB * sin(60) = 60 * (sqrt(3)/2) = 30*sqrt(3). Checking choices: A is 20*sqrt(3); B is 30; C is 30*sqrt(3); D is 60*sqrt(3). Exactly C is correct.",
+      "answer": "C",
+      "accept": null,
+      "shortcut": {
+        "technique": "special-right-ratios",
+        "trick": "The exterior angle $60^\\circ - 30^\\circ = 30^\\circ$ makes the transition triangle isosceles, fixing the distance to the tower peak at 60 meters.",
+        "steps": [
+          "Recognize $\\triangle TAB$ is isosceles ($\\angle ATB = 30^\\circ$), so hypotenuse $TB = 60\\text{ m}$.",
+          "In right $\\triangle TCB$, height is opposite $60^\\circ$: $\\text{height} = 60 \\times \\frac{\\sqrt{3}}{2}$.",
+          "Simplify to get $30\\sqrt{3}$."
+        ],
+        "trap": "Assuming the distance from point B to the tower base is 60 meters, leading to height = 60*tan(60) = 60*sqrt(3).",
+        "trapChoice": "D"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Divided the 60-meter distance by the square root of 3 (60 / sqrt(3) = 20*sqrt(3)) instead of solving the system of elevation equations."
+        },
+        {
+          "choice": "B",
+          "why": "Calculated 60 * sin(30) = 30, confusing the 30-degree elevation angle multiplier with the 60-degree height component."
+        },
+        {
+          "choice": "D",
+          "why": "Assumed point B was 60 meters away from the base of the tower rather than 60 meters from point A, computing 60*tan(60) = 60*sqrt(3)."
+        }
+      ],
+      "explanation": "Let $T$ represent the top of the tower and $C$ represent the base of the tower on level ground. The tower forms a right angle with the ground, so $\\angle TCB = 90^\\circ$.\n\nIn $\\triangle TAB$, the measure of $\\angle TAB$ is $30^\\circ$, and the exterior angle to $\\triangle TAB$ at point $B$ is $\\angle TBC = 60^\\circ$. By the exterior angle theorem:\n\n$$\\angle ATB = \\angle TBC - \\angle TAB = 60^\\circ - 30^\\circ = 30^\\circ$$\n\nBecause $\\angle TAB = \\angle ATB = 30^\\circ$, triangle $TAB$ is an isosceles triangle with equal sides opposite equal angles. Therefore:\n\n$$TB = AB = 60\\text{ meters}$$\n\nNow consider the right triangle $TCB$, which is a $30^\\circ\\text{-}60^\\circ\\text{-}90^\\circ$ triangle where hypotenuse $TB = 60\\text{ meters}$ and the height $TC$ is opposite the $60^\\circ$ angle:\n\n$$TC = TB \\cdot \\sin(60^\\circ) = 60 \\cdot \\frac{\\sqrt{3}}{2} = 30\\sqrt{3}\\text{ meters}$$\n\nThe height of the tower is $30\\sqrt{3}\\text{ meters}$.",
+      "verify": {
+        "fn": "v => approx(Number(v), 60 / (1 / Math.tan(Math.PI / 6) - 1 / Math.tan(Math.PI / 3)))",
+        "values": {
+          "A": "34.641016",
+          "B": "30",
+          "C": "51.961524",
+          "D": "103.923048"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 75,
+      "passage": null,
+      "stem": "In right triangle $PQR$, the measure of angle $Q$ is $90^\\circ$. Point $S$ lies on hypotenuse $PR$ such that segment $QS$ is perpendicular to $PR$. If $PS = 4$ and $SR = 9$, what is the value of $\\tan(P)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{4}{9}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{2}{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{3}{2}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{9}{4}$"
+        }
+      ],
+      "workings": "In triangle PQR with right angle at Q, QS is an altitude to the hypotenuse PR. By the geometric mean theorem for altitudes in a right triangle, QS^2 = PS * SR = 4 * 9 = 36, so QS = 6. Now look at right triangle PSQ, where angle PSQ = 90 degrees. In this triangle, angle P is one of the acute angles. By SOH-CAH-TOA, tan(P) = (opposite leg) / (adjacent leg) = QS / PS = 6 / 4 = 3/2. We can also verify via the full triangle: PQ^2 = PS * PR = 4 * 13 = 52 => PQ = 2*sqrt(13). QR^2 = SR * PR = 9 * 13 = 117 => QR = 3*sqrt(13). Then tan(P) = QR / PQ = (3*sqrt(13)) / (2*sqrt(13)) = 3/2. Test choices: A is 4/9 (PS/SR); B is 2/3 (tan(R) or adjacent/opposite); C is 3/2 (correct); D is 9/4 (SR/PS). Exactly choice C is correct.",
+      "answer": "C",
+      "accept": null,
+      "shortcut": {
+        "technique": "target-the-ask",
+        "trick": "The altitude to the hypotenuse satisfies $QS = \\sqrt{PS \\cdot SR} = 6$; compute $\\tan(P) = \\frac{QS}{PS}$ directly.",
+        "steps": [
+          "Use the geometric mean theorem: $QS = \\sqrt{4 \\times 9} = \\sqrt{36} = 6$.",
+          "In right triangle $PSQ$, angle $P$ has opposite side $QS$ and adjacent side $PS$.",
+          "Evaluate $\\tan(P) = \\frac{6}{4} = \\frac{3}{2}$."
+        ],
+        "trap": "Finding tan(R) instead of tan(P), which gives the reciprocal 6/9 = 2/3, or taking the ratio of the hypotenuse segments directly without square rooting (9/4).",
+        "trapChoice": "B"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Took the ratio of the two hypotenuse segments PS/SR = 4/9 directly instead of determining the trigonometric ratio."
+        },
+        {
+          "choice": "B",
+          "why": "Found tan(R) = QS/SR = 6/9 = 2/3 (or inverted opposite and adjacent) instead of tan(P)."
+        },
+        {
+          "choice": "D",
+          "why": "Took SR/PS = 9/4, which equals tan^2(P), forgetting to take the square root."
+        }
+      ],
+      "explanation": "In right triangle $PQR$, segment $QS$ is an altitude drawn from the right angle $Q$ to the hypotenuse $PR$. By the geometric mean theorem (or similarity of triangles $\\triangle PSQ \\sim \\triangle QSR$):\n\n$$QS^2 = PS \\cdot SR$$\n\nSubstitute the given lengths $PS = 4$ and $SR = 9$:\n\n$$QS^2 = (4)(9) = 36 \\implies QS = 6$$\n\nNow, focus on right triangle $PSQ$, which has a right angle at $S$. In this triangle, angle $P$ is an acute angle:\n- The leg opposite to angle $P$ is $QS = 6$.\n- The leg adjacent to angle $P$ is $PS = 4$.\n\nUsing the definition of tangent:\n\n$$\\tan(P) = \\frac{\\text{opposite}}{\\text{adjacent}} = \\frac{QS}{PS} = \\frac{6}{4} = \\frac{3}{2}$$\n\nTherefore, the value of $\\tan(P)$ is $\\frac{3}{2}$.",
+      "verify": {
+        "fn": "v => approx(Number(v), 1.5)",
+        "values": {
+          "A": "0.444444",
+          "B": "0.666667",
+          "C": "1.5",
+          "D": "2.25"
+        }
+      },
+      "newTechnique": null
+    }
+  ]
+}

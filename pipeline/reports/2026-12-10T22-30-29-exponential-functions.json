@@ -1,0 +1,648 @@
+{
+  "blueprint": {
+    "exam": "sat",
+    "section": "math",
+    "domain": "advanced-math",
+    "skill": "exponential-functions",
+    "idPrefix": "sat-m-adv-expo",
+    "description": "Digital SAT questions testing exponential models $f(x) = a \\cdot b^x$ and $f(t) = a(1 \\pm r)^{t/k}$. Tasks include interpreting initial values, growth or decay factors, and percent rates of change; converting exponents between different time units; constructing models from two points or verbal descriptions; and distinguishing linear from exponential growth.",
+    "subskills": [
+      "Interpret the initial value $a$ and base/factor $b$ in a real-world exponential model",
+      "Convert between growth/decay factor $b$ and percent change $r$ (e.g., $b = 1.045$ means a $4.5\\%$ increase; $b = 0.88$ means a $12\\%$ decrease)",
+      "Rescale time units in an exponential model (e.g., converting an annual growth rate to a monthly rate, or adjusting $b^{t/k}$ for doubling/half-life periods)",
+      "Construct an exponential equation $y = a \\cdot b^x$ given two data points or a table of values",
+      "Evaluate an exponential function for a given input or solve for an exponent using clean common bases",
+      "Differentiate between linear growth (constant absolute change per step) and exponential growth (constant ratio/percentage change per step)"
+    ],
+    "techniques": [
+      "base-to-percent",
+      "exponent-rescale",
+      "plug-clean-number",
+      "input-vs-output",
+      "backsolve"
+    ],
+    "traps": [
+      "Confusing the decay factor with the percent decrease (e.g., interpreting $0.78^t$ as a $78\\%$ decrease instead of a $22\\%$ decrease)",
+      "Misidentifying linear versus exponential growth when given percentage-based changes versus fixed-dollar additions",
+      "Incorrectly placing the time conversion factor (multiplying the exponent instead of dividing, such as using $12t$ instead of $t/12$ for a monthly rate)",
+      "Assuming the initial value is at $x = 1$ rather than $x = 0$ when deriving $a$",
+      "Confusing the base $b$ with the rate $r$ in $a(1 + r)^t$ (e.g., thinking a $3\\%$ increase means $b = 1.3$ instead of $b = 1.03$)"
+    ],
+    "formats": {
+      "mcq": 14,
+      "grid": 6
+    },
+    "difficulty": {
+      "1": 3,
+      "2": 4,
+      "3": 6,
+      "4": 5,
+      "5": 2
+    },
+    "notes": [
+      "Do not include questions requiring logarithms or complex fractional exponent simplification that belong in Equivalent Expressions or Nonlinear Equations.",
+      "No graphic figures or coordinate plane diagrams; present data points as inline coordinates $(x, y)$ or short text lists.",
+      "Student-produced response (grid-in) questions must have a clean integer, finite decimal, or proper/improper reduced fraction as the answer.",
+      "Keep contexts grounded in realistic Digital SAT scenarios: population growth, radioactive decay, equipment depreciation, investment compound periods, or bacterial cultures."
+    ]
+  },
+  "usage": {
+    "generate": {
+      "calls": 2,
+      "input": 11774,
+      "output": 21553,
+      "cacheRead": 4024,
+      "cacheWrite": 0,
+      "usd": 0.1801133,
+      "bdt": 23.1680625
+    },
+    "revise": {
+      "calls": 1,
+      "input": 6628,
+      "output": 1310,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.019767,
+      "bdt": 2.470875
+    },
+    "solve": {
+      "calls": 18,
+      "input": 5606,
+      "output": 14836,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.018221550000000003,
+      "bdt": 2.2558187500000004
+    },
+    "critic": {
+      "calls": 8,
+      "input": 14953,
+      "output": 9131,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.09091199999999999,
+      "bdt": 11.363999999999997
+    }
+  },
+  "outcomes": [
+    {
+      "id": "sat-m-adv-expo-0005",
+      "format": "mcq",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "A",
+        "A"
+      ],
+      "key": "A",
+      "flags": [
+        "minor: critic (7): In the explanation, '$f(t) = a \\n\\ncdot b^t$' contains a double newline inside inline math delimiters, which can cause LaTeX/KaTeX rendering errors. It should be written as '$f(t) = a \\cdot b^t$'."
+      ],
+      "stem": "An architect purchases a 3D scanner for his studio. The estimated value $V(t)$, in dollars, of the scanner $t$ years after purchase is modeled by the function $V(t) = 3{,}200(0.78)^t$. Which of the following is the best interpretation of $3{,}200$ in this context?"
+    },
+    {
+      "id": "sat-m-adv-expo-0001",
+      "format": "grid",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "2400",
+        "2400"
+      ],
+      "key": "2400",
+      "flags": [],
+      "stem": "A biologist models the population of a bacterial colony using the function $P(t) = 150(2)^t$, where $t$ is the time, in hours, after the observation begins. According to the model, what is the population of the colony after $4$ hours?"
+    },
+    {
+      "id": "sat-m-adv-expo-0002",
+      "format": "mcq",
+      "difficulty": 2,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "A",
+        "A"
+      ],
+      "key": "A",
+      "flags": [],
+      "stem": "The estimated resale value of a commercial delivery van, in dollars, is modeled by the function $R(t) = 28{,}000(0.84)^t$, where $t$ is the number of years after it was purchased new. By what percentage does the estimated resale value of the van decrease each year?"
+    },
+    {
+      "id": "sat-m-adv-expo-0007",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 2,
+      "solves": [
+        "A",
+        "A"
+      ],
+      "key": "A",
+      "flags": [],
+      "stem": "A technology company's annual revenue $R(t)$, in thousands of dollars, $t$ years after its founding is modeled by the function $R(t) = 250(1.24)^t$. The company wishes to express this model in terms of the time $m$, in months, since its founding, where $m = 12t$. Which of the following functions $M(m)$ best models the annual revenue, in thousands of dollars, $m$ months after its founding?"
+    },
+    {
+      "id": "sat-m-adv-expo-0003",
+      "format": "grid",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "486",
+        "486"
+      ],
+      "key": "486",
+      "flags": [],
+      "stem": "An exponential function $f$ is defined by $f(x) = a \\cdot b^x$, where $a$ and $b$ are positive constants. The graph of $y = f(x)$ in the $xy$-plane passes through the points $(1, 18)$ and $(3, 162)$. What is the value of $f(4)$?"
+    },
+    {
+      "id": "sat-m-adv-expo-0004",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "C",
+        "C"
+      ],
+      "key": "C",
+      "flags": [],
+      "stem": "A marine biologist models the population of sea otters in a coastal reserve using the function $P(t) = 64 \\cdot 4^{t/6}$, where $t$ is the number of years after 2010. According to the model, in how many years after 2010 will the sea otter population reach $1{,}024$?"
+    },
+    {
+      "id": "sat-m-adv-expo-0006",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "C",
+        "C"
+      ],
+      "key": "C",
+      "flags": [],
+      "stem": "The mass of a sample of an unstable radioisotope decays exponentially over time. At time $t = 2\\text{ hours}$, the mass of the sample is $180\\text{ milligrams}$, and at time $t = 5\\text{ hours}$, the mass of the sample is $22.5\\text{ milligrams}$. What was the initial mass, in milligrams, of the sample at $t = 0$?"
+    },
+    {
+      "id": "(rejected #8)",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "rejected",
+      "attempts": 1,
+      "solves": [],
+      "key": "B",
+      "flags": [
+        "pipeline error: solve (deepseek-ai/deepseek-v4.1-flash-1017): output hit max_tokens (12000)"
+      ],
+      "stem": "The mass of a bacterial culture $P(t)$, in milligrams, $t$ hours after an experiment begins is modeled by the function $P(t) = 120 \\cdot 2^{t/k}$, where $k$ is a positive constant. If the mass of the culture increases by $300\\%$ every $14$ hours, what is the value of $k$?"
+    }
+  ],
+  "items": [
+    {
+      "format": "mcq",
+      "difficulty": 1,
+      "timeSec": 25,
+      "passage": null,
+      "stem": "An architect purchases a 3D scanner for his studio. The estimated value $V(t)$, in dollars, of the scanner $t$ years after purchase is modeled by the function $V(t) = 3{,}200(0.78)^t$. Which of the following is the best interpretation of $3{,}200$ in this context?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The estimated value, in dollars, of the scanner at the time of purchase"
+        },
+        {
+          "id": "B",
+          "text": "The estimated value, in dollars, of the scanner 1 year after purchase"
+        },
+        {
+          "id": "C",
+          "text": "The estimated decrease, in dollars, in the scanner's value each year"
+        },
+        {
+          "id": "D",
+          "text": "The minimum estimated value, in dollars, of the scanner over its lifetime"
+        }
+      ],
+      "workings": "For an exponential model V(t) = a * b^t, the constant 'a' represents the initial value when t = 0.\nHere, V(0) = 3,200 * (0.78)^0 = 3,200 * 1 = 3,200.\nSince t is the number of years after purchase, t = 0 corresponds to the time of purchase.\nThus, 3,200 is the estimated value, in dollars, of the scanner at the time of purchase (choice A).\nTesting choices:\nA: Correct.\nB: Incorrect, V(1) = 3,200(0.78) = 2,496.\nC: Incorrect, the decrease changes every year because it is an exponential decay model, not a constant dollar amount.\nD: Incorrect, 3,200 is the initial value and maximum value, not the minimum.",
+      "answer": "A",
+      "accept": null,
+      "shortcut": {
+        "technique": "plug-clean-number",
+        "trick": "In $V(t) = a \\cdot b^t$, plug in $t = 0$ to find that $V(0) = a$, which is the starting value.",
+        "steps": [
+          "Set $t = 0$: $V(0) = 3{,}200(0.78)^0 = 3{,}200$",
+          "Recognize $t = 0$ corresponds to the purchase date"
+        ],
+        "trap": "Thinking the constant in an exponential function is the amount subtracted each year.",
+        "trapChoice": "C"
+      },
+      "distractors": [
+        {
+          "choice": "B",
+          "why": "Confused the initial value at $t = 0$ with the value after one year at $t = 1$."
+        },
+        {
+          "choice": "C",
+          "why": "Treated the model as linear with a constant dollar decrease instead of an exponential percentage decay."
+        },
+        {
+          "choice": "D",
+          "why": "Mistook the maximum starting value of a decaying exponential function for a minimum value."
+        }
+      ],
+      "explanation": "In an exponential function of the form $f(t) = a \n\ncdot b^t$, the coefficient $a$ represents the initial value of the quantity when $t = 0$.\n\nSetting $t = 0$ in the given model:\n\n$$V(0) = 3{,}200(0.78)^0 = 3{,}200(1) = 3{,}200$$\n\nBecause $t$ represents the number of years after the scanner was purchased, $t = 0$ represents the time of purchase. Therefore, $3{,}200$ is the estimated value, in dollars, of the scanner at the time of purchase.",
+      "verify": {
+        "fn": "ans => ans === 'A'",
+        "values": {
+          "A": "\"A\"",
+          "B": "\"B\"",
+          "C": "\"C\"",
+          "D": "\"D\""
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "grid",
+      "difficulty": 1,
+      "timeSec": 30,
+      "passage": null,
+      "stem": "A biologist models the population of a bacterial colony using the function $P(t) = 150(2)^t$, where $t$ is the time, in hours, after the observation begins. According to the model, what is the population of the colony after $4$ hours?",
+      "choices": null,
+      "workings": "Function: P(t) = 150 * 2^t.\nWe need P(4).\nP(4) = 150 * 2^4 = 150 * 16.\n150 * 16 = 2,400.\nMatches standard grid format: clean integer 2400.",
+      "answer": "2400",
+      "accept": [
+        "2400"
+      ],
+      "shortcut": {
+        "technique": "input-vs-output",
+        "trick": "Substitute the given time directly into the exponent: $150 \\times 2^4 = 150 \\times 16 = 2{,}400$.",
+        "steps": [
+          "Substitute $t = 4$ into $P(t) = 150(2)^t$",
+          "Evaluate the power: $2^4 = 16$",
+          "Multiply: $150 \\times 16 = 2{,}400$"
+        ],
+        "trap": "Multiplying the base by the exponent first ($2 \\times 4 = 8$) instead of raising the base to the 4th power ($2^4 = 16$).",
+        "trapChoice": null
+      },
+      "distractors": null,
+      "explanation": "To find the population of the bacterial colony after $4$ hours, substitute $t = 4$ into the given function $P(t) = 150(2)^t$:\n\n$$P(4) = 150(2)^4$$\n\nEvaluate the exponent first:\n\n$$2^4 = 16$$\n\nNow multiply by the initial population:\n\n$$P(4) = 150 \\times 16 = 2{,}400$$\n\nAccording to the model, the population of the colony after $4$ hours is $2{,}400$.",
+      "verify": {
+        "fn": "val => val === 150 * Math.pow(2, 4)",
+        "values": null
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 2,
+      "timeSec": 35,
+      "passage": null,
+      "stem": "The estimated resale value of a commercial delivery van, in dollars, is modeled by the function $R(t) = 28{,}000(0.84)^t$, where $t$ is the number of years after it was purchased new. By what percentage does the estimated resale value of the van decrease each year?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "16%"
+        },
+        {
+          "id": "B",
+          "text": "28%"
+        },
+        {
+          "id": "C",
+          "text": "84%"
+        },
+        {
+          "id": "D",
+          "text": "0.16%"
+        }
+      ],
+      "workings": "Model is R(t) = 28,000 * (0.84)^t.\nIn an exponential decay model R(t) = a(1 - r)^t, the decay factor b = 1 - r.\nHere, b = 0.84.\nSo 1 - r = 0.84 ==> r = 1 - 0.84 = 0.16.\nAs a percentage, r = 0.16 * 100% = 16%.\nTesting choices:\nA: 16% (Correct)\nB: 28% (Using the leading digits of 28,000)\nC: 84% (Confusing decay factor with percent decrease)\nD: 0.16% (Forgetting to convert the decimal 0.16 to a percentage)",
+      "answer": "A",
+      "accept": null,
+      "shortcut": {
+        "technique": "base-to-percent",
+        "trick": "For decay, subtract the base from 1 and multiply by $100\\%$: $(1 - 0.84) \\times 100\\% = 16\\%$.",
+        "steps": [
+          "Identify the decay factor: $b = 0.84$",
+          "Find the rate of decrease: $1 - 0.84 = 0.16$",
+          "Convert to a percent: $0.16 = 16\\%$"
+        ],
+        "trap": "Interpreting the base $0.84$ directly as an $84\\%$ decrease rather than the $84\\%$ remaining value.",
+        "trapChoice": "C"
+      },
+      "distractors": [
+        {
+          "choice": "B",
+          "why": "Mistook the first two digits of the initial value $28{,}000$ for the percentage rate."
+        },
+        {
+          "choice": "C",
+          "why": "Confused the decay factor of $0.84$ (the percentage retained) with the percentage decrease."
+        },
+        {
+          "choice": "D",
+          "why": "Found the decimal rate $0.16$ correctly but forgot to multiply by $100$ to express it as a percentage."
+        }
+      ],
+      "explanation": "An exponential decay model can be written in the form:\n\n$$R(t) = a(1 - r)^t$$\n\nwhere $a$ is the initial value and $r$ is the annual rate of decrease expressed as a decimal.\n\nComparing this form to the given equation $R(t) = 28{,}000(0.84)^t$:\n\n$$1 - r = 0.84$$\n\nSolve for $r$:\n\n$$r = 1 - 0.84 = 0.16$$\n\nTo convert the decimal rate into a percentage, multiply by $100\\%$:\n\n$$0.16 \\times 100\\% = 16\\%$$\n\nThus, the estimated resale value decreases by $16\\%$ each year.",
+      "verify": {
+        "fn": "ans => approx(ans, (1 - 0.84) * 100)",
+        "values": {
+          "A": "16",
+          "B": "28",
+          "C": "84",
+          "D": "0.16"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 50,
+      "passage": null,
+      "stem": "A technology company's annual revenue $R(t)$, in thousands of dollars, $t$ years after its founding is modeled by the function $R(t) = 250(1.24)^t$. The company wishes to express this model in terms of the time $m$, in months, since its founding, where $m = 12t$. Which of the following functions $M(m)$ best models the annual revenue, in thousands of dollars, $m$ months after its founding?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$M(m) = 250(1.24)^{\\frac{m}{12}}$"
+        },
+        {
+          "id": "B",
+          "text": "$M(m) = 250(1.24)^{12m}$"
+        },
+        {
+          "id": "C",
+          "text": "$M(m) = 250\\left(\\frac{1.24}{12}\\right)^m$"
+        },
+        {
+          "id": "D",
+          "text": "$M(m) = 250(1.02)^m$"
+        }
+      ],
+      "workings": "Given R(t) = 250(1.24)^t with m = 12t.\nSolving for t gives t = m / 12.\nSubstituting t = m / 12 into R(t) gives M(m) = 250(1.24)^(m/12).\n\nLet's evaluate each model at m = 12 (corresponding to t = 1 year, where revenue is 250 * 1.24 = 310):\n- Choice A: M(12) = 250 * (1.24)^(12/12) = 310 (Exact match).\n- Choice B: M(12) = 250 * (1.24)^(144) ≈ 3.73e15 (Incorrect).\n- Choice C: M(12) = 250 * (1.24/12)^12 ≈ 3.72e-10 (Incorrect).\n- Choice D: M(12) = 250 * (1.02)^12 ≈ 317.06 (Incorrect).",
+      "answer": "A",
+      "accept": null,
+      "shortcut": {
+        "technique": "exponent-rescale",
+        "trick": "Since $m = 12t$, solve for $t = \\frac{m}{12}$ and replace $t$ directly in the exponent.",
+        "steps": [
+          "Rearrange the time relation for the original variable: $t = \\frac{m}{12}$",
+          "Substitute $\\frac{m}{12}$ into the exponent: $M(m) = 250(1.24)^{\\frac{m}{12}}$"
+        ],
+        "trap": "Multiplying the exponent by 12 instead of dividing ($12m$ instead of $m/12$).",
+        "trapChoice": "B"
+      },
+      "distractors": [
+        {
+          "choice": "B",
+          "why": "Multiplied the exponent by $12$ instead of dividing, confusing $m = 12t$ with substituting $12m$ for $t$."
+        },
+        {
+          "choice": "C",
+          "why": "Divided the growth base by $12$ rather than scaling the time variable in the exponent."
+        },
+        {
+          "choice": "D",
+          "why": "Divided the $24\\%$ annual rate by $12$ to get $2\\%$, creating a simple-interest approximation that does not preserve true equivalence."
+        }
+      ],
+      "explanation": "We are given that $m$ represents the time in months and $t$ represents the time in years, with the relationship:\n\n$$m = 12t$$\n\nTo rewrite the model in terms of months, solve for $t$:\n\n$$t = \\frac{m}{12}$$\n\nSubstitute $\\frac{m}{12}$ for $t$ into the original function $R(t) = 250(1.24)^t$:\n\n$$M(m) = 250(1.24)^{\\frac{m}{12}}$$\n\nTo verify, test $t = 1$ year (which corresponds to $m = 12$ months):\n\n$$R(1) = 250(1.24)^1 = 310$$\n\n$$M(12) = 250(1.24)^{\\frac{12}{12}} = 250(1.24)^1 = 310$$\n\nBoth functions produce identical outputs.",
+      "verify": {
+        "fn": "val => approx(val, 250 * 1.24)",
+        "values": {
+          "A": "310",
+          "B": "3.7297e+15",
+          "C": "3.7196e-10",
+          "D": "317.0604"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "grid",
+      "difficulty": 3,
+      "timeSec": 60,
+      "passage": null,
+      "stem": "An exponential function $f$ is defined by $f(x) = a \\cdot b^x$, where $a$ and $b$ are positive constants. The graph of $y = f(x)$ in the $xy$-plane passes through the points $(1, 18)$ and $(3, 162)$. What is the value of $f(4)$?",
+      "choices": null,
+      "workings": "Given f(x) = a * b^x.\nPoint (1, 18): f(1) = a * b^1 = 18.\nPoint (3, 162): f(3) = a * b^3 = 162.\nDivide f(3) by f(1):\n(a * b^3) / (a * b) = 162 / 18\nb^2 = 9.\nSince b > 0, b = 3.\nNow find a:\na * 3 = 18 ==> a = 6.\nSo f(x) = 6 * 3^x.\nWe need f(4):\nf(4) = 6 * 3^4 = 6 * 81 = 486.\nAlternatively: since b = 3, each increase of 1 in x multiplies the output by 3.\nf(4) = f(3) * 3 = 162 * 3 = 486.\nCheck: 486 is a clean integer.",
+      "answer": "486",
+      "accept": [
+        "486"
+      ],
+      "shortcut": {
+        "technique": "target-the-ask",
+        "trick": "Find $b^2 = \\frac{162}{18} = 9 \\implies b = 3$, then multiply $f(3)$ by $b$ to get $f(4) = 162 \\times 3 = 486$.",
+        "steps": [
+          "Divide the outputs to find $b^2$: $\\frac{f(3)}{f(1)} = b^2 = \\frac{162}{18} = 9$",
+          "Take the square root to find $b$: $b = 3$",
+          "Step forward by $1$ unit from $x = 3$: $f(4) = 162 \\times 3 = 486$"
+        ],
+        "trap": "Assuming the function is linear and adding the slope per step instead of multiplying by the common ratio.",
+        "trapChoice": null
+      },
+      "distractors": null,
+      "explanation": "Since $f(x) = a \\cdot b^x$, use the two given points to set up a system of equations:\n\n$$f(1) = a \\cdot b^1 = 18$$\n$$f(3) = a \\cdot b^3 = 162$$\n\nDivide the second equation by the first equation to eliminate $a$:\n\n$$\\frac{a \\cdot b^3}{a \\cdot b} = \\frac{162}{18}$$\n\n$$b^2 = 9$$\n\nBecause $b$ is a positive constant, $b = 3$.\n\nSubstitute $b = 3$ back into the first equation to find $a$:\n\n$$a(3) = 18 \\implies a = 6$$\n\nSo the exponential function is $f(x) = 6 \\cdot 3^x$.\n\nNow, evaluate $f(4)$:\n\n$$f(4) = 6 \\cdot 3^4 = 6 \\cdot 81 = 486$$\n\nAlternatively, since each increase of $1$ in $x$ multiplies the function's output by $b = 3$:\n\n$$f(4) = f(3) \\times 3 = 162 \\times 3 = 486$$",
+      "verify": {
+        "fn": "ans => { const b2 = 162 / 18; const b = Math.sqrt(b2); const a = 18 / b; return approx(ans, a * Math.pow(b, 4)); }",
+        "values": null
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 60,
+      "passage": null,
+      "stem": "A marine biologist models the population of sea otters in a coastal reserve using the function $P(t) = 64 \\cdot 4^{t/6}$, where $t$ is the number of years after 2010. According to the model, in how many years after 2010 will the sea otter population reach $1{,}024$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "12"
+        },
+        {
+          "id": "D",
+          "text": "16"
+        }
+      ],
+      "workings": "Set P(t) equal to 1,024:\n64 * 4^(t/6) = 1,024\nDivide both sides by 64:\n4^(t/6) = 16\nExpress 16 as a power of 4:\n4^(t/6) = 4^2\nEquate exponents:\nt/6 = 2\nt = 12\n\nTesting each choice:\nA) t = 2: P(2) = 64 * 4^(1/3) ≈ 101.6 != 1,024\nB) t = 4: P(4) = 64 * 4^(2/3) ≈ 161.3 != 1,024\nC) t = 12: P(12) = 64 * 4^(2) = 1,024. Correct.\nD) t = 16: P(16) = 64 * 4^(8/3) ≈ 2,580.3 != 1,024.",
+      "answer": "C",
+      "accept": null,
+      "shortcut": {
+        "technique": "input-vs-output",
+        "trick": "Divide 1,024 by 64 to isolate the base 4 term: $4^{t/6} = 16 = 4^2$, which immediately gives $t/6 = 2$ and $t = 12$.",
+        "steps": [
+          "Divide by the initial value: $4^{t/6} = \\frac{1{,}024}{64} = 16$.",
+          "Match powers with base 4: $4^{t/6} = 4^2 \\implies \\frac{t}{6} = 2$.",
+          "Multiply by 6 to solve for $t$: $t = 12$."
+        ],
+        "trap": "Stopping at the exponent value 2 and selecting 2 without multiplying by the denominator 6.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Solved $4^{t/6} = 4^2$ and stopped at $2$, forgetting to multiply by the denominator $6$."
+        },
+        {
+          "choice": "B",
+          "why": "Mistakenly divided the ratio $16$ by $4$ to get $4$, rather than finding the exponent."
+        },
+        {
+          "choice": "D",
+          "why": "Took the ratio $\\frac{1{,}024}{64} = 16$ directly as the value of $t$, ignoring the exponential base."
+        }
+      ],
+      "explanation": "To find the number of years after 2010 when the population reaches $1{,}024$, set $P(t) = 1{,}024$ and solve for $t$:\n\n$$64 \\cdot 4^{t/6} = 1{,}024$$\n\nDivide both sides by $64$ to isolate the exponential expression:\n\n$$4^{t/6} = \\frac{1{,}024}{64}$$\n\n$$4^{t/6} = 16$$\n\nWrite both sides with the common base $4$:\n\n$$4^{t/6} = 4^2$$\n\nSince the bases are identical, equate the exponents:\n\n$$\\frac{t}{6} = 2$$\n\nMultiply both sides by $6$:\n\n$$t = 12$$\n\nTherefore, the sea otter population will reach $1{,}024$ in $12$ years.",
+      "verify": {
+        "fn": "v => approx(64 * Math.pow(4, v / 6), 1024)",
+        "values": {
+          "A": "2",
+          "B": "4",
+          "C": "12",
+          "D": "16"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 75,
+      "passage": null,
+      "stem": "The mass of a sample of an unstable radioisotope decays exponentially over time. At time $t = 2\\text{ hours}$, the mass of the sample is $180\\text{ milligrams}$, and at time $t = 5\\text{ hours}$, the mass of the sample is $22.5\\text{ milligrams}$. What was the initial mass, in milligrams, of the sample at $t = 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "360"
+        },
+        {
+          "id": "B",
+          "text": "540"
+        },
+        {
+          "id": "C",
+          "text": "720"
+        },
+        {
+          "id": "D",
+          "text": "1,440"
+        }
+      ],
+      "workings": "Let the exponential model be M(t) = a * b^t, where a = M(0).\nGiven:\nM(2) = a * b^2 = 180\nM(5) = a * b^5 = 22.5\n\nDivide M(5) by M(2):\nb^(5 - 2) = b^3 = 22.5 / 180 = 1 / 8 = 0.125\nb = (1/8)^(1/3) = 1/2 = 0.5\n\nNow find the initial mass a:\na * b^2 = 180\na * (0.5)^2 = 180\na * 0.25 = 180\na = 180 / 0.25 = 720\n\nTesting each choice:\nA) 360: only stepped back 1 hour (180 / 0.5 = 360)\nB) 540: multiplied 180 by 3\nC) 720: correct\nD) 1,440: stepped back 3 hours (180 / 0.125 = 1,440)",
+      "answer": "C",
+      "accept": null,
+      "shortcut": {
+        "technique": "target-the-ask",
+        "trick": "Find the 3-hour decay ratio $b^3 = \\frac{22.5}{180} = \\frac{1}{8}$ so $b = \\frac{1}{2}$, then step back 2 hours: $M(0) = \\frac{180}{(1/2)^2} = 720$.",
+        "steps": [
+          "Divide values across the 3-hour gap: $b^3 = \\frac{22.5}{180} = \\frac{1}{8}$.",
+          "Take the cube root to find the 1-hour multiplier: $b = \\frac{1}{2}$.",
+          "Divide $M(2)$ by $b^2$ to reach $t = 0$: $M(0) = \\frac{180}{0.25} = 720$."
+        ],
+        "trap": "Dividing 180 by 0.5 to get 360, which only steps back 1 hour to t = 1 instead of 2 hours to t = 0.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Stepped back only 1 hour instead of 2 hours from $t = 2$, computing $\\frac{180}{0.5} = 360$."
+        },
+        {
+          "choice": "B",
+          "why": "Treated the 3-hour time difference as a factor of 3 and multiplied $180 \\times 3 = 540$."
+        },
+        {
+          "choice": "D",
+          "why": "Divided 180 by the 3-hour factor $\\frac{1}{8}$, stepping back 3 hours before $t = 2$ to $t = -1$."
+        }
+      ],
+      "explanation": "An exponential decay model has the form $M(t) = a \\cdot b^t$, where $a$ is the initial mass at $t = 0$ and $b$ is the factor by which the mass changes each hour.\n\nUsing the given data points $(2, 180)$ and $(5, 22.5)$:\n\n$$M(2) = a \\cdot b^2 = 180$$\n\n$$M(5) = a \\cdot b^5 = 22.5$$\n\nDivide the equation for $M(5)$ by the equation for $M(2)$:\n\n$$\\frac{a \\cdot b^5}{a \\cdot b^2} = \\frac{22.5}{180}$$\n\n$$b^3 = 0.125 = \\frac{1}{8}$$\n\nTaking the cube root of both sides gives the hourly factor:\n\n$$b = \\sqrt[3]{\\frac{1}{8}} = \\frac{1}{2}$$\n\nTo find the initial mass $a$, substitute $b = \\frac{1}{2}$ back into the equation for $M(2)$:\n\n$$a \\left(\\frac{1}{2}\\right)^2 = 180$$\n\n$$\\frac{a}{4} = 180$$\n\n$$a = 180 \\times 4 = 720$$\n\nThe initial mass of the sample at $t = 0$ was $720\\text{ milligrams}$.",
+      "verify": {
+        "fn": "v => approx(v * Math.pow(22.5 / 180, 2 / 3), 180)",
+        "values": {
+          "A": "360",
+          "B": "540",
+          "C": "720",
+          "D": "1440"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 75,
+      "passage": null,
+      "stem": "The mass of a bacterial culture $P(t)$, in milligrams, $t$ hours after an experiment begins is modeled by the function $P(t) = 120 \\cdot 2^{t/k}$, where $k$ is a positive constant. If the mass of the culture increases by $300\\%$ every $14$ hours, what is the value of $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3.5"
+        },
+        {
+          "id": "B",
+          "text": "7"
+        },
+        {
+          "id": "C",
+          "text": "14"
+        },
+        {
+          "id": "D",
+          "text": "28"
+        }
+      ],
+      "workings": "An increase of 300% means the new mass is:\nP_new = P + 3.00 * P = 4 * P\nSo the growth factor is 4.\nIn the model, the factor after 14 hours is 2^(14/k).\nSet 2^(14/k) = 4:\n2^(14/k) = 2^2\n14 / k = 2\nk = 14 / 2 = 7.\n\nTesting each choice:\nA) k = 3.5: 2^(14 / 3.5) = 2^4 = 16 (1500% increase, not 300%)\nB) k = 7: 2^(14 / 7) = 2^2 = 4 (300% increase). Correct.\nC) k = 14: 2^(14 / 14) = 2^1 = 2 (100% increase)\nD) k = 28: 2^(14 / 28) = 2^0.5 ≈ 1.414 (41.4% increase)",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "exponent-rescale",
+        "trick": "An increase of $300\\%$ means quadrupling ($4\\times$). Set $2^{14/k} = 4 = 2^2$, which immediately gives $\\frac{14}{k} = 2 \\implies k = 7$.",
+        "steps": [
+          "Convert percent increase to growth factor: $1 + 3.00 = 4$.",
+          "Set the growth factor at $t = 14$ equal to $4$: $2^{14/k} = 4 = 2^2$.",
+          "Equate exponents and solve: $\\frac{14}{k} = 2 \\implies k = 7$."
+        ],
+        "trap": "Setting the exponent equal to the factor 4 directly (14/k = 4), which yields 3.5 instead of accounting for base 2.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Equated the exponent $\\frac{14}{k}$ directly to the factor $4$, resulting in $k = \\frac{14}{4} = 3.5$."
+        },
+        {
+          "choice": "C",
+          "why": "Assumed $k$ equals the elapsed time $14$, confusing doubling (base 2) with quadrupling (base 4)."
+        },
+        {
+          "choice": "D",
+          "why": "Multiplied the elapsed time $14$ by $2$ instead of dividing by $2$, yielding $k = 28$."
+        }
+      ],
+      "explanation": "An increase of $300\\%$ means the final mass is the original mass plus $300\\%$ of the original mass:\n\n$$1 + 3.00 = 4$$\n\nSo the culture quadruples (is multiplied by $4$) every $14$ hours.\n\nAccording to the function, the factor by which the initial mass $120$ is multiplied after $14$ hours is $2^{14/k}$. Setting this multiplier equal to $4$:\n\n$$2^{14/k} = 4$$\n\nExpress $4$ as a power of $2$:\n\n$$2^{14/k} = 2^2$$\n\nEquating the exponents:\n\n$$\\frac{14}{k} = 2$$\n\nMultiply both sides by $k$ and divide by $2$:\n\n$$k = \\frac{14}{2} = 7$$\n\nTherefore, the value of $k$ is $7$.",
+      "verify": {
+        "fn": "k => approx(Math.pow(2, 14 / k), 4)",
+        "values": {
+          "A": "3.5",
+          "B": "7",
+          "C": "14",
+          "D": "28"
+        }
+      },
+      "newTechnique": null
+    }
+  ]
+}

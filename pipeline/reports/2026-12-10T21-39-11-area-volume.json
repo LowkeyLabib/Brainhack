@@ -1,0 +1,650 @@
+{
+  "blueprint": {
+    "exam": "sat",
+    "section": "math",
+    "domain": "geometry-trig",
+    "skill": "area-volume",
+    "idPrefix": "sat-m-geo-areavo",
+    "description": "Digital SAT questions on area, surface area, and volume evaluate a student's ability to calculate geometric measures of 2D shapes and 3D solids (prisms, cylinders, cones, pyramids, and spheres) using standard formulas. Problems frequently involve scaling dimensions (ratios of lengths, areas, and volumes), solving for an unknown dimension given volume or surface area, and multi-step real-world applications involving density or unit capacity. All questions are text-based or described verbally without graphical figures.",
+    "subskills": [
+      "Calculate area and perimeter of 2D shapes and composite figures (rectangles, triangles, parallelograms, trapezoids)",
+      "Calculate volume and surface area of 3D solids (right rectangular prisms, cylinders, spheres, cones, pyramids)",
+      "Apply geometric similarity scaling: length ratio $k$, area ratio $k^2$, and volume ratio $k^3$",
+      "Solve for a missing dimension (radius, height, or base length) given total volume or surface area",
+      "Multi-step word problems involving density (mass = density × volume) or liquid volume capacity"
+    ],
+    "techniques": [
+      "similar-solid-scaling",
+      "density-mass-volume",
+      "target-the-ask",
+      "plug-clean-number",
+      "square-cube-units"
+    ],
+    "traps": [
+      "Scaling volume linearly: scaling all dimensions by $k$ scales volume by $k^3$, not $k$",
+      "Mixing diameter and radius: forgetting to halve the diameter before plugging into $\\pi r^2 h$ or $\\frac{4}{3}\\pi r^3$",
+      "Omitting the one-third factor in cones ($V = \\frac{1}{3}\\pi r^2 h$) or pyramids ($V = \\frac{1}{3}Bh$)",
+      "Confusing total surface area with lateral area or volume",
+      "Mismatched measurement units (e.g., combining dimensions in inches with volume in cubic feet without converting)"
+    ],
+    "formats": {
+      "mcq": 14,
+      "grid": 6
+    },
+    "difficulty": {
+      "1": 3,
+      "2": 4,
+      "3": 6,
+      "4": 5,
+      "5": 2
+    },
+    "notes": [
+      "No graphic figures or diagrams; describe all shapes and dimensions precisely in words (e.g., 'A right circular cylinder has a base radius of 5 centimeters and a height of 12 centimeters...').",
+      "Do not overlap with Circles (equations of circles, central angles, arc lengths, sector areas) or Right triangles and trig (Pythagorean theorem, sine/cosine/tangent).",
+      "Grid-in values should be exact numbers (integers, simplified fractions, or clean terminating decimals); when $\\pi$ is involved, state whether the answer is asked in terms of $\\pi$ (e.g., 'If the volume is $k\\pi$, what is $k$?') or rounded.",
+      "Formulas for volume and surface area match the SAT reference sheet ($V = \\ell w h$, $V = \\pi r^2 h$, $V = \\frac{4}{3}\\pi r^3$, $V = \\frac{1}{3}\\pi r^2 h$, $V = \\frac{1}{3}\\ell w h$)."
+    ]
+  },
+  "usage": {
+    "generate": {
+      "calls": 2,
+      "input": 12633,
+      "output": 8321,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.081357,
+      "bdt": 10.169625
+    },
+    "revise": {
+      "calls": 1,
+      "input": 6548,
+      "output": 1319,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.0197145,
+      "bdt": 2.4643125
+    },
+    "solve": {
+      "calls": 16,
+      "input": 4393,
+      "output": 2806,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.003557849999999999,
+      "bdt": 0.426255
+    },
+    "critic": {
+      "calls": 8,
+      "input": 14537,
+      "output": 2619,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.041448,
+      "bdt": 5.181
+    }
+  },
+  "outcomes": [
+    {
+      "id": "sat-m-geo-areavo-0001",
+      "format": "mcq",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "D",
+        "D"
+      ],
+      "key": "D",
+      "flags": [],
+      "stem": "A right rectangular prism has a length of $8\\text{ cm}$, a width of $5\\text{ cm}$, and a height of $6\\text{ cm}$. What is the volume, in cubic centimeters, of the prism?"
+    },
+    {
+      "id": "sat-m-geo-areavo-0002",
+      "format": "grid",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "144",
+        "144"
+      ],
+      "key": "144",
+      "flags": [],
+      "stem": "A right circular cylinder has a base radius of $4\\text{ inches}$ and a height of $9\\text{ inches}$. The volume of the cylinder is $k\\pi\\text{ cubic inches}$, where $k$ is a constant. What is the value of $k$?"
+    },
+    {
+      "id": "sat-m-geo-areavo-0008",
+      "format": "mcq",
+      "difficulty": 2,
+      "outcome": "ai-verified",
+      "attempts": 2,
+      "solves": [
+        "B",
+        "B"
+      ],
+      "key": "B",
+      "flags": [],
+      "stem": "A right circular cone has a base diameter of $12\\text{ centimeters}$ and a height of $10\\text{ centimeters}$. What is the volume, in cubic centimeters, of the cone?"
+    },
+    {
+      "id": "sat-m-geo-areavo-0003",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "B",
+        "B"
+      ],
+      "key": "B",
+      "flags": [],
+      "stem": "Two similar rectangular prisms, Prism X and Prism Y, have volumes of $54\\text{ cubic centimeters}$ and $128\\text{ cubic centimeters}$, respectively. If the surface area of Prism X is $90\\text{ square centimeters}$, what is the surface area, in square centimeters, of Prism Y?"
+    },
+    {
+      "id": "sat-m-geo-areavo-0004",
+      "format": "grid",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "3213",
+        "3213"
+      ],
+      "key": "3213",
+      "flags": [],
+      "stem": "A solid metal sculpture is in the shape of a right pyramid with a square base. The length of each side of the square base is $9\\text{ centimeters}$, and the height of the pyramid is $14\\text{ centimeters}$. The metal has a uniform density of $8.5\\text{ grams per cubic centimeter}$. What is the total mass, in grams, of the sculpture?"
+    },
+    {
+      "id": "sat-m-geo-areavo-0005",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "B",
+        "B"
+      ],
+      "key": "B",
+      "flags": [],
+      "stem": "A closed right circular cylinder has a height of $10\\text{ centimeters}$ and a total surface area of $192\\pi\\text{ square centimeters}$. What is the radius, in centimeters, of the base of the cylinder?"
+    },
+    {
+      "id": "sat-m-geo-areavo-0007",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "C",
+        "C"
+      ],
+      "key": "C",
+      "flags": [],
+      "stem": "A container in the shape of a hemisphere with an inside radius of $6\\text{ inches}$ is completely filled with water. All the water is poured into an empty container in the shape of a right circular cone with an inside base radius of $6\\text{ inches}$ and a height of $h\\text{ inches}$. If the water fills the cone completely to capacity without overflowing, what is the value of $h$?"
+    },
+    {
+      "id": "sat-m-geo-areavo-0006",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "C",
+        "C"
+      ],
+      "key": "C",
+      "flags": [],
+      "stem": "Two similar solid right pyramids, Pyramid A and Pyramid B, are made of the same uniform stone. The total surface area of Pyramid B is $2.25$ times the total surface area of Pyramid A. If the mass of Pyramid A is $32\\text{ kilograms}$, what is the mass, in kilograms, of Pyramid B?"
+    }
+  ],
+  "items": [
+    {
+      "format": "mcq",
+      "difficulty": 1,
+      "timeSec": 35,
+      "passage": null,
+      "stem": "A right rectangular prism has a length of $8\\text{ cm}$, a width of $5\\text{ cm}$, and a height of $6\\text{ cm}$. What is the volume, in cubic centimeters, of the prism?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "38"
+        },
+        {
+          "id": "B",
+          "text": "118"
+        },
+        {
+          "id": "C",
+          "text": "236"
+        },
+        {
+          "id": "D",
+          "text": "240"
+        }
+      ],
+      "workings": "Volume of a right rectangular prism is V = l * w * h = 8 * 5 * 6 = 240 cm^3.\nCheck distractors:\nA: 2 * (8 + 5 + 6) = 38 (semi-perimeter/perimeter sum style error)\nB: 8*5 + 5*6 + 8*6 = 40 + 30 + 48 = 118 (half of surface area)\nC: 2 * 118 = 236 (total surface area instead of volume)\nD: 240 (correct)\nExactly one correct: D.",
+      "answer": "D",
+      "accept": null,
+      "shortcut": {
+        "technique": "target-the-ask",
+        "trick": "Multiply length, width, and height directly to find volume: $8 \\times 5 \\times 6 = 240$.",
+        "steps": [
+          "Identify the formula for volume: $V = \\ell w h$",
+          "Compute $8 \\times 5 \\times 6 = 240$"
+        ],
+        "trap": "Calculating the total surface area $2(\\ell w + \\ell h + w h) = 236$ instead of volume.",
+        "trapChoice": "C"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Calculated twice the sum of the three dimensions $2(8 + 5 + 6) = 38$ instead of multiplying them."
+        },
+        {
+          "choice": "B",
+          "why": "Calculated the sum of the areas of three unique faces ($40 + 30 + 48 = 118$), which is only half the surface area."
+        },
+        {
+          "choice": "C",
+          "why": "Calculated the total surface area $2(8 \\cdot 5 + 5 \\cdot 6 + 8 \\cdot 6) = 236$ instead of the volume."
+        }
+      ],
+      "explanation": "To find the volume of a right rectangular prism, multiply its length, width, and height:\n\n$$V = \\ell w h$$\n\nSubstitute the given values:\n\n$$V = (8)(5)(6) = 240$$\n\nThe volume of the prism is $240\\text{ cm}^3$.",
+      "verify": {
+        "fn": "v => approx(8 * 5 * 6, v)",
+        "values": {
+          "A": "38",
+          "B": "118",
+          "C": "236",
+          "D": "240"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "grid",
+      "difficulty": 1,
+      "timeSec": 40,
+      "passage": null,
+      "stem": "A right circular cylinder has a base radius of $4\\text{ inches}$ and a height of $9\\text{ inches}$. The volume of the cylinder is $k\\pi\\text{ cubic inches}$, where $k$ is a constant. What is the value of $k$?",
+      "choices": null,
+      "workings": "Formula: V = pi * r^2 * h. Given r = 4, h = 9.\nV = pi * (4^2) * 9 = pi * 16 * 9 = 144 * pi.\nSince V = k * pi, k = 144.",
+      "answer": "144",
+      "accept": [
+        "144"
+      ],
+      "shortcut": {
+        "technique": "target-the-ask",
+        "trick": "Drop $\\pi$ and compute $r^2 h = 4^2 \\times 9 = 144$.",
+        "steps": [
+          "Square the radius: $4^2 = 16$",
+          "Multiply by the height: $16 \\times 9 = 144$"
+        ],
+        "trap": "Multiplying radius by height without squaring ($4 \\times 9 = 36$) or using diameter instead of radius.",
+        "trapChoice": null
+      },
+      "distractors": null,
+      "explanation": "The volume of a right circular cylinder is given by the formula:\n\n$$V = \\pi r^2 h$$\n\nSubstitute $r = 4$ and $h = 9$ into the formula:\n\n$$V = \\pi (4)^2 (9) = \\pi (16)(9) = 144\\pi$$\n\nThe problem states that the volume is $k\\pi$. Therefore, $k = 144$.",
+      "verify": {
+        "fn": "k => approx(Math.PI * 4 * 4 * 9, k * Math.PI)",
+        "values": null
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 2,
+      "timeSec": 45,
+      "passage": null,
+      "stem": "A right circular cone has a base diameter of $12\\text{ centimeters}$ and a height of $10\\text{ centimeters}$. What is the volume, in cubic centimeters, of the cone?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$40\\pi$"
+        },
+        {
+          "id": "B",
+          "text": "$120\\pi$"
+        },
+        {
+          "id": "C",
+          "text": "$360\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$480\\pi$"
+        }
+      ],
+      "workings": "1. Find radius: r = diameter / 2 = 12 / 2 = 6 cm.\n2. Height: h = 10 cm.\n3. Formula for volume of a cone: V = (1/3) * pi * r^2 * h.\n4. Calculate: V = (1/3) * pi * (6^2) * 10 = (1/3) * pi * 36 * 10 = 120 * pi cm^3.\n5. Check choices:\n- Choice A (40*pi): comes from (1/3) * pi * 12 * 10 (not squaring radius).\n- Choice B (120*pi): correct.\n- Choice C (360*pi): cylinder volume pi * 6^2 * 10 (omits 1/3).\n- Choice D (480*pi): uses diameter 12 instead of radius 6: (1/3) * pi * 12^2 * 10.\nExactly one choice is correct: B.",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "halve-diameter-first",
+        "trick": "Halve the diameter to get radius $r = 6$ before using the cone formula: $V = \\frac{1}{3}\\pi(6^2)(10) = 120\\pi$.",
+        "steps": [
+          "Find the radius: $r = \\frac{12}{2} = 6$.",
+          "Calculate volume: $V = \\frac{1}{3}\\pi(6^2)(10) = \\frac{1}{3}\\pi(36)(10) = 120\\pi$."
+        ],
+        "trap": "Plugging diameter $12$ into the formula gives $\\frac{1}{3}\\pi(12^2)(10) = 480\\pi$.",
+        "trapChoice": "D"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Forgot to square the radius and used the diameter: $\\frac{1}{3}\\pi(12)(10) = 40\\pi$."
+        },
+        {
+          "choice": "C",
+          "why": "Omitted the factor of $\\frac{1}{3}$, calculating the volume of a cylinder with the same base and height: $\\pi(6^2)(10) = 360\\pi$."
+        },
+        {
+          "choice": "D",
+          "why": "Used the diameter of $12\\text{ cm}$ instead of the radius of $6\\text{ cm}$ in the formula, giving $\\frac{1}{3}\\pi(12^2)(10) = 480\\pi$."
+        }
+      ],
+      "explanation": "First, determine the radius of the cone's circular base. The radius is half the diameter:\n\n$$r = \\frac{12}{2} = 6\\text{ cm}$$\n\nThe formula for the volume $V$ of a right circular cone with radius $r$ and height $h$ is:\n\n$$V = \\frac{1}{3}\\pi r^2 h$$\n\nSubstitute $r = 6$ and $h = 10$ into the formula:\n\n$$V = \\frac{1}{3}\\pi (6)^2 (10) = \\frac{1}{3}\\pi (36)(10) = 120\\pi$$\n\nTherefore, the volume of the cone is $120\\pi\\text{ cubic centimeters}$.",
+      "verify": {
+        "fn": "v => approx((1 / 3) * Math.PI * Math.pow(12 / 2, 2) * 10, v * Math.PI)",
+        "values": {
+          "A": "40",
+          "B": "120",
+          "C": "360",
+          "D": "480"
+        }
+      },
+      "newTechnique": {
+        "id": "halve-diameter-first",
+        "name": "Halve Diameter to Radius",
+        "oneLiner": "Geometry formulas use radius, not diameter: immediately divide diameter by 2 before squaring.",
+        "whenToUse": "When a problem gives diameter instead of radius for a circle, cylinder, cone, or sphere.",
+        "example": "A cone has diameter $12$ and height $10$. First find $r = 12 / 2 = 6$. Then $V = \\frac{1}{3}\\pi (6^2)(10) = 120\\pi$."
+      }
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 50,
+      "passage": null,
+      "stem": "Two similar rectangular prisms, Prism X and Prism Y, have volumes of $54\\text{ cubic centimeters}$ and $128\\text{ cubic centimeters}$, respectively. If the surface area of Prism X is $90\\text{ square centimeters}$, what is the surface area, in square centimeters, of Prism Y?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "120"
+        },
+        {
+          "id": "B",
+          "text": "160"
+        },
+        {
+          "id": "C",
+          "text": "213"
+        },
+        {
+          "id": "D",
+          "text": "512"
+        }
+      ],
+      "workings": "Ratio of volumes: V_Y / V_X = 128 / 54 = 64 / 27.\nSince solids are similar, V_Y / V_X = k^3 = 64 / 27.\nThus, linear scale factor k = (64 / 27)^(1/3) = 4 / 3.\nRatio of surface areas: SA_Y / SA_X = k^2 = (4 / 3)^2 = 16 / 9.\nSA_Y = SA_X * (16 / 9) = 90 * (16 / 9) = 10 * 16 = 160.\nCheck distractors:\nLinear scale: 90 * (4/3) = 120 (Choice A).\nDirect volume ratio: 90 * (128/54) = 90 * (64/27) ≈ 213.33 (Choice C).\nCube of ratio applied to area: 90 * (64/27)^2? Or scaling incorrectly.",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "similar-solid-scaling",
+        "trick": "Take the cube root of the volume ratio to get the length ratio, then square it for area.",
+        "steps": [
+          "Volume ratio: $\\frac{128}{54} = \\frac{64}{27} = k^3 \\implies k = \\frac{4}{3}$",
+          "Area ratio: $k^2 = \\left(\\frac{4}{3}\\right)^2 = \\frac{16}{9}$",
+          "Surface area of Prism Y: $90 \\times \\frac{16}{9} = 160$"
+        ],
+        "trap": "Applying the linear scale factor $k = \\frac{4}{3}$ directly to area: $90 \\times \\frac{4}{3} = 120$.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Multiplied the surface area by the linear scale factor $\\frac{4}{3}$ instead of squaring it to $\\frac{16}{9}$."
+        },
+        {
+          "choice": "C",
+          "why": "Scaled the surface area directly by the volume ratio $\\frac{128}{54} \\approx 2.37$, giving approximately $213$."
+        },
+        {
+          "choice": "D",
+          "why": "Multiplied the volume of Prism Y by 4 or made an arithmetic scaling error."
+        }
+      ],
+      "explanation": "For any two similar three-dimensional solids, if the linear scale factor is $k$, their surface areas scale by $k^2$ and their volumes scale by $k^3$.\n\nFirst, find the ratio of their volumes:\n\n$$\\frac{V_Y}{V_X} = \\frac{128}{54} = \\frac{64}{27}$$\n\nSince this ratio equals $k^3$:\n\n$$k^3 = \\frac{64}{27} \\implies k = \\sqrt[3]{\\frac{64}{27}} = \\frac{4}{3}$$\n\nNext, the ratio of their surface areas is $k^2$:\n\n$$\\frac{SA_Y}{SA_X} = k^2 = \\left(\\frac{4}{3}\\right)^2 = \\frac{16}{9}$$\n\nMultiply the surface area of Prism X by this ratio to find the surface area of Prism Y:\n\n$$SA_Y = 90 \\times \\frac{16}{9} = 160\\text{ cm}^2$$",
+      "verify": {
+        "fn": "sa => { const k = Math.cbrt(128 / 54); return approx(90 * k * k, sa); }",
+        "values": {
+          "A": "120",
+          "B": "160",
+          "C": "213",
+          "D": "512"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "grid",
+      "difficulty": 3,
+      "timeSec": 60,
+      "passage": null,
+      "stem": "A solid metal sculpture is in the shape of a right pyramid with a square base. The length of each side of the square base is $9\\text{ centimeters}$, and the height of the pyramid is $14\\text{ centimeters}$. The metal has a uniform density of $8.5\\text{ grams per cubic centimeter}$. What is the total mass, in grams, of the sculpture?",
+      "choices": null,
+      "workings": "Base side s = 9 cm.\nBase Area B = s^2 = 9^2 = 81 cm^2.\nHeight h = 14 cm.\nVolume of pyramid V = (1/3) * B * h = (1/3) * 81 * 14 = 27 * 14 = 378 cm^3.\nDensity = 8.5 g/cm^3.\nMass = Density * Volume = 8.5 * 378.\n378 * 8.5 = 378 * 8 + 378 * 0.5 = 3024 + 189 = 3213 g.",
+      "answer": "3213",
+      "accept": [
+        "3213"
+      ],
+      "shortcut": {
+        "technique": "density-mass-volume",
+        "trick": "Compute volume as $\\frac{1}{3}(81)(14) = 378$, then multiply by density $8.5$ to get $3213$.",
+        "steps": [
+          "Base area $B = 9^2 = 81$",
+          "Pyramid volume $V = \\frac{1}{3} \\times 81 \\times 14 = 378$",
+          "Mass $= 378 \\times 8.5 = 3213$"
+        ],
+        "trap": "Omitting the $\\frac{1}{3}$ factor in the pyramid volume, leading to $1134 \\times 8.5 = 9639$.",
+        "trapChoice": null
+      },
+      "distractors": null,
+      "explanation": "To find the mass of the sculpture, first calculate the volume of the pyramid using the formula:\n\n$$V = \\frac{1}{3}Bh$$\n\nwhere $B$ is the area of the base and $h$ is the height.\n\nSince the base is a square with side length $9\\text{ cm}$:\n\n$$B = 9^2 = 81\\text{ cm}^2$$\n\nNow calculate the volume with $h = 14\\text{ cm}$:\n\n$$V = \\frac{1}{3}(81)(14) = 27 \\times 14 = 378\\text{ cm}^3$$\n\nFinally, multiply the volume by the density to find the total mass:\n\n$$\\text{Mass} = \\text{Density} \\times \\text{Volume} = 8.5 \\times 378 = 3213\\text{ grams}$$",
+      "verify": {
+        "fn": "m => approx((1/3) * 9 * 9 * 14 * 8.5, m)",
+        "values": null
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 60,
+      "passage": null,
+      "stem": "A closed right circular cylinder has a height of $10\\text{ centimeters}$ and a total surface area of $192\\pi\\text{ square centimeters}$. What is the radius, in centimeters, of the base of the cylinder?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        },
+        {
+          "id": "D",
+          "text": "16"
+        }
+      ],
+      "workings": "Total surface area of a closed cylinder: SA = 2*pi*r^2 + 2*pi*r*h.\nGiven SA = 192*pi and h = 10:\n2*pi*r^2 + 2*pi*r*(10) = 192*pi\nDivide both sides by 2*pi:\nr^2 + 10r = 96\nr^2 + 10r - 96 = 0\n(r + 16)(r - 6) = 0\nSince radius must be positive, r = 6.\nTesting choices:\nA: r = 4 -> 2*pi*(16) + 2*pi*(4)*(10) = 32*pi + 80*pi = 112*pi != 192*pi\nB: r = 6 -> 2*pi*(36) + 2*pi*(6)*(10) = 72*pi + 120*pi = 192*pi (Correct)\nC: r = 8 -> 2*pi*(64) + 2*pi*(8)*(10) = 128*pi + 160*pi = 288*pi != 192*pi\nD: r = 16 -> 2*pi*(256) + 2*pi*(16)*(10) = 832*pi != 192*pi",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "backsolve",
+        "trick": "Test the answer choices in the factored surface area formula $SA = 2\\pi r(r + h)$ to skip solving a quadratic.",
+        "steps": [
+          "Simplify the formula with $h = 10$: $2\\pi r(r + 10) = 192\\pi \\implies r(r + 10) = 96$",
+          "Test choice B ($r = 6$): $6(6 + 10) = 6(16) = 96$, which matches immediately."
+        ],
+        "trap": "Forgetting the second base and calculating surface area as $\\pi r^2 + 2\\pi rh = 192\\pi$ yields $r^2 + 20r - 192 = 0$, giving choice C ($r = 8$).",
+        "trapChoice": "C"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Identified the factor pair $4 \\times 24 = 96$ and assumed $r = 4$, overlooking that the difference between 24 and 4 is 20 rather than 10."
+        },
+        {
+          "choice": "C",
+          "why": "Calculated surface area using only one circular base ($\\pi r^2 + 2\\pi rh = 192\\pi$), resulting in $r^2 + 20r - 192 = 0$ and $r = 8$."
+        },
+        {
+          "choice": "D",
+          "why": "Solved the quadratic equation $r^2 + 10r - 96 = 0$ but reversed the signs of the factors, taking the positive root of $(r - 16)(r + 6) = 0$."
+        }
+      ],
+      "explanation": "The total surface area of a closed right circular cylinder is the sum of the areas of its two circular bases and its lateral surface area:\n\n$$SA = 2\\pi r^2 + 2\\pi rh$$\n\nSubstitute the given values $SA = 192\\pi$ and $h = 10$:\n\n$$192\\pi = 2\\pi r^2 + 2\\pi r(10)$$\n\nDivide the entire equation by $2\\pi$:\n\n$$96 = r^2 + 10r$$\n\nRearrange into standard quadratic form:\n\n$$r^2 + 10r - 96 = 0$$\n\nFactor the quadratic expression by finding two numbers that multiply to $-96$ and add to $10$. These numbers are $16$ and $-6$:\n\n$$(r + 16)(r - 6) = 0$$\n\nThis gives $r = -16$ or $r = 6$. Because a length must be positive, the radius of the base is $6\\text{ centimeters}$.",
+      "verify": {
+        "fn": "r => approx(2 * Math.PI * r * r + 2 * Math.PI * r * 10, 192 * Math.PI)",
+        "values": {
+          "A": "4",
+          "B": "6",
+          "C": "8",
+          "D": "16"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 75,
+      "passage": null,
+      "stem": "A container in the shape of a hemisphere with an inside radius of $6\\text{ inches}$ is completely filled with water. All the water is poured into an empty container in the shape of a right circular cone with an inside base radius of $6\\text{ inches}$ and a height of $h\\text{ inches}$. If the water fills the cone completely to capacity without overflowing, what is the value of $h$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "8"
+        },
+        {
+          "id": "C",
+          "text": "12"
+        },
+        {
+          "id": "D",
+          "text": "24"
+        }
+      ],
+      "workings": "Volume of hemisphere: V_hemi = (1/2)*(4/3)*pi*r^3 = (2/3)*pi*(6)^3 = (2/3)*pi*216 = 144*pi.\nVolume of cone: V_cone = (1/3)*pi*r^2*h = (1/3)*pi*(6)^2*h = 12*pi*h.\nSet equal:\n12*pi*h = 144*pi\nh = 12.\nChecking traps:\n- Omitting 1/3 in cone formula: 36*pi*h = 144*pi -> h = 4 (Choice A).\n- Full sphere and omitting 1/3 in cone: 36*pi*h = 288*pi -> h = 8 (Choice B).\n- Correct: h = 12 (Choice C).\n- Full sphere formula (forgetting half): 12*pi*h = 288*pi -> h = 24 (Choice D).",
+      "answer": "C",
+      "accept": null,
+      "shortcut": {
+        "technique": "target-the-ask",
+        "trick": "Equate the two volume formulas algebraically first so shared factors cancel out before doing arithmetic.",
+        "steps": [
+          "Set the volumes equal: $\\frac{2}{3}\\pi r^3 = \\frac{1}{3}\\pi r^2 h$",
+          "Divide both sides by $\\frac{1}{3}\\pi r^2$ to get $h = 2r$",
+          "Substitute $r = 6$ to get $h = 2(6) = 12$"
+        ],
+        "trap": "Using the full sphere formula $\\frac{4}{3}\\pi r^3$ instead of halving it for a hemisphere doubles the volume and leads to $h = 24$.",
+        "trapChoice": "D"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Omitted the $\\frac{1}{3}$ factor in the cone volume formula, treating the container as a cylinder and solving $36\\pi h = 144\\pi$ to get $h = 4$."
+        },
+        {
+          "choice": "B",
+          "why": "Used the full sphere formula instead of a hemisphere and also omitted the $\\frac{1}{3}$ factor in the cone formula, solving $36\\pi h = 288\\pi$ to get $h = 8$."
+        },
+        {
+          "choice": "D",
+          "why": "Calculated the volume of a full sphere instead of a hemisphere, solving $12\\pi h = 288\\pi$ to get $h = 24$."
+        }
+      ],
+      "explanation": "The volume of a sphere of radius $r$ is given by $V = \\frac{4}{3}\\pi r^3$. A hemisphere has half this volume:\n\n$$V_{\\text{hemi}} = \\frac{1}{2}\\left(\\frac{4}{3}\\pi r^3\\right) = \\frac{2}{3}\\pi r^3$$\n\nSubstitute $r = 6\\text{ inches}$:\n\n$$V_{\\text{hemi}} = \\frac{2}{3}\\pi (6)^3 = \\frac{2}{3}\\pi (216) = 144\\pi\\text{ cubic inches}$$\n\nThe volume of a right circular cone with radius $r$ and height $h$ is:\n\n$$V_{\\text{cone}} = \\frac{1}{3}\\pi r^2 h$$\n\nSubstitute $r = 6\\text{ inches}$:\n\n$$V_{\\text{cone}} = \\frac{1}{3}\\pi (6)^2 h = 12\\pi h\\text{ cubic inches}$$\n\nSince the water completely fills the cone without overflowing, the two volumes must be equal:\n\n$$12\\pi h = 144\\pi$$\n\nDivide both sides by $12\\pi$:\n\n$$h = 12$$",
+      "verify": {
+        "fn": "h => approx((1 / 3) * Math.PI * 6 * 6 * h, 0.5 * (4 / 3) * Math.PI * Math.pow(6, 3))",
+        "values": {
+          "A": "4",
+          "B": "8",
+          "C": "12",
+          "D": "24"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 70,
+      "passage": null,
+      "stem": "Two similar solid right pyramids, Pyramid A and Pyramid B, are made of the same uniform stone. The total surface area of Pyramid B is $2.25$ times the total surface area of Pyramid A. If the mass of Pyramid A is $32\\text{ kilograms}$, what is the mass, in kilograms, of Pyramid B?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "48"
+        },
+        {
+          "id": "B",
+          "text": "72"
+        },
+        {
+          "id": "C",
+          "text": "108"
+        },
+        {
+          "id": "D",
+          "text": "162"
+        }
+      ],
+      "workings": "Let k be the linear scale factor from Pyramid A to Pyramid B.\nArea ratio = k^2 = 2.25.\nk = sqrt(2.25) = 1.5.\nVolume ratio = k^3 = (1.5)^3 = 3.375.\nSince both are made of the same uniform stone, mass is proportional to volume.\nMass of B = (Mass of A) * k^3 = 32 * 3.375 = 108 kg.\nTraps:\n- Scaling mass linearly by k = 1.5: 32 * 1.5 = 48 (Choice A).\n- Scaling mass by area ratio k^2 = 2.25: 32 * 2.25 = 72 (Choice B).\n- Correct: 108 (Choice C).\n- Squaring the area ratio (2.25^2 = 5.0625): 32 * 5.0625 = 162 (Choice D).",
+      "answer": "C",
+      "accept": null,
+      "shortcut": {
+        "technique": "similar-solid-scaling",
+        "trick": "Take the square root of the surface area ratio to get linear ratio $k$, then scale mass by $k^3$.",
+        "steps": [
+          "Linear ratio: $k = \\sqrt{2.25} = 1.5$",
+          "Volume (and mass) ratio: $k^3 = (1.5)^3 = 3.375$",
+          "Mass of Pyramid B: $32 \\times 3.375 = 108$"
+        ],
+        "trap": "Scaling mass directly by the surface area ratio $2.25$ gives $32 \\times 2.25 = 72$, forgetting that mass scales with volume ($k^3$).",
+        "trapChoice": "B"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Scaled mass by the linear ratio $k = \\sqrt{2.25} = 1.5$ instead of the volume ratio $k^3$, obtaining $32 \\times 1.5 = 48$."
+        },
+        {
+          "choice": "B",
+          "why": "Multiplied the mass directly by the surface area ratio $2.25$, assuming mass scales with surface area rather than volume."
+        },
+        {
+          "choice": "D",
+          "why": "Squared the surface area ratio ($2.25^2 = 5.0625$), incorrectly assuming volume is the square of surface area, obtaining $32 \\times 5.0625 = 162$."
+        }
+      ],
+      "explanation": "For any two similar three-dimensional solids with linear scale factor $k$:\n- The ratio of any corresponding linear dimensions (lengths, heights, perimeters) is $k$.\n- The ratio of their surface areas is $k^2$.\n- The ratio of their volumes is $k^3$.\n\nWe are given that the surface area of Pyramid B is $2.25$ times that of Pyramid A, so:\n\n$$k^2 = 2.25 \\implies k = \\sqrt{2.25} = 1.5$$\n\nThe volume ratio between Pyramid B and Pyramid A is:\n\n$$k^3 = (1.5)^3 = 3.375$$\n\nBecause both pyramids are made of the same uniform stone, their density is constant. Since $\\text{Mass} = \\text{Density} \\times \\text{Volume}$, mass is directly proportional to volume. Therefore, the mass of Pyramid B is $3.375$ times the mass of Pyramid A:\n\n$$\\text{Mass}_B = 32 \\times 3.375 = 108\\text{ kilograms}$$",
+      "verify": {
+        "fn": "m => approx(m, 32 * Math.pow(Math.sqrt(2.25), 3))",
+        "values": {
+          "A": "48",
+          "B": "72",
+          "C": "108",
+          "D": "162"
+        }
+      },
+      "newTechnique": null
+    }
+  ]
+}

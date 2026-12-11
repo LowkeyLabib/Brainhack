@@ -1,0 +1,643 @@
+{
+  "blueprint": {
+    "exam": "sat",
+    "section": "math",
+    "domain": "problem-solving-data",
+    "skill": "percentages",
+    "idPrefix": "sat-m-psd-pct",
+    "description": "Digital SAT percentage questions test calculations of parts, wholes, and percentages, percent increases and decreases, reverse percentages, and multi-step percentage changes (such as consecutive discounts or tax). Items often disguise standard percentage relationships in real-world contexts like pricing, population shifts, and budget allocations.",
+    "subskills": [
+      "Calculate basic percentage relationships: finding the percent, the part, or the total base",
+      "Calculate percent increase or percent decrease between two known quantities",
+      "Reverse percentage problems: determine the original value before a percent increase or decrease",
+      "Successive percent changes: compound multiple percentage adjustments (e.g., discount followed by tax)",
+      "Relative percent comparisons and base shifts (e.g., A is 25% greater than B; B is what percent of A?)",
+      "Interpret and write algebraic expressions or linear models representing percentage changes"
+    ],
+    "techniques": [
+      "plug-clean-number",
+      "target-the-ask",
+      "backsolve"
+    ],
+    "traps": [
+      "Adding successive percentages directly (e.g., treating a 20% increase followed by a 10% increase as a 30% increase instead of multiplying $1.20 \\times 1.10 = 1.32$)",
+      "Using the final value as the denominator instead of the original base when computing percent change",
+      "Calculating a reverse discount by applying the percentage to the final price (e.g., taking 20% off \\$80 instead of solving $0.80x = 80$)",
+      "Confusing 'what percent of' with 'what percent greater/less than' (e.g., 125% of a value vs. 25% greater than)",
+      "Confusing percentage point differences with relative percent change (e.g., an increase from 20% to 25% is a 5 percentage point increase, but a 25% relative increase)"
+    ],
+    "formats": {
+      "mcq": 14,
+      "grid": 6
+    },
+    "difficulty": {
+      "1": 3,
+      "2": 4,
+      "3": 6,
+      "4": 5,
+      "5": 2
+    },
+    "notes": [
+      "All scenarios must be text-based; avoid visual tables or charts by presenting values inline or in short text lists.",
+      "For grid-in items, ensure results terminate cleanly as integers or simple fractions, or explicitly state rounding instructions (e.g., 'nearest whole percent' or 'nearest tenth of a percent').",
+      "Do not overlap with exponential growth models ($a \\cdot b^t$ over continuous time) or two-way table conditional probability.",
+      "Always specify whether the requested answer is the percentage number itself (e.g., enter 25 for 25%) or a dollar/unit value."
+    ]
+  },
+  "usage": {
+    "generate": {
+      "calls": 2,
+      "input": 15522,
+      "output": 20672,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.178323,
+      "bdt": 22.290375
+    },
+    "revise": {
+      "calls": 1,
+      "input": 6424,
+      "output": 1205,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.0186735,
+      "bdt": 2.3341875
+    },
+    "solve": {
+      "calls": 16,
+      "input": 4555,
+      "output": 2761,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.0035264999999999997,
+      "bdt": 0.42184249999999995
+    },
+    "critic": {
+      "calls": 8,
+      "input": 13836,
+      "output": 1704,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.033533999999999994,
+      "bdt": 4.19175
+    }
+  },
+  "outcomes": [
+    {
+      "id": "sat-m-psd-pct-0003",
+      "format": "mcq",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "B",
+        "B"
+      ],
+      "key": "B",
+      "flags": [],
+      "stem": "In an inventory audit, a warehouse manager noted that there were 180 boxes of packing tape on Monday. After a delivery arrived on Tuesday, there were 225 boxes of packing tape. By what percentage did the number of boxes of packing tape increase from Monday to Tuesday?"
+    },
+    {
+      "id": "sat-m-psd-pct-0004",
+      "format": "grid",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "25",
+        "25"
+      ],
+      "key": "25",
+      "flags": [],
+      "stem": "A small business allocated \\$4,500 of its \\$18,000 monthly operating budget to marketing. What percentage of the monthly operating budget was allocated to marketing? (Disregard the percent symbol when entering your response. For example, if your answer is 12%, enter 12.)"
+    },
+    {
+      "id": "sat-m-psd-pct-0001",
+      "format": "mcq",
+      "difficulty": 2,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "C",
+        "C"
+      ],
+      "key": "C",
+      "flags": [],
+      "stem": "During a seasonal sale, a hardware store applied a 20% discount to all power tools. If the sale price of a cordless drill was \\$96.00, what was the original price of the cordless drill before the discount?"
+    },
+    {
+      "id": "sat-m-psd-pct-0002",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "B",
+        "B"
+      ],
+      "key": "B",
+      "flags": [],
+      "stem": "The retail price of a brand of headphones increased by 20% from January to June, and then decreased by 15% from June to December. What was the overall percent change in the price of the headphones from January to December?"
+    },
+    {
+      "id": "sat-m-psd-pct-0005",
+      "format": "grid",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "80",
+        "80"
+      ],
+      "key": "80",
+      "flags": [],
+      "stem": "The number of members in Club A is 25% greater than the number of members in Club B. The number of members in Club B is $k\\%$ of the number of members in Club A. What is the value of $k$?"
+    },
+    {
+      "id": "sat-m-psd-pct-0008",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 2,
+      "solves": [
+        "D",
+        "D"
+      ],
+      "key": "D",
+      "flags": [],
+      "stem": "A customer purchased an electric guitar that was on sale for 30% off its original price. A sales tax of 8% was applied to the discounted price. If the customer paid a final total of \\$189.00 including sales tax, what was the original price of the guitar before the discount and sales tax?"
+    },
+    {
+      "id": "sat-m-psd-pct-0006",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "C",
+        "C"
+      ],
+      "key": "C",
+      "flags": [],
+      "stem": "A laboratory tested two water filtration systems, System A and System B. Initially, the daily volume of water filtered by System A was 60% greater than the daily volume filtered by System B. After engineers modified both systems, the daily volume filtered by System A decreased by 25%, while the daily volume filtered by System B decreased by 20%. After the modifications, the daily volume of water filtered by System A was what percent greater than the daily volume filtered by System B?"
+    },
+    {
+      "id": "sat-m-psd-pct-0007",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "D",
+        "D"
+      ],
+      "key": "D",
+      "flags": [],
+      "stem": "A researcher recorded the number of visitors to a wildlife reserve over three consecutive years. In Year 2, the number of visitors increased by $p\\%$ compared to Year 1, where $p > 0$. In Year 3, the number of visitors decreased by $q\\%$ compared to Year 2. If the number of visitors in Year 3 was equal to the number of visitors in Year 1, which of the following equations correctly expresses $q$ in terms of $p$?"
+    }
+  ],
+  "items": [
+    {
+      "format": "mcq",
+      "difficulty": 1,
+      "timeSec": 35,
+      "passage": null,
+      "stem": "In an inventory audit, a warehouse manager noted that there were 180 boxes of packing tape on Monday. After a delivery arrived on Tuesday, there were 225 boxes of packing tape. By what percentage did the number of boxes of packing tape increase from Monday to Tuesday?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "20%"
+        },
+        {
+          "id": "B",
+          "text": "25%"
+        },
+        {
+          "id": "C",
+          "text": "45%"
+        },
+        {
+          "id": "D",
+          "text": "125%"
+        }
+      ],
+      "workings": "Calculate percent increase: (New - Original) / Original * 100%. Original = 180, New = 225. Difference = 225 - 180 = 45. Percent increase = 45 / 180 = 1/4 = 0.25 = 25%. A is 45/225 = 20% (dividing by final amount). C is the absolute difference 45. D is 225/180 = 125% (the new total as a percent of original, not the increase). B is correct.",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "target-the-ask",
+        "trick": "Divide the change by the original amount: $\\frac{225 - 180}{180} = \\frac{45}{180} = 0.25 = 25\\%$.",
+        "steps": [
+          "Find the increase: $225 - 180 = 45$",
+          "Divide by the starting value: $\\frac{45}{180} = 0.25 = 25\\%$"
+        ],
+        "trap": "Dividing the increase of 45 by the new total 225 instead of the starting base 180, yielding 20%.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Divided the increase by the final number of boxes ($45 / 225 = 0.20$) instead of the original number ($180$)."
+        },
+        {
+          "choice": "C",
+          "why": "Reported the absolute difference in boxes ($225 - 180 = 45$) rather than calculating the percentage increase."
+        },
+        {
+          "choice": "D",
+          "why": "Calculated the final amount as a percentage of the original amount ($225 / 180 = 125\\%$) rather than the percentage increase."
+        }
+      ],
+      "explanation": "To find the percentage increase, divide the difference between the new value and the original value by the original value, then convert to a percentage:\n\n$$\\text{Percent Increase} = \\frac{\\text{New} - \\text{Original}}{\\text{Original}} \\times 100\\%$$\n\nSubstitute the given quantities:\n\n$$\\text{Percent Increase} = \\frac{225 - 180}{180} \\times 100\\% = \\frac{45}{180} \\times 100\\% = 0.25 \\times 100\\% = 25\\%$$\n\nThe number of boxes increased by $25\\%$.",
+      "verify": {
+        "fn": "p => approx((225 - 180) / 180 * 100, p)",
+        "values": {
+          "A": "20",
+          "B": "25",
+          "C": "45",
+          "D": "125"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "grid",
+      "difficulty": 1,
+      "timeSec": 30,
+      "passage": null,
+      "stem": "A small business allocated \\$4,500 of its \\$18,000 monthly operating budget to marketing. What percentage of the monthly operating budget was allocated to marketing? (Disregard the percent symbol when entering your response. For example, if your answer is 12%, enter 12.)",
+      "choices": null,
+      "workings": "Part / Whole * 100% = 4500 / 18000 * 100%. 4500 / 18000 = 45 / 180 = 1 / 4 = 0.25 = 25%. Answer is 25.",
+      "answer": "25",
+      "accept": [
+        "25"
+      ],
+      "shortcut": {
+        "technique": "target-the-ask",
+        "trick": "Divide the part by the total: $\\frac{4{,}500}{18{,}000} = \\frac{1}{4} = 25\\%$.",
+        "steps": [
+          "Set up the ratio: $\\frac{4{,}500}{18{,}000}$",
+          "Simplify to $\\frac{1}{4}$, which equals $25\\%$"
+        ],
+        "trap": "Inverting the fraction or forgetting to multiply by 100 to convert to a percent.",
+        "trapChoice": null
+      },
+      "distractors": null,
+      "explanation": "To determine what percentage the marketing allocation represents of the total monthly budget, divide the part by the whole and multiply by $100\\%$:\n\n$$\\text{Percentage} = \\frac{\\text{Marketing Budget}}{\\text{Total Budget}} \\times 100\\%$$\n\nSubstitute the given values:\n\n$$\\text{Percentage} = \\frac{4{,}500}{18{,}000} \\times 100\\% = 0.25 \\times 100\\% = 25\\%$$\n\nTherefore, $25\\%$ of the monthly operating budget was allocated to marketing.",
+      "verify": {
+        "fn": "ans => approx((4500 / 18000) * 100, ans)",
+        "values": null
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 2,
+      "timeSec": 45,
+      "passage": null,
+      "stem": "During a seasonal sale, a hardware store applied a 20% discount to all power tools. If the sale price of a cordless drill was \\$96.00, what was the original price of the cordless drill before the discount?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\\$115.20"
+        },
+        {
+          "id": "B",
+          "text": "\\$116.00"
+        },
+        {
+          "id": "C",
+          "text": "\\$120.00"
+        },
+        {
+          "id": "D",
+          "text": "\\$125.00"
+        }
+      ],
+      "workings": "Let original price be P. P * (1 - 0.20) = 96. 0.80P = 96. P = 96 / 0.8 = 120. Choice A is 96 * 1.20 = 115.20 (adding 20% of sale price). Choice B is 96 + 20 = 116. Choice C is 120. Choice D is 96 / (1 - 0.25) or similar. Only C is correct.",
+      "answer": "C",
+      "accept": null,
+      "shortcut": {
+        "technique": "target-the-ask",
+        "trick": "A $20\\%$ discount means \\$96 is $80\\%$ of the original price, so divide by $0.80$: $96 \\div 0.8 = 120$.",
+        "steps": [
+          "Recognize that the sale price represents $100\\% - 20\\% = 80\\%$ of original",
+          "Calculate $96 \\div 0.80 = 120$"
+        ],
+        "trap": "Adding 20% of $96 ($96 \\times 1.20 = 115.20) instead of dividing by 0.80.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Calculated $20\\%$ of the sale price and added it ($96 \\times 1.20 = 115.20$), failing to realize the $20\\%$ discount was applied to the larger original price."
+        },
+        {
+          "choice": "B",
+          "why": "Simply added \\$20 to the discounted price of \\$96 instead of treating 20 as a percentage."
+        },
+        {
+          "choice": "D",
+          "why": "Treated \\$96 as if it were the result of a different discount or divided by an incorrect decimal."
+        }
+      ],
+      "explanation": "Let $x$ represent the original price of the cordless drill.\n\nA $20\\%$ discount means the customer pays $100\\% - 20\\% = 80\\%$ of the original price:\n\n$$0.80x = 96$$\n\nSolve for $x$ by dividing both sides by $0.80$:\n\n$$x = \\frac{96}{0.80} = 120$$\n\nThe original price of the drill was \\$120.00.",
+      "verify": {
+        "fn": "ans => approx(96 / (1 - 0.20), ans)",
+        "values": {
+          "A": "115.20",
+          "B": "116.00",
+          "C": "120.00",
+          "D": "125.00"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 50,
+      "passage": null,
+      "stem": "The retail price of a brand of headphones increased by 20% from January to June, and then decreased by 15% from June to December. What was the overall percent change in the price of the headphones from January to December?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A 2% decrease"
+        },
+        {
+          "id": "B",
+          "text": "A 2% increase"
+        },
+        {
+          "id": "C",
+          "text": "A 5% increase"
+        },
+        {
+          "id": "D",
+          "text": "A 35% increase"
+        }
+      ],
+      "workings": "Let original price = 100. June price = 100 * 1.20 = 120. December price = 120 * (1 - 0.15) = 120 * 0.85 = 102. Overall percent change from January (100) to December (102) is (102 - 100) / 100 = +2%. This is a 2% increase. Trap C is 20% - 15% = 5% increase. Trap A has the wrong direction. Trap D is 20 + 15 = 35% increase.",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "plug-clean-number",
+        "trick": "Start with \\$100: $100 \\times 1.20 = 120$, then $120 \\times 0.85 = 102$, giving a net $2\\%$ increase.",
+        "steps": [
+          "Pick $100$ as the starting price: $100 \\times 1.20 = 120$",
+          "Apply the $15\\%$ decrease: $120 \\times 0.85 = 102$",
+          "Compare with $100$: an increase of $2$, or $2\\%$"
+        ],
+        "trap": "Subtracting the percentages directly (20% - 15% = 5%) rather than multiplying the consecutive multipliers.",
+        "trapChoice": "C"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Correctly determined the magnitude of $2\\%$ change but reversed the direction, mistaking an increase for a decrease."
+        },
+        {
+          "choice": "C",
+          "why": "Subtracted the percentages directly ($20\\% - 15\\% = 5\\%$), ignoring that the $15\\%$ decrease applies to the higher June price rather than the initial January price."
+        },
+        {
+          "choice": "D",
+          "why": "Added the two percentage amounts together ($20\\% + 15\\% = 35\\%$) rather than treating the second change as a decrease."
+        }
+      ],
+      "explanation": "To determine the overall percent change across successive percentage adjustments, multiply the growth factors.\n\nLet the initial price in January be $P$.\n- An increase of $20\\%$ corresponds to a multiplier of $1 + 0.20 = 1.20$.\n- A decrease of $15\\%$ corresponds to a multiplier of $1 - 0.15 = 0.85$.\n\nThe final price in December is:\n\n$$P_{\\text{final}} = P \\times 1.20 \\times 0.85 = P \\times 1.02$$\n\nA multiplier of $1.02$ represents $1 + 0.02$, which is an overall increase of $2\\%$.\n\nAlternatively, pick a clean starting value of \\$100:\n1. After a $20\\%$ increase, the price is \\$120.\n2. A $15\\%$ decrease of \\$120 is $0.15 \\times 120 = 18$.\n3. The price becomes $120 - 18 = 102$.\n\nFrom \\$100 to \\$102 is an increase of $2\\%$.",
+      "verify": {
+        "fn": "ans => approx((1.20 * 0.85 - 1) * 100, ans)",
+        "values": {
+          "A": "-2",
+          "B": "2",
+          "C": "5",
+          "D": "35"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "grid",
+      "difficulty": 3,
+      "timeSec": 50,
+      "passage": null,
+      "stem": "The number of members in Club A is 25% greater than the number of members in Club B. The number of members in Club B is $k\\%$ of the number of members in Club A. What is the value of $k$?",
+      "choices": null,
+      "workings": "Club A has 25% more members than Club B. Let B = 100. Then A = 100 * 1.25 = 125. We want B as a percent of A: (B / A) * 100 = (100 / 125) * 100 = (4 / 5) * 100 = 80. So k = 80.",
+      "answer": "80",
+      "accept": [
+        "80"
+      ],
+      "shortcut": {
+        "technique": "plug-clean-number",
+        "trick": "Let Club B have $100$ members, so Club A has $125$; then $\\frac{100}{125} = 0.80 = 80\\%$.",
+        "steps": [
+          "Set $B = 100$, so $A = 100 \\times 1.25 = 125$",
+          "Find $B$ as a fraction of $A$: $\\frac{100}{125} = \\frac{4}{5} = 0.80$",
+          "Convert to a percent: $80\\%$, so $k = 80$"
+        ],
+        "trap": "Assuming that if A is 25% greater than B, then B must be 25% less than A (yielding 75 instead of 80).",
+        "trapChoice": null
+      },
+      "distractors": null,
+      "explanation": "Let $B$ be the number of members in Club B, and let $A$ be the number of members in Club A.\n\nSince Club A has $25\\%$ more members than Club B:\n\n$$A = 1.25B$$\n\nWe need to find what percent Club B is of Club A, which means solving for $\\frac{B}{A} \\times 100\\%$:\n\n$$\\frac{B}{A} = \\frac{B}{1.25B} = \\frac{1}{1.25} = \\frac{1}{\\frac{5}{4}} = \\frac{4}{5} = 0.80$$\n\nConverting $0.80$ to a percentage gives $80\\%$. Therefore, $k = 80$.\n\n*Check with numbers:*\nIf Club B has $100$ members, Club A has $125$ members. The percentage of Club A's membership represented by Club B is:\n\n$$\\frac{100}{125} \\times 100 = 80$$",
+      "verify": {
+        "fn": "k => approx((1 / 1.25) * 100, k)",
+        "values": null
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 60,
+      "passage": null,
+      "stem": "A customer purchased an electric guitar that was on sale for 30% off its original price. A sales tax of 8% was applied to the discounted price. If the customer paid a final total of \\$189.00 including sales tax, what was the original price of the guitar before the discount and sales tax?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\\$227.50"
+        },
+        {
+          "id": "B",
+          "text": "\\$242.31"
+        },
+        {
+          "id": "C",
+          "text": "\\$245.70"
+        },
+        {
+          "id": "D",
+          "text": "\\$250.00"
+        }
+      ],
+      "workings": "Let x be the original price of the guitar.\nA 30% discount leaves 70% of the original price: 0.70x.\nAn 8% sales tax applied to this price gives 0.70x * 1.08 = 0.756x.\nSetting this equal to the total paid: 0.756x = 189.\nSolving for x gives x = 189 / 0.756 = 250.\n\nEvaluating the choices:\nChoice A: $189 / 1.08 = $175, and $175 * 1.30 = $227.50 (incorrectly applies 30% increase to reverse the discount).\nChoice B: $189 / (1 - 0.30 + 0.08) = $189 / 0.78 = $242.31 (linearly combines percentages).\nChoice C: $189 * 1.30 = $245.70 (ignores tax and multiplies by 1.30).\nChoice D: $250.00 is the correct original price.",
+      "answer": "D",
+      "accept": null,
+      "shortcut": {
+        "technique": "target-the-ask",
+        "trick": "Combine consecutive percentage multipliers into a single factor, then divide the final price by that factor.",
+        "steps": [
+          "Multiply the discount factor by the tax factor: $0.70 \\times 1.08 = 0.756$.",
+          "Divide the total paid by the combined factor: $\\frac{189}{0.756} = 250$."
+        ],
+        "trap": "Finding the pre-tax price (\\$175) and then incorrectly adding 30% to it ($175 \\times 1.30 = 227.50$) instead of dividing by 0.70.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Determined the pre-tax price correctly as \\$175.00, but attempted to reverse the 30% discount by multiplying \\$175.00 by 1.30 instead of dividing by 0.70."
+        },
+        {
+          "choice": "B",
+          "why": "Subtracted the percentages directly ($-30\\% + 8\\% = -22\\%$) and divided \\$189.00 by $0.78$."
+        },
+        {
+          "choice": "C",
+          "why": "Ignored the sales tax entirely and multiplied the final price of \\$189.00 by 1.30."
+        }
+      ],
+      "explanation": "Let $x$ represent the original price of the guitar before any discount or sales tax.\n\nA discount of 30% reduces the price to $(1 - 0.30)x = 0.70x$.\n\nA sales tax of 8% is then applied to this discounted price, giving a final cost of:\n$$0.70x \\times (1 + 0.08) = 0.70x \\times 1.08 = 0.756x$$\n\nSet this equal to the final amount paid:\n$$0.756x = 189$$\n\nSolve for $x$:\n$$x = \\frac{189}{0.756} = 250$$\n\nThe original price of the guitar was \\$250.00.",
+      "verify": {
+        "fn": "v => approx(189 / (0.70 * 1.08), v)",
+        "values": {
+          "A": "227.5",
+          "B": "242.31",
+          "C": "245.7",
+          "D": "250"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 75,
+      "passage": null,
+      "stem": "A laboratory tested two water filtration systems, System A and System B. Initially, the daily volume of water filtered by System A was 60% greater than the daily volume filtered by System B. After engineers modified both systems, the daily volume filtered by System A decreased by 25%, while the daily volume filtered by System B decreased by 20%. After the modifications, the daily volume of water filtered by System A was what percent greater than the daily volume filtered by System B?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "15%"
+        },
+        {
+          "id": "B",
+          "text": "35%"
+        },
+        {
+          "id": "C",
+          "text": "50%"
+        },
+        {
+          "id": "D",
+          "text": "150%"
+        }
+      ],
+      "workings": "Pick System B initial = 100 gallons.\nSystem A initial is 60% greater: 100 * 1.60 = 160 gallons.\nSystem A modified: 160 * (1 - 0.25) = 160 * 0.75 = 120 gallons.\nSystem B modified: 100 * (1 - 0.20) = 80 gallons.\nDifference = 120 - 80 = 40 gallons.\nPercent greater than System B = (40 / 80) * 100% = 50%.\nCheck traps:\nA: (60 - 25) - 20 = 15% (combining percents directly).\nB: 60 - 25 = 35% (subtracting A's decrease from initial percent advantage).\nC: 50% (correct).\nD: 120 / 80 * 100% = 150% (found what percent A is of B instead of percent greater).",
+      "answer": "C",
+      "accept": null,
+      "shortcut": {
+        "technique": "plug-clean-number",
+        "trick": "Assign System B an initial volume of 100, then follow the concrete numbers step by step.",
+        "steps": [
+          "Let initial $B = 100$, which makes initial $A = 160$.",
+          "Apply the decreases: modified $A = 160 \\times 0.75 = 120$ and modified $B = 100 \\times 0.80 = 80$.",
+          "Compute the percent greater: $\\frac{120 - 80}{80} \\times 100\\% = 50\\%$."
+        ],
+        "trap": "Calculating what percent System A is of System B (120 / 80 = 150%) rather than what percent greater it is.",
+        "trapChoice": "D"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Combined the percentage changes by direct addition and subtraction: $(60\\% - 25\\%) - 20\\% = 15\\%$."
+        },
+        {
+          "choice": "B",
+          "why": "Subtracted System A's 25% decrease from its initial 60% advantage ($60\\% - 25\\% = 35\\%$) while ignoring the change to System B."
+        },
+        {
+          "choice": "D",
+          "why": "Calculated the percentage of System B's volume that System A represents ($\\frac{120}{80} \\times 100\\% = 150\\%$) instead of the percentage by which it exceeds System B."
+        }
+      ],
+      "explanation": "To solve this problem easily, choose a clean starting value for System B.\n\nAssume the initial daily volume filtered by System B is $100\\text{ gallons}$.\n\nBecause System A initially filters 60% more water than System B:\n$$\\text{Initial } A = 100 \\times (1 + 0.60) = 160\\text{ gallons}$$\n\nNext, calculate each system's volume after the modifications:\n- System A decreases by 25%: $160 \\times (1 - 0.25) = 160 \\times 0.75 = 120\\text{ gallons}$\n- System B decreases by 20%: $100 \\times (1 - 0.20) = 80\\text{ gallons}$\n\nTo find what percent greater System A is than System B, divide the difference between their new volumes by System B's new volume:\n$$\\frac{120 - 80}{80} \\times 100\\% = \\frac{40}{80} \\times 100\\% = 50\\%$$\n\nAfter the modifications, System A filtered 50% more water per day than System B.",
+      "verify": {
+        "fn": "v => approx(((1.60 * 0.75 - 1.00 * 0.80) / (1.00 * 0.80)) * 100, v)",
+        "values": {
+          "A": "15",
+          "B": "35",
+          "C": "50",
+          "D": "150"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 85,
+      "passage": null,
+      "stem": "A researcher recorded the number of visitors to a wildlife reserve over three consecutive years. In Year 2, the number of visitors increased by $p\\%$ compared to Year 1, where $p > 0$. In Year 3, the number of visitors decreased by $q\\%$ compared to Year 2. If the number of visitors in Year 3 was equal to the number of visitors in Year 1, which of the following equations correctly expresses $q$ in terms of $p$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$q = p$"
+        },
+        {
+          "id": "B",
+          "text": "$q = \\frac{p}{100 + p}$"
+        },
+        {
+          "id": "C",
+          "text": "$q = \\frac{100p}{100 - p}$"
+        },
+        {
+          "id": "D",
+          "text": "$q = \\frac{100p}{100 + p}$"
+        }
+      ],
+      "workings": "Let V_1 be Year 1 visitors.\nV_2 = V_1 * (1 + p/100).\nV_3 = V_2 * (1 - q/100) = V_1 * (1 + p/100) * (1 - q/100).\nGiven V_3 = V_1, divide by V_1 (V_1 > 0):\n(1 + p/100)(1 - q/100) = 1\n1 - q/100 = 1 / (1 + p/100) = 100 / (100 + p)\nq/100 = 1 - 100 / (100 + p) = (100 + p - 100) / (100 + p) = p / (100 + p)\nq = 100p / (100 + p).\nTest with numbers: let p = 100. Year 1 = 100, Year 2 = 200. To get back to 100 in Year 3, visitors drop by 100/200 = 50%, so q = 50.\nA: q = 100 != 50.\nB: q = 100 / 200 = 0.5 != 50.\nC: q = 100(100) / (100 - 100) = undefined.\nD: q = 100(100) / 200 = 50. Matches!",
+      "answer": "D",
+      "accept": null,
+      "shortcut": {
+        "technique": "plug-clean-number",
+        "trick": "Pick a clean value like $p = 100$: doubling the total requires a $50\\%$ decrease to return to the original, so find the formula giving $q = 50$.",
+        "steps": [
+          "Let Year 1 have 100 visitors and choose $p = 100$, so Year 2 has 200 visitors.",
+          "To return to 100 visitors in Year 3, the count must drop by 100 out of 200, meaning $q = 50$.",
+          "Plug $p = 100$ into the choices; only $\\frac{100(100)}{100 + 100} = 50$ produces $50$."
+        ],
+        "trap": "Assuming that a percentage increase of $p\\%$ is undone by an identical percentage decrease of $p\\%$ ($q = p$).",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Assumed that an increase of $p\\%$ is reversed by an equal decrease of $p\\%$, failing to account for the larger base in Year 2."
+        },
+        {
+          "choice": "B",
+          "why": "Found the decimal fraction $\\frac{q}{100}$ rather than the percentage $q$, omitting the multiplier of 100."
+        },
+        {
+          "choice": "C",
+          "why": "Made a sign error when solving the algebraic equation, using $100 - p$ in the denominator instead of $100 + p$."
+        }
+      ],
+      "explanation": "Let $V_1$ represent the number of visitors in Year 1.\n\nIn Year 2, the number of visitors increases by $p\\%$:\n$$V_2 = V_1 \\left(1 + \\frac{p}{100}\\right)$$\n\nIn Year 3, the number of visitors decreases by $q\\%$ relative to Year 2:\n$$V_3 = V_2 \\left(1 - \\frac{q}{100}\\right) = V_1 \\left(1 + \\frac{p}{100}\\right)\\left(1 - \\frac{q}{100}\\right)$$\n\nSince the number of visitors in Year 3 equals the number in Year 1, set $V_3 = V_1$:\n$$V_1 = V_1 \\left(1 + \\frac{p}{100}\\right)\\left(1 - \\frac{q}{100}\\right)$$\n\nDivide both sides by $V_1$:\n$$1 = \\left(\\frac{100 + p}{100}\\right)\\left(1 - \\frac{q}{100}\\right)$$\n\nMultiply both sides by $\\frac{100}{100 + p}$:\n$$1 - \\frac{q}{100} = \\frac{100}{100 + p}$$\n\nIsolate $\\frac{q}{100}$:\n$$\\frac{q}{100} = 1 - \\frac{100}{100 + p} = \\frac{(100 + p) - 100}{100 + p} = \\frac{p}{100 + p}$$\n\nMultiply by 100 to solve for $q$:\n$$q = \\frac{100p}{100 + p}$$",
+      "verify": {
+        "fn": "q => { const p = 25; const y1 = 100; const y2 = y1 * (1 + p / 100); const y3 = y2 * (1 - q / 100); return approx(y1, y3); }",
+        "values": {
+          "A": "25",
+          "B": "0.2",
+          "C": "33.333333333333336",
+          "D": "20"
+        }
+      },
+      "newTechnique": null
+    }
+  ]
+}

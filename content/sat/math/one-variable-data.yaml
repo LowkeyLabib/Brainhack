@@ -1,0 +1,511 @@
+exam: sat
+section: math
+domain: problem-solving-data
+skill: one-variable-data
+items:
+  - id: sat-m-psd-ovd-0001
+    rev: 1
+    difficulty: 3
+    timeSec: 60
+    format: mcq
+    stem: In an introductory chemistry course, Section 1 has $30$ students with a mean exam score of $82$, and Section 2 has $20$ students with a mean exam score of $92$. What is the combined mean exam score of all $50$ students in the two sections?
+    choices:
+      - id: A
+        text: "85.0"
+      - id: B
+        text: "86.0"
+      - id: C
+        text: "87.0"
+      - id: D
+        text: "88.0"
+    answer: B
+    shortcut:
+      technique: mean-sum-product
+      trick: Weighted total is $30(82) + 20(92) = 2460 + 1840 = 4300$. Divide by $50$ to get $86.0$.
+      steps:
+        - "Sum for Section 1: $30 \\times 82 = 2460$."
+        - "Sum for Section 2: $20 \\times 92 = 1840$."
+        - "Divide combined sum by $50$: $4300 / 50 = 86.0$."
+      trap: "Averaging the two section means directly: $(82 + 92)/2 = 87.0$, ignoring that Section 1 has more students."
+      trapChoice: C
+    distractors:
+      A: Subtracted an extra point or weighted Section 1 too heavily.
+      C: Averaged 82 and 92 directly ((82 + 92)/2 = 87.0) without weighting by group sizes.
+      D: Weighted Section 2 more heavily than Section 1, finding (20(82) + 30(92))/50 = 88.0.
+    explanation: |-
+      To find the combined mean of two groups, calculate the total points scored across both sections and divide by the total number of students.
+  
+      1. Find the total score for Section 1:
+      $$\text{Sum}_1 = 30 \times 82 = 2{,}460$$
+  
+      2. Find the total score for Section 2:
+      $$\text{Sum}_2 = 20 \times 92 = 1{,}840$$
+  
+      3. Add the sums together:
+      $$\text{Total Sum} = 2{,}460 + 1{,}840 = 4{,}300$$
+  
+      4. Divide by the total number of students ($30 + 20 = 50$):
+      $$\text{Combined Mean} = \frac{4{,}300}{50} = 86.0$$
+    verify:
+      fn: ans => approx(ans, (30 * 82 + 20 * 92) / (30 + 20))
+      values:
+        A: 85
+        B: 86
+        C: 87
+        D: 88
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-psd-ovd-0002
+    rev: 1
+    difficulty: 1
+    timeSec: 40
+    format: grid
+    stem: "A researcher recorded the number of seeds per fruit for a sample of $5$ melons: $12$, $15$, $18$, $21$, and $x$. The mean number of seeds per fruit for these $5$ melons is $17$. What is the value of $x$?"
+    answer:
+      value: "19"
+      accept:
+        - "19"
+    shortcut:
+      technique: mean-sum-product
+      trick: Total sum is $5 \times 17 = 85$. Subtract the known sum $66$ to get $x = 19$.
+      steps:
+        - "Multiply count by mean: $5 \\times 17 = 85$."
+        - "Add known values: $12 + 15 + 18 + 21 = 66$."
+        - "Subtract: $85 - 66 = 19$."
+      trap: Averaging the 4 known values $(66/4 = 16.5)$ and mistaking it for the answer or rounding to 17.
+    explanation: |-
+      The mean of a dataset is the sum of all values divided by the number of values:
+  
+      $$\text{Mean} = \frac{\text{Sum}}{n}$$
+  
+      Multiply the mean by the number of melons to find the total sum:
+  
+      $$\text{Total Sum} = 17 \times 5 = 85$$
+  
+      Sum the 4 known values:
+  
+      $$12 + 15 + 18 + 21 = 66$$
+  
+      Subtract this sum from the total to find $x$:
+  
+      $$x = 85 - 66 = 19$$
+    verify:
+      fn: x => approx((12 + 15 + 18 + 21 + x) / 5, 17)
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-psd-ovd-0003
+    rev: 1
+    difficulty: 3
+    timeSec: 45
+    format: mcq
+    stem: A marine biologist recorded the daily water salinity, in practical salinity units (PSU), at an estuary monitoring station for 6 consecutive days. The mean salinity for the first 5 days was $28.4\text{ PSU}$. On the 6th day, the salinity recorded was $s\text{ PSU}$. If the mean salinity for all 6 days was $29.1\text{ PSU}$, what is the value of $s$?
+    choices:
+      - id: A
+        text: "29.8"
+      - id: B
+        text: "31.9"
+      - id: C
+        text: "32.6"
+      - id: D
+        text: "33.3"
+    answer: C
+    shortcut:
+      technique: mean-sum-product
+      trick: "Total equals mean times count: calculate the 6-day total and subtract the 5-day total."
+      steps:
+        - "Find the sum of the first 5 days: $5 \\times 28.4 = 142.0$."
+        - "Find the required sum of all 6 days: $6 \\times 29.1 = 174.6$."
+        - "Subtract to find the 6th day's value: $s = 174.6 - 142.0 = 32.6$."
+      trap: Adding the 0.7 increase directly to the target mean ($29.1 + 0.7 = 29.8$) instead of multiplying the increase across all previous days.
+      trapChoice: A
+    distractors:
+      A: Added the difference between the two means ($29.1 - 28.4 = 0.7$) to the new mean ($29.1 + 0.7 = 29.8$) without accounting for the sample size.
+      B: Calculated $(29.1 \times 5) - (28.4 \times 4) = 145.5 - 113.6 = 31.9$ by incorrectly shifting the number of days.
+      D: Multiplied the required daily increase of $0.7$ by 6 and added it to the new mean ($29.1 + 4.2 = 33.3$) instead of the old mean.
+    explanation: |-
+      To find the missing measurement, convert the means into sums using the relationship $\text{Sum} = \text{Mean} \times n$.
+  
+      First, calculate the sum of the salinity measurements for the first 5 days:
+  
+      $$\text{Sum}_5 = 5 \times 28.4 = 142.0\text{ PSU}$$
+  
+      Next, calculate the total sum required for all 6 days to have a mean of $29.1\text{ PSU}$:
+  
+      $$\text{Sum}_6 = 6 \times 29.1 = 174.6\text{ PSU}$$
+  
+      The salinity on the 6th day, $s$, is the difference between these two totals:
+  
+      $$s = 174.6 - 142.0 = 32.6$$
+  
+      Therefore, the value of $s$ is $32.6$.
+    verify:
+      fn: s => approx(5 * 28.4 + s, 6 * 29.1)
+      values:
+        A: 29.8
+        B: 31.9
+        C: 32.6
+        D: 33.3
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-psd-ovd-0004
+    rev: 1
+    difficulty: 2
+    timeSec: 50
+    format: mcq
+    stem: |-
+      The frequency tables summarize two datasets, each consisting of $20$ measurements.
+  
+      $$\begin{array}{cc}
+      \textbf{Dataset A} & \textbf{Dataset B} \\
+      \begin{array}{|c|c|}
+      \hline
+      \text{Value} & \text{Frequency} \\
+      \hline
+      10 & 2 \\
+      20 & 3 \\
+      30 & 10 \\
+      40 & 3 \\
+      50 & 2 \\
+      \hline
+      \end{array}
+      &
+      \begin{array}{|c|c|}
+      \hline
+      \text{Value} & \text{Frequency} \\
+      \hline
+      10 & 7 \\
+      20 & 3 \\
+      30 & 0 \\
+      40 & 3 \\
+      50 & 7 \\
+      \hline
+      \end{array}
+      \end{array}$$
+  
+      Which of the following statements comparing the standard deviation of Dataset A, $s_A$, and the standard deviation of Dataset B, $s_B$, is true?
+    choices:
+      - id: A
+        text: $s_A < s_B$
+      - id: B
+        text: $s_A > s_B$
+      - id: C
+        text: $s_A = s_B$
+      - id: D
+        text: There is not enough information to compare the standard deviations.
+    answer: A
+    shortcut:
+      technique: sd-as-spread
+      trick: Both have a mean of 30, but Dataset A is clustered at 30 while Dataset B is pushed to the outer edges 10 and 50, so $s_A < s_B$.
+      steps:
+        - "Check the center: both distributions are symmetric about $30$, so both means equal $30$."
+        - "Compare clustering: Dataset A has $10$ points right at the mean ($30$), while Dataset B has $0$ points at $30$ and $14$ at the outer edges."
+        - "Greater dispersion from the mean means a larger standard deviation: $s_A < s_B$."
+      trap: Assuming both datasets have the same standard deviation because they have the same range $(50 - 10 = 40)$ and same sample size $(20)$.
+      trapChoice: C
+    distractors:
+      B: Assumed Dataset A has a higher standard deviation because it has values in all five categories rather than having a frequency of 0 at 30.
+      C: Believed equal ranges (50 - 10 = 40) and equal sample sizes (20) imply equal standard deviations.
+      D: Believed standard deviations cannot be compared without calculating their exact numerical values.
+    explanation: |-
+      Standard deviation measures how spread out data values are from their mean.
+  
+      Both datasets are symmetric around $30$, which means both datasets have a mean of $30$.
+  
+      In Dataset A, $10$ out of the $20$ measurements ($50\%$) are located directly at the mean ($30$), and only $4$ values lie at the extremes ($10$ and $50$).
+  
+      In Dataset B, $0$ measurements are at the mean, and $14$ out of the $20$ measurements ($70\%$) lie at the extremes ($10$ and $50$).
+  
+      Because the measurements in Dataset B are substantially more spread out from the mean than those in Dataset A, the standard deviation of Dataset A is less than that of Dataset B ($s_A < s_B$).
+    verify:
+      fn: obj => { const varA = (2 * 400 + 3 * 100 + 10 * 0 + 3 * 100 + 2 * 400) / 20; const varB = (7 * 400 + 3 * 100 + 0 * 0 + 3 * 100 + 7 * 400) / 20; if (obj.rel === '<') return varA < varB; if (obj.rel === '>') return varA > varB; if (obj.rel === '=') return approx(varA, varB); return false; }
+      values:
+        A:
+          rel: <
+        B:
+          rel: ">"
+        C:
+          rel: =
+        D:
+          rel: unknown
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-psd-ovd-0005
+    rev: 1
+    difficulty: 4
+    timeSec: 75
+    format: mcq
+    stem: |-
+      The frequency table summarizes the distribution of scores on a 5-point quiz for a group of students, where $c$ is a positive integer.
+  
+      $$\begin{array}{|c|c|}
+      \hline
+      \text{Score} & \text{Frequency} \\
+      \hline
+      1 & 4 \\
+      2 & 7 \\
+      3 & 11 \\
+      4 & c \\
+      5 & 6 \\
+      \hline
+      \end{array}$$
+  
+      If the median quiz score for the group is $3$, what is the greatest possible value of $c$?
+    choices:
+      - id: A
+        text: "11"
+      - id: B
+        text: "14"
+      - id: C
+        text: "15"
+      - id: D
+        text: "16"
+    answer: C
+    shortcut:
+      technique: backsolve
+      trick: Backsolve by testing candidate values of $c$ from largest to smallest to find the highest value yielding a median of 3.
+      steps:
+        - "Test $c = 16$: total students is $44$; the median is the average of the 22nd score (3) and 23rd score (4), which is $3.5$."
+        - "Test $c = 15$: total students is $43$; the median is the 22nd score, which is $3$."
+        - Since $c = 15$ produces a median of $3$ and $c = 16$ does not, $15$ is the maximum.
+      trap: Setting the values above 3 to at most the values at or below 3 ($c + 6 \le 22 \implies c \le 16$), forgetting that an even total of 44 averages scores 3 and 4.
+      trapChoice: D
+    distractors:
+      A: Assumed the frequency of score 4 cannot exceed the frequency of score 3 ($c \le 11$).
+      B: Enforced a strict inequality when setting the count of higher scores less than the count of lower scores, underestimating the maximum by 1.
+      D: Solved $c + 6 \le 22 \implies c \le 16$, failing to notice that $c = 16$ gives an even count of 44 students, whose median is $(3 + 4)/2 = 3.5$.
+    explanation: |-
+      To find the greatest possible value of $c$ such that the median score is $3$, determine the position of the median in the ordered dataset.
+  
+      The total number of students is:
+  
+      $$N = 4 + 7 + 11 + c + 6 = 28 + c$$
+  
+      Calculate the cumulative frequencies across scores:
+      - Scores $\le 1$: $4$ students
+      - Scores $\le 2$: $4 + 7 = 11$ students
+      - Scores $\le 3$: $11 + 11 = 22$ students
+  
+      For the median to be $3$, the middle observation(s) must fall in the interval from the 12th to the 22nd student.
+  
+      Test the largest choice, $c = 16$:
+      - $N = 28 + 16 = 44$ (an even number).
+      - The median is the average of the 22nd and 23rd students.
+      - The 22nd student has a score of $3$, while the 23rd student has a score of $4$.
+      - The median is $\frac{3 + 4}{2} = 3.5$, which is not $3$.
+  
+      Test the next largest choice, $c = 15$:
+      - $N = 28 + 15 = 43$ (an odd number).
+      - The median is the $\frac{43 + 1}{2} = 22$nd student.
+      - The 22nd student has a score of $3$, so the median is exactly $3$.
+  
+      Thus, the greatest possible value of $c$ is $15$.
+    verify:
+      fn: |-
+        c => {
+          const getMedian = k => {
+            const list = [];
+            for (let i = 0; i < 4; i++) list.push(1);
+            for (let i = 0; i < 7; i++) list.push(2);
+            for (let i = 0; i < 11; i++) list.push(3);
+            for (let i = 0; i < k; i++) list.push(4);
+            for (let i = 0; i < 6; i++) list.push(5);
+            const n = list.length;
+            if (n % 2 === 1) return list[(n - 1) / 2];
+            return (list[n / 2 - 1] + list[n / 2]) / 2;
+          };
+          return getMedian(c) === 3 && getMedian(c + 1) !== 3;
+        }
+      values:
+        A: 11
+        B: 14
+        C: 15
+        D: 16
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-psd-ovd-0006
+    rev: 1
+    difficulty: 1
+    timeSec: 35
+    format: mcq
+    stem: |-
+      The table shows the number of books read over the summer by a group of $15$ students.
+  
+      $$\begin{array}{|c|c|}
+      \hline
+      \text{Books Read} & \text{Frequency} \\
+      \hline
+      2 & 3 \\
+      3 & 5 \\
+      4 & 4 \\
+      5 & 3 \\
+      \hline
+      \end{array}$$
+  
+      What is the median number of books read by the students?
+    choices:
+      - id: A
+        text: "3"
+      - id: B
+        text: "3.5"
+      - id: C
+        text: "4"
+      - id: D
+        text: "4.5"
+    answer: A
+    shortcut:
+      technique: target-the-ask
+      trick: "With 15 values, find the 8th ordered value using cumulative frequencies: $3 + 5 = 8$, so the 8th value is 3."
+      steps:
+        - Median position is $(15 + 1) / 2 = 8$.
+        - "Accumulate frequencies: $3$ values of $2$, then $5$ values of $3$ (covers positions $4$ through $8$)."
+        - The 8th value is $3$.
+      trap: Averaging the middle two category values $(3 + 4)/2 = 3.5$ without counting frequencies.
+      trapChoice: B
+    distractors:
+      B: Averaged the two middle category values (3 and 4) to get 3.5 instead of finding the 8th observation.
+      C: Found the 9th observation or assumed the median falls in the 4-book category.
+      D: Averaged the middle frequencies (4 and 5) instead of finding the value of the median data point.
+    explanation: |-
+      To find the median of a dataset of $n = 15$ values arranged in ascending order, locate the $\frac{n + 1}{2} = \frac{15 + 1}{2} = 8\text{th}$ value.
+  
+      Use cumulative frequencies to locate the 8th value:
+      - Books read = $2$: $3$ students (values $1$ to $3$)
+      - Books read = $3$: $5$ students (values $4$ to $8$)
+  
+      The 8th value is $3$. Therefore, the median number of books read is $3$.
+    verify:
+      fn: ans => { const table = [[2, 3], [3, 5], [4, 4], [5, 3]]; const expanded = []; for (const [val, freq] of table) { for (let i = 0; i < freq; i++) expanded.push(val); } const median = expanded[Math.floor(expanded.length / 2)]; return Number(ans) === median; }
+      values:
+        A: 3
+        B: 3.5
+        C: 4
+        D: 4.5
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-psd-ovd-0007
+    rev: 1
+    difficulty: 3
+    timeSec: 65
+    format: grid
+    stem: A dataset contains $7$ distinct positive integers. The median of the dataset is $24$, the mean is $28$, and the smallest integer in the dataset is $14$. What is the greatest possible integer that could be in this dataset?
+    answer:
+      value: "76"
+      accept:
+        - "76"
+    shortcut:
+      technique: mean-sum-product
+      trick: "Total sum is $7 \\times 28 = 196$. To maximize the largest value, minimize all other distinct values: $14 + 15 + 16 + 24 + 25 + 26 = 120$. Then $196 - 120 = 76$."
+      steps:
+        - "Find the total sum: $7 \\times 28 = 196$."
+        - "Minimize the first six distinct integers: $14 + 15 + 16 + 24 + 25 + 26 = 120$."
+        - "Subtract from total: $196 - 120 = 76$."
+      trap: Assuming the numbers do not have to be distinct and setting $x_2 = x_3 = 14$ and $x_5 = x_6 = 24$, giving $196 - 114 = 82$.
+    explanation: |-
+      Let the $7$ distinct positive integers in ascending order be $x_1 < x_2 < x_3 < x_4 < x_5 < x_6 < x_7$.
+  
+      From the given information:
+      - The smallest integer is $x_1 = 14$.
+      - In an ordered list of $7$ values, the median is the 4th value: $x_4 = 24$.
+      - The sum of all $7$ integers is $\text{Mean} \times n = 28 \times 7 = 196$.
+  
+      To make the largest integer $x_7$ as large as possible, we must make the other six integers as small as possible while ensuring all $7$ values remain distinct integers:
+      - Since $x_1 = 14$, the smallest possible values for $x_2$ and $x_3$ are $x_2 = 15$ and $x_3 = 16$.
+      - Since $x_4 = 24$, the smallest possible values for $x_5$ and $x_6$ are $x_5 = 25$ and $x_6 = 26$.
+  
+      Calculate the sum of the minimal values for the first six integers:
+      $$14 + 15 + 16 + 24 + 25 + 26 = 120$$
+  
+      Subtract this sum from the total sum of $196$ to find the maximum possible value of $x_7$:
+      $$x_7 = 196 - 120 = 76$$
+  
+      Since $76 > 26$, all $7$ integers are distinct, and the greatest possible integer in the dataset is $76$.
+    verify:
+      fn: ans => ans === 7 * 28 - (14 + 15 + 16 + 24 + 25 + 26)
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-psd-ovd-0008
+    rev: 1
+    difficulty: 4
+    timeSec: 65
+    format: mcq
+    stem: Dataset A consists of 25 integers with a median of $40$ and a range of $30$. The minimum value in Dataset A is $22$. Dataset B is formed by adding the integer $18$ to Dataset A, resulting in a dataset of 26 integers. Which of the following statements must be true?
+    choices:
+      - id: A
+        text: The median of Dataset B is less than the median of Dataset A.
+      - id: B
+        text: The mean of Dataset B is greater than the mean of Dataset A.
+      - id: C
+        text: The range of Dataset B is 34.
+      - id: D
+        text: The standard deviation of Dataset B is less than the standard deviation of Dataset A.
+    answer: C
+    shortcut:
+      technique: target-the-ask
+      trick: "Find the maximum of Dataset A from its range and minimum, then calculate the new range using the new minimum: $(22 + 30) - 18 = 34$."
+      steps:
+        - "Find the maximum of Dataset A: $\\text{Max} = 22 + 30 = 52$."
+        - Identify the new minimum of Dataset B, which is $18$ since $18 < 22$.
+        - "Calculate the new range: $52 - 18 = 34$."
+      trap: Assuming that inserting a value below the median must decrease the median, forgetting that duplicate values at the median can keep it the same.
+      trapChoice: A
+    distractors:
+      A: Assumes adding a number below the median always lowers the median, but if both the 12th and 13th values of Dataset A equal 40, the median of Dataset B remains 40.
+      B: Incorrectly predicts that adding a smaller data value increases the mean; since 18 is less than every value in Dataset A, it strictly decreases the mean.
+      D: Confuses sample size with spread, assuming adding a data point always reduces standard deviation; adding an extreme low value increases overall dispersion.
+    explanation: |-
+      To determine which statement must be true, analyze the summary statistics of both datasets.
+  
+      For Dataset A, the range is the difference between the maximum and minimum values:
+  
+      $$\text{Range} = \text{Max} - \text{Min}$$
+      $$30 = \text{Max} - 22 \implies \text{Max} = 52$$
+  
+      Dataset B is formed by adding $18$ to Dataset A. Since $18 < 22$, the new minimum value of Dataset B is $18$. The maximum value remains unchanged at $52$.
+  
+      Now calculate the range of Dataset B:
+  
+      $$\text{Range}_B = 52 - 18 = 34$$
+  
+      Thus, statement C must be true.
+  
+      Statement A is not necessarily true: if the 12th and 13th values of Dataset A are both $40$, inserting $18$ shifts these to the 13th and 14th positions in Dataset B, meaning the median remains $\frac{40 + 40}{2} = 40$. Statement B is false because adding a value smaller than the minimum lowers the mean. Statement D is false because adding an extreme low value increases data dispersion.
+    verify:
+      fn: "v => { const data = typeof v === 'string' ? JSON.parse(v) : v; const maxA = 22 + 30; const minB = Math.min(22, 18); const expectedRange = maxA - minB; return data.type === 'range' && approx(data.val, expectedRange); }"
+      values:
+        A:
+          type: median
+          val: null
+        B:
+          type: mean
+          val: null
+        C:
+          type: range
+          val: 34
+        D:
+          type: sd
+          val: null
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null

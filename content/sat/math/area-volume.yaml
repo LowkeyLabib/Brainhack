@@ -1,0 +1,429 @@
+exam: sat
+section: math
+domain: geometry-trig
+skill: area-volume
+items:
+  - id: sat-m-geo-areavo-0001
+    rev: 1
+    difficulty: 1
+    timeSec: 35
+    format: mcq
+    stem: A right rectangular prism has a length of $8\text{ cm}$, a width of $5\text{ cm}$, and a height of $6\text{ cm}$. What is the volume, in cubic centimeters, of the prism?
+    choices:
+      - id: A
+        text: "38"
+      - id: B
+        text: "118"
+      - id: C
+        text: "236"
+      - id: D
+        text: "240"
+    answer: D
+    shortcut:
+      technique: target-the-ask
+      trick: "Multiply length, width, and height directly to find volume: $8 \\times 5 \\times 6 = 240$."
+      steps:
+        - "Identify the formula for volume: $V = \\ell w h$"
+        - Compute $8 \times 5 \times 6 = 240$
+      trap: Calculating the total surface area $2(\ell w + \ell h + w h) = 236$ instead of volume.
+      trapChoice: C
+    distractors:
+      A: Calculated twice the sum of the three dimensions $2(8 + 5 + 6) = 38$ instead of multiplying them.
+      B: Calculated the sum of the areas of three unique faces ($40 + 30 + 48 = 118$), which is only half the surface area.
+      C: Calculated the total surface area $2(8 \cdot 5 + 5 \cdot 6 + 8 \cdot 6) = 236$ instead of the volume.
+    explanation: |-
+      To find the volume of a right rectangular prism, multiply its length, width, and height:
+  
+      $$V = \ell w h$$
+  
+      Substitute the given values:
+  
+      $$V = (8)(5)(6) = 240$$
+  
+      The volume of the prism is $240\text{ cm}^3$.
+    verify:
+      fn: v => approx(8 * 5 * 6, v)
+      values:
+        A: 38
+        B: 118
+        C: 236
+        D: 240
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-geo-areavo-0002
+    rev: 1
+    difficulty: 1
+    timeSec: 40
+    format: grid
+    stem: A right circular cylinder has a base radius of $4\text{ inches}$ and a height of $9\text{ inches}$. The volume of the cylinder is $k\pi\text{ cubic inches}$, where $k$ is a constant. What is the value of $k$?
+    answer:
+      value: "144"
+      accept:
+        - "144"
+    shortcut:
+      technique: target-the-ask
+      trick: Drop $\pi$ and compute $r^2 h = 4^2 \times 9 = 144$.
+      steps:
+        - "Square the radius: $4^2 = 16$"
+        - "Multiply by the height: $16 \\times 9 = 144$"
+      trap: Multiplying radius by height without squaring ($4 \times 9 = 36$) or using diameter instead of radius.
+    explanation: |-
+      The volume of a right circular cylinder is given by the formula:
+  
+      $$V = \pi r^2 h$$
+  
+      Substitute $r = 4$ and $h = 9$ into the formula:
+  
+      $$V = \pi (4)^2 (9) = \pi (16)(9) = 144\pi$$
+  
+      The problem states that the volume is $k\pi$. Therefore, $k = 144$.
+    verify:
+      fn: k => approx(Math.PI * 4 * 4 * 9, k * Math.PI)
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-geo-areavo-0003
+    rev: 1
+    difficulty: 3
+    timeSec: 50
+    format: mcq
+    stem: Two similar rectangular prisms, Prism X and Prism Y, have volumes of $54\text{ cubic centimeters}$ and $128\text{ cubic centimeters}$, respectively. If the surface area of Prism X is $90\text{ square centimeters}$, what is the surface area, in square centimeters, of Prism Y?
+    choices:
+      - id: A
+        text: "120"
+      - id: B
+        text: "160"
+      - id: C
+        text: "213"
+      - id: D
+        text: "512"
+    answer: B
+    shortcut:
+      technique: similar-solid-scaling
+      trick: Take the cube root of the volume ratio to get the length ratio, then square it for area.
+      steps:
+        - "Volume ratio: $\\frac{128}{54} = \\frac{64}{27} = k^3 \\implies k = \\frac{4}{3}$"
+        - "Area ratio: $k^2 = \\left(\\frac{4}{3}\\right)^2 = \\frac{16}{9}$"
+        - "Surface area of Prism Y: $90 \\times \\frac{16}{9} = 160$"
+      trap: "Applying the linear scale factor $k = \\frac{4}{3}$ directly to area: $90 \\times \\frac{4}{3} = 120$."
+      trapChoice: A
+    distractors:
+      A: Multiplied the surface area by the linear scale factor $\frac{4}{3}$ instead of squaring it to $\frac{16}{9}$.
+      C: Scaled the surface area directly by the volume ratio $\frac{128}{54} \approx 2.37$, giving approximately $213$.
+      D: Multiplied the volume of Prism Y by 4 or made an arithmetic scaling error.
+    explanation: |-
+      For any two similar three-dimensional solids, if the linear scale factor is $k$, their surface areas scale by $k^2$ and their volumes scale by $k^3$.
+  
+      First, find the ratio of their volumes:
+  
+      $$\frac{V_Y}{V_X} = \frac{128}{54} = \frac{64}{27}$$
+  
+      Since this ratio equals $k^3$:
+  
+      $$k^3 = \frac{64}{27} \implies k = \sqrt[3]{\frac{64}{27}} = \frac{4}{3}$$
+  
+      Next, the ratio of their surface areas is $k^2$:
+  
+      $$\frac{SA_Y}{SA_X} = k^2 = \left(\frac{4}{3}\right)^2 = \frac{16}{9}$$
+  
+      Multiply the surface area of Prism X by this ratio to find the surface area of Prism Y:
+  
+      $$SA_Y = 90 \times \frac{16}{9} = 160\text{ cm}^2$$
+    verify:
+      fn: sa => { const k = Math.cbrt(128 / 54); return approx(90 * k * k, sa); }
+      values:
+        A: 120
+        B: 160
+        C: 213
+        D: 512
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-geo-areavo-0004
+    rev: 1
+    difficulty: 3
+    timeSec: 60
+    format: grid
+    stem: A solid metal sculpture is in the shape of a right pyramid with a square base. The length of each side of the square base is $9\text{ centimeters}$, and the height of the pyramid is $14\text{ centimeters}$. The metal has a uniform density of $8.5\text{ grams per cubic centimeter}$. What is the total mass, in grams, of the sculpture?
+    answer:
+      value: "3213"
+      accept:
+        - "3213"
+    shortcut:
+      technique: density-mass-volume
+      trick: Compute volume as $\frac{1}{3}(81)(14) = 378$, then multiply by density $8.5$ to get $3213$.
+      steps:
+        - Base area $B = 9^2 = 81$
+        - Pyramid volume $V = \frac{1}{3} \times 81 \times 14 = 378$
+        - Mass $= 378 \times 8.5 = 3213$
+      trap: Omitting the $\frac{1}{3}$ factor in the pyramid volume, leading to $1134 \times 8.5 = 9639$.
+    explanation: |-
+      To find the mass of the sculpture, first calculate the volume of the pyramid using the formula:
+  
+      $$V = \frac{1}{3}Bh$$
+  
+      where $B$ is the area of the base and $h$ is the height.
+  
+      Since the base is a square with side length $9\text{ cm}$:
+  
+      $$B = 9^2 = 81\text{ cm}^2$$
+  
+      Now calculate the volume with $h = 14\text{ cm}$:
+  
+      $$V = \frac{1}{3}(81)(14) = 27 \times 14 = 378\text{ cm}^3$$
+  
+      Finally, multiply the volume by the density to find the total mass:
+  
+      $$\text{Mass} = \text{Density} \times \text{Volume} = 8.5 \times 378 = 3213\text{ grams}$$
+    verify:
+      fn: m => approx((1/3) * 9 * 9 * 14 * 8.5, m)
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-geo-areavo-0005
+    rev: 1
+    difficulty: 3
+    timeSec: 60
+    format: mcq
+    stem: A closed right circular cylinder has a height of $10\text{ centimeters}$ and a total surface area of $192\pi\text{ square centimeters}$. What is the radius, in centimeters, of the base of the cylinder?
+    choices:
+      - id: A
+        text: "4"
+      - id: B
+        text: "6"
+      - id: C
+        text: "8"
+      - id: D
+        text: "16"
+    answer: B
+    shortcut:
+      technique: backsolve
+      trick: Test the answer choices in the factored surface area formula $SA = 2\pi r(r + h)$ to skip solving a quadratic.
+      steps:
+        - "Simplify the formula with $h = 10$: $2\\pi r(r + 10) = 192\\pi \\implies r(r + 10) = 96$"
+        - "Test choice B ($r = 6$): $6(6 + 10) = 6(16) = 96$, which matches immediately."
+      trap: Forgetting the second base and calculating surface area as $\pi r^2 + 2\pi rh = 192\pi$ yields $r^2 + 20r - 192 = 0$, giving choice C ($r = 8$).
+      trapChoice: C
+    distractors:
+      A: Identified the factor pair $4 \times 24 = 96$ and assumed $r = 4$, overlooking that the difference between 24 and 4 is 20 rather than 10.
+      C: Calculated surface area using only one circular base ($\pi r^2 + 2\pi rh = 192\pi$), resulting in $r^2 + 20r - 192 = 0$ and $r = 8$.
+      D: Solved the quadratic equation $r^2 + 10r - 96 = 0$ but reversed the signs of the factors, taking the positive root of $(r - 16)(r + 6) = 0$.
+    explanation: |-
+      The total surface area of a closed right circular cylinder is the sum of the areas of its two circular bases and its lateral surface area:
+  
+      $$SA = 2\pi r^2 + 2\pi rh$$
+  
+      Substitute the given values $SA = 192\pi$ and $h = 10$:
+  
+      $$192\pi = 2\pi r^2 + 2\pi r(10)$$
+  
+      Divide the entire equation by $2\pi$:
+  
+      $$96 = r^2 + 10r$$
+  
+      Rearrange into standard quadratic form:
+  
+      $$r^2 + 10r - 96 = 0$$
+  
+      Factor the quadratic expression by finding two numbers that multiply to $-96$ and add to $10$. These numbers are $16$ and $-6$:
+  
+      $$(r + 16)(r - 6) = 0$$
+  
+      This gives $r = -16$ or $r = 6$. Because a length must be positive, the radius of the base is $6\text{ centimeters}$.
+    verify:
+      fn: r => approx(2 * Math.PI * r * r + 2 * Math.PI * r * 10, 192 * Math.PI)
+      values:
+        A: 4
+        B: 6
+        C: 8
+        D: 16
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-geo-areavo-0006
+    rev: 1
+    difficulty: 4
+    timeSec: 70
+    format: mcq
+    stem: Two similar solid right pyramids, Pyramid A and Pyramid B, are made of the same uniform stone. The total surface area of Pyramid B is $2.25$ times the total surface area of Pyramid A. If the mass of Pyramid A is $32\text{ kilograms}$, what is the mass, in kilograms, of Pyramid B?
+    choices:
+      - id: A
+        text: "48"
+      - id: B
+        text: "72"
+      - id: C
+        text: "108"
+      - id: D
+        text: "162"
+    answer: C
+    shortcut:
+      technique: similar-solid-scaling
+      trick: Take the square root of the surface area ratio to get linear ratio $k$, then scale mass by $k^3$.
+      steps:
+        - "Linear ratio: $k = \\sqrt{2.25} = 1.5$"
+        - "Volume (and mass) ratio: $k^3 = (1.5)^3 = 3.375$"
+        - "Mass of Pyramid B: $32 \\times 3.375 = 108$"
+      trap: Scaling mass directly by the surface area ratio $2.25$ gives $32 \times 2.25 = 72$, forgetting that mass scales with volume ($k^3$).
+      trapChoice: B
+    distractors:
+      A: Scaled mass by the linear ratio $k = \sqrt{2.25} = 1.5$ instead of the volume ratio $k^3$, obtaining $32 \times 1.5 = 48$.
+      B: Multiplied the mass directly by the surface area ratio $2.25$, assuming mass scales with surface area rather than volume.
+      D: Squared the surface area ratio ($2.25^2 = 5.0625$), incorrectly assuming volume is the square of surface area, obtaining $32 \times 5.0625 = 162$.
+    explanation: |-
+      For any two similar three-dimensional solids with linear scale factor $k$:
+      - The ratio of any corresponding linear dimensions (lengths, heights, perimeters) is $k$.
+      - The ratio of their surface areas is $k^2$.
+      - The ratio of their volumes is $k^3$.
+  
+      We are given that the surface area of Pyramid B is $2.25$ times that of Pyramid A, so:
+  
+      $$k^2 = 2.25 \implies k = \sqrt{2.25} = 1.5$$
+  
+      The volume ratio between Pyramid B and Pyramid A is:
+  
+      $$k^3 = (1.5)^3 = 3.375$$
+  
+      Because both pyramids are made of the same uniform stone, their density is constant. Since $\text{Mass} = \text{Density} \times \text{Volume}$, mass is directly proportional to volume. Therefore, the mass of Pyramid B is $3.375$ times the mass of Pyramid A:
+  
+      $$\text{Mass}_B = 32 \times 3.375 = 108\text{ kilograms}$$
+    verify:
+      fn: m => approx(m, 32 * Math.pow(Math.sqrt(2.25), 3))
+      values:
+        A: 48
+        B: 72
+        C: 108
+        D: 162
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-geo-areavo-0007
+    rev: 1
+    difficulty: 4
+    timeSec: 75
+    format: mcq
+    stem: A container in the shape of a hemisphere with an inside radius of $6\text{ inches}$ is completely filled with water. All the water is poured into an empty container in the shape of a right circular cone with an inside base radius of $6\text{ inches}$ and a height of $h\text{ inches}$. If the water fills the cone completely to capacity without overflowing, what is the value of $h$?
+    choices:
+      - id: A
+        text: "4"
+      - id: B
+        text: "8"
+      - id: C
+        text: "12"
+      - id: D
+        text: "24"
+    answer: C
+    shortcut:
+      technique: target-the-ask
+      trick: Equate the two volume formulas algebraically first so shared factors cancel out before doing arithmetic.
+      steps:
+        - "Set the volumes equal: $\\frac{2}{3}\\pi r^3 = \\frac{1}{3}\\pi r^2 h$"
+        - Divide both sides by $\frac{1}{3}\pi r^2$ to get $h = 2r$
+        - Substitute $r = 6$ to get $h = 2(6) = 12$
+      trap: Using the full sphere formula $\frac{4}{3}\pi r^3$ instead of halving it for a hemisphere doubles the volume and leads to $h = 24$.
+      trapChoice: D
+    distractors:
+      A: Omitted the $\frac{1}{3}$ factor in the cone volume formula, treating the container as a cylinder and solving $36\pi h = 144\pi$ to get $h = 4$.
+      B: Used the full sphere formula instead of a hemisphere and also omitted the $\frac{1}{3}$ factor in the cone formula, solving $36\pi h = 288\pi$ to get $h = 8$.
+      D: Calculated the volume of a full sphere instead of a hemisphere, solving $12\pi h = 288\pi$ to get $h = 24$.
+    explanation: |-
+      The volume of a sphere of radius $r$ is given by $V = \frac{4}{3}\pi r^3$. A hemisphere has half this volume:
+  
+      $$V_{\text{hemi}} = \frac{1}{2}\left(\frac{4}{3}\pi r^3\right) = \frac{2}{3}\pi r^3$$
+  
+      Substitute $r = 6\text{ inches}$:
+  
+      $$V_{\text{hemi}} = \frac{2}{3}\pi (6)^3 = \frac{2}{3}\pi (216) = 144\pi\text{ cubic inches}$$
+  
+      The volume of a right circular cone with radius $r$ and height $h$ is:
+  
+      $$V_{\text{cone}} = \frac{1}{3}\pi r^2 h$$
+  
+      Substitute $r = 6\text{ inches}$:
+  
+      $$V_{\text{cone}} = \frac{1}{3}\pi (6)^2 h = 12\pi h\text{ cubic inches}$$
+  
+      Since the water completely fills the cone without overflowing, the two volumes must be equal:
+  
+      $$12\pi h = 144\pi$$
+  
+      Divide both sides by $12\pi$:
+  
+      $$h = 12$$
+    verify:
+      fn: h => approx((1 / 3) * Math.PI * 6 * 6 * h, 0.5 * (4 / 3) * Math.PI * Math.pow(6, 3))
+      values:
+        A: 4
+        B: 8
+        C: 12
+        D: 24
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-geo-areavo-0008
+    rev: 1
+    difficulty: 2
+    timeSec: 45
+    format: mcq
+    stem: A right circular cone has a base diameter of $12\text{ centimeters}$ and a height of $10\text{ centimeters}$. What is the volume, in cubic centimeters, of the cone?
+    choices:
+      - id: A
+        text: $40\pi$
+      - id: B
+        text: $120\pi$
+      - id: C
+        text: $360\pi$
+      - id: D
+        text: $480\pi$
+    answer: B
+    shortcut:
+      technique: halve-diameter-first
+      trick: "Halve the diameter to get radius $r = 6$ before using the cone formula: $V = \\frac{1}{3}\\pi(6^2)(10) = 120\\pi$."
+      steps:
+        - "Find the radius: $r = \\frac{12}{2} = 6$."
+        - "Calculate volume: $V = \\frac{1}{3}\\pi(6^2)(10) = \\frac{1}{3}\\pi(36)(10) = 120\\pi$."
+      trap: Plugging diameter $12$ into the formula gives $\frac{1}{3}\pi(12^2)(10) = 480\pi$.
+      trapChoice: D
+    distractors:
+      A: "Forgot to square the radius and used the diameter: $\\frac{1}{3}\\pi(12)(10) = 40\\pi$."
+      C: "Omitted the factor of $\\frac{1}{3}$, calculating the volume of a cylinder with the same base and height: $\\pi(6^2)(10) = 360\\pi$."
+      D: Used the diameter of $12\text{ cm}$ instead of the radius of $6\text{ cm}$ in the formula, giving $\frac{1}{3}\pi(12^2)(10) = 480\pi$.
+    explanation: |-
+      First, determine the radius of the cone's circular base. The radius is half the diameter:
+  
+      $$r = \frac{12}{2} = 6\text{ cm}$$
+  
+      The formula for the volume $V$ of a right circular cone with radius $r$ and height $h$ is:
+  
+      $$V = \frac{1}{3}\pi r^2 h$$
+  
+      Substitute $r = 6$ and $h = 10$ into the formula:
+  
+      $$V = \frac{1}{3}\pi (6)^2 (10) = \frac{1}{3}\pi (36)(10) = 120\pi$$
+  
+      Therefore, the volume of the cone is $120\pi\text{ cubic centimeters}$.
+    verify:
+      fn: v => approx((1 / 3) * Math.PI * Math.pow(12 / 2, 2) * 10, v * Math.PI)
+      values:
+        A: 40
+        B: 120
+        C: 360
+        D: 480
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null

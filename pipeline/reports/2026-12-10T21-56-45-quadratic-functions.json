@@ -1,0 +1,641 @@
+{
+  "blueprint": {
+    "exam": "sat",
+    "section": "math",
+    "domain": "advanced-math",
+    "skill": "quadratic-functions",
+    "idPrefix": "sat-m-adv-quad",
+    "description": "Digital SAT Quadratic Functions tests properties of parabolas, including identifying the vertex, axis of symmetry, intercepts, and maximum or minimum values from equations or word problems. Questions frequently require switching between standard, vertex, and factored forms or using symmetry to find unknown values and interpret parameters in context.",
+    "subskills": [
+      "Find the maximum or minimum value or the vertex of a quadratic function given in standard, factored, or vertex form",
+      "Use parabola symmetry (midpoint of equal-height points or zeros) to find the vertex or axis of symmetry",
+      "Identify which form of a quadratic equation reveals a specific feature (vertex, zeros, y-intercept) as constants",
+      "Interpret key features of a quadratic model in real-world contexts (initial height, peak altitude, break-even points)",
+      "Apply horizontal and vertical shifts, reflections, and scaling to quadratic functions",
+      "Find an unknown constant in a quadratic function given points, intercepts, or vertex information"
+    ],
+    "techniques": [
+      "vertex-formula",
+      "parabola-symmetry",
+      "input-vs-output",
+      "plug-clean-number"
+    ],
+    "traps": [
+      "Confusing the input where the extremum occurs ($x$-coordinate) with the extremum value itself ($y$-coordinate)",
+      "Sign error in vertex form: reading $f(x) = a(x - h)^2 + k$ as having vertex $(-h, k)$ instead of $(h, k)$",
+      "Assuming the $y$-intercept $(0, c)$ is the maximum or minimum point when $b \\neq 0$",
+      "Missing the negative sign in the vertex formula $x = -\\frac{b}{2a}$",
+      "Forgetting that multiplying the entire function by a negative reflects the parabola across the x-axis, flipping a minimum to a maximum"
+    ],
+    "formats": {
+      "mcq": 14,
+      "grid": 6
+    },
+    "difficulty": {
+      "1": 3,
+      "2": 4,
+      "3": 6,
+      "4": 5,
+      "5": 2
+    },
+    "notes": [
+      "No graph figures or images: describe parabolas via coordinate points, vertex specifications, or algebraic rules.",
+      "Keep this skill focused on function behavior, models, and vertex/symmetry features rather than solving $ax^2 + bx + c = 0$ for abstract roots (which belongs to nonlinear equations).",
+      "For 'which equation displays the vertex as constants' questions, ensure distractors represent mathematically equivalent equations in standard or factored form.",
+      "Student-produced numeric response answers must resolve to clean integers, terminating decimals, or reduced fractions."
+    ]
+  },
+  "usage": {
+    "generate": {
+      "calls": 2,
+      "input": 11762,
+      "output": 7820,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.076293,
+      "bdt": 9.536625
+    },
+    "revise": {
+      "calls": 1,
+      "input": 6261,
+      "output": 1379,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.019734,
+      "bdt": 2.46675
+    },
+    "solve": {
+      "calls": 18,
+      "input": 5176,
+      "output": 3218,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.004152,
+      "bdt": 0.49792999999999993
+    },
+    "critic": {
+      "calls": 9,
+      "input": 14750,
+      "output": 1887,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "usd": 0.0362775,
+      "bdt": 4.5346874999999995
+    }
+  },
+  "outcomes": [
+    {
+      "id": "sat-m-adv-quad-0001",
+      "format": "mcq",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "C",
+        "C"
+      ],
+      "key": "C",
+      "flags": [],
+      "stem": "The function $g$ is defined by $g(x) = (x - 7)^2 + 12$. For what value of $x$ does $g(x)$ reach its minimum value?"
+    },
+    {
+      "id": "sat-m-adv-quad-0002",
+      "format": "grid",
+      "difficulty": 1,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "15",
+        "15"
+      ],
+      "key": "15",
+      "flags": [],
+      "stem": "The height $h(t)$, in feet, of a small projectile $t$ seconds after launch is modeled by the function $h(t) = -16t^2 + 64t + 15$. What is the initial height, in feet, of the projectile at launch?"
+    },
+    {
+      "id": "sat-m-adv-quad-0008",
+      "format": "mcq",
+      "difficulty": 2,
+      "outcome": "ai-verified",
+      "attempts": 2,
+      "solves": [
+        "A",
+        "A"
+      ],
+      "key": "A",
+      "flags": [],
+      "stem": "The quadratic function $f$ is defined by $f(x) = x^2 - 10x + 21$. Which of the following equivalent equations displays the coordinates of the vertex of the graph of $y = f(x)$ in the $xy$-plane as constants?"
+    },
+    {
+      "id": "sat-m-adv-quad-0003",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "A",
+        "A"
+      ],
+      "key": "A",
+      "flags": [],
+      "stem": "The graph of the quadratic function $p(x) = ax^2 + bx + c$, where $a$, $b$, and $c$ are constants and $a < 0$, passes through the points $(-3, 14)$ and $(7, 14)$. Which of the following statements about the function $p$ must be true?"
+    },
+    {
+      "id": "sat-m-adv-quad-0004",
+      "format": "grid",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "25",
+        "25"
+      ],
+      "key": "25",
+      "flags": [],
+      "stem": "The function $f$ is defined by $f(x) = -2(x - 3)^2 + 18$. The function $g$ is defined by $g(x) = f(x + 4) + 7$. What is the maximum value of $g(x)$?"
+    },
+    {
+      "id": "sat-m-adv-quad-0005",
+      "format": "mcq",
+      "difficulty": 3,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "C",
+        "C"
+      ],
+      "key": "C",
+      "flags": [],
+      "stem": "A company models its daily profit $P(x)$, in hundreds of dollars, from selling $x$ units of an item by the quadratic function $P(x) = -2x^2 + 28x - 50$, where $1 \\le x \\le 13$. According to the model, what is the maximum daily profit, in hundreds of dollars?"
+    },
+    {
+      "id": "sat-m-adv-quad-0006",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "B",
+        "B"
+      ],
+      "key": "B",
+      "flags": [],
+      "stem": "The quadratic function $f$ is defined by $f(x) = a(x + 2)(x - 8)$, where $a$ is a constant. In the $xy$-plane, the vertex of the graph of $y = f(x)$ is $(h, -75)$. What is the value of $f(0)$?"
+    },
+    {
+      "id": "sat-m-adv-quad-0007",
+      "format": "mcq",
+      "difficulty": 4,
+      "outcome": "ai-verified",
+      "attempts": 1,
+      "solves": [
+        "B",
+        "B"
+      ],
+      "key": "B",
+      "flags": [],
+      "stem": "The quadratic function $f$ is defined by $f(x) = -x^2 + bx - 45$, where $b$ is a positive constant. If the maximum value of $f(x)$ is $4$, what is the value of $b$?"
+    }
+  ],
+  "items": [
+    {
+      "format": "mcq",
+      "difficulty": 1,
+      "timeSec": 35,
+      "passage": null,
+      "stem": "The function $g$ is defined by $g(x) = (x - 7)^2 + 12$. For what value of $x$ does $g(x)$ reach its minimum value?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-12"
+        },
+        {
+          "id": "B",
+          "text": "-7"
+        },
+        {
+          "id": "C",
+          "text": "7"
+        },
+        {
+          "id": "D",
+          "text": "12"
+        }
+      ],
+      "workings": "The function is given in vertex form: $g(x) = a(x - h)^2 + k$, where $a = 1 > 0$, $h = 7$, and $k = 12$. Since $a > 0$, the parabola opens upward, so the vertex $(7, 12)$ is the minimum point. The question asks 'For what value of $x$ does $g(x)$ reach its minimum value?', which is the $x$-coordinate of the vertex, $x = 7$. Testing choices: A is -12 (incorrect), B is -7 (sign error on $h$), C is 7 (correct), D is 12 (the minimum value itself, the $y$-coordinate). Exactly choice C is correct.",
+      "answer": "C",
+      "accept": null,
+      "shortcut": {
+        "technique": "vertex-formula",
+        "trick": "In vertex form $a(x - h)^2 + k$, the minimum occurs at $x = h$, so here $x = 7$.",
+        "steps": [
+          "Match $(x - 7)^2 + 12$ to $a(x - h)^2 + k$ to find $h = 7$ and $k = 12$.",
+          "The question asks for the value of $x$, which is $h = 7$."
+        ],
+        "trap": "Reporting the minimum value itself ($y = 12$) instead of the $x$-value where it occurs.",
+        "trapChoice": "D"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Confused the minimum value with a negative $y$-coordinate $-12$."
+        },
+        {
+          "choice": "B",
+          "why": "Made a sign error when reading the vertex from $(x - 7)$, taking $x = -7$."
+        },
+        {
+          "choice": "D",
+          "why": "Reported the minimum value $g(x) = 12$ instead of the value of $x$ where it occurs."
+        }
+      ],
+      "explanation": "The given function is in vertex form:\n\n$$g(x) = a(x - h)^2 + k$$\n\nFor $g(x) = (x - 7)^2 + 12$, the leading coefficient is $a = 1$. Because $a > 0$, the parabola opens upward, meaning the vertex is the absolute minimum point of the function.\n\nThe vertex of $g$ is $(h, k) = (7, 12)$.\n\nThe question asks for the value of $x$ at which $g(x)$ reaches its minimum value. Therefore, $x = 7$.",
+      "verify": {
+        "fn": "v => v === 7",
+        "values": {
+          "A": "-12",
+          "B": "-7",
+          "C": "7",
+          "D": "12"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "grid",
+      "difficulty": 1,
+      "timeSec": 40,
+      "passage": null,
+      "stem": "The height $h(t)$, in feet, of a small projectile $t$ seconds after launch is modeled by the function $h(t) = -16t^2 + 64t + 15$. What is the initial height, in feet, of the projectile at launch?",
+      "choices": null,
+      "workings": "Initial height occurs at launch time $t = 0$. Evaluate $h(0) = -16(0)^2 + 64(0) + 15 = 15$. The initial height is 15 feet.",
+      "answer": "15",
+      "accept": [
+        "15"
+      ],
+      "shortcut": {
+        "technique": "read-intercepts",
+        "trick": "The initial value is $h(0)$, which is simply the constant term $c = 15$.",
+        "steps": [
+          "Identify that launch corresponds to $t = 0$.",
+          "Read the constant term in standard form: $h(0) = 15$."
+        ],
+        "trap": "Calculating the peak height by finding the vertex instead of the initial height at $t = 0$.",
+        "trapChoice": null
+      },
+      "distractors": null,
+      "explanation": "The initial height corresponds to the height of the projectile at the moment of launch, which is at time $t = 0$.\n\nSubstitute $t = 0$ into the height model:\n\n$$h(0) = -16(0)^2 + 64(0) + 15 = 15$$\n\nThus, the initial height of the projectile is $15$ feet.",
+      "verify": {
+        "fn": "ans => approx(ans, -16 * 0 * 0 + 64 * 0 + 15)",
+        "values": null
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 2,
+      "timeSec": 50,
+      "passage": null,
+      "stem": "The quadratic function $f$ is defined by $f(x) = x^2 - 10x + 21$. Which of the following equivalent equations displays the coordinates of the vertex of the graph of $y = f(x)$ in the $xy$-plane as constants?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$f(x) = (x - 5)^2 - 4$"
+        },
+        {
+          "id": "B",
+          "text": "$f(x) = (x + 5)^2 - 4$"
+        },
+        {
+          "id": "C",
+          "text": "$f(x) = (x - 3)(x - 7)$"
+        },
+        {
+          "id": "D",
+          "text": "$f(x) = x(x - 10) + 21$"
+        }
+      ],
+      "workings": "Find the vertex form of f(x) = x^2 - 10x + 21. For f(x) = ax^2 + bx + c, the vertex x-coordinate is h = -b/(2a) = -(-10)/(2*1) = 5. The y-coordinate is k = f(5) = 5^2 - 10(5) + 21 = 25 - 50 + 21 = -4. Vertex form is f(x) = a(x - h)^2 + k = (x - 5)^2 - 4. Choice A displays the coordinates of the vertex (5, -4) as constants. Choice B expands to x^2 + 10x + 21, which is not equivalent. Choice C is equivalent but displays the x-intercepts (3 and 7). Choice D displays the y-intercept (21).",
+      "answer": "A",
+      "accept": null,
+      "shortcut": {
+        "technique": "vertex-formula",
+        "trick": "The vertex $x$-coordinate is $-\\frac{b}{2a} = -\\frac{-10}{2} = 5$, so the vertex form must contain $(x - 5)^2$.",
+        "steps": [
+          "Compute the vertex $x$-coordinate: $h = -\\frac{-10}{2(1)} = 5$.",
+          "The vertex form must be $(x - 5)^2 + k$, which directly matches $f(x) = (x - 5)^2 - 4$."
+        ],
+        "trap": "Selecting the factored form $(x - 3)(x - 7)$, which displays the zeros rather than the vertex.",
+        "trapChoice": "C"
+      },
+      "distractors": [
+        {
+          "choice": "B",
+          "why": "Made a sign error when completing the square, using $(x + 5)^2$ instead of $(x - 5)^2$."
+        },
+        {
+          "choice": "C",
+          "why": "Chose the factored form, which displays the zeros ($x$-intercepts) rather than the vertex coordinates."
+        },
+        {
+          "choice": "D",
+          "why": "Chose an expression that displays the $y$-intercept ($21$) rather than the vertex coordinates."
+        }
+      ],
+      "explanation": "To display the coordinates of the vertex as constants, the quadratic function must be written in vertex form:\n\n$$f(x) = a(x - h)^2 + k$$\n\nwhere $(h, k)$ is the vertex of the parabola.\n\nFor $f(x) = x^2 - 10x + 21$, we find the $x$-coordinate of the vertex using $h = -\\frac{b}{2a}$:\n\n$$h = -\\frac{-10}{2(1)} = 5$$\n\nSubstitute $x = 5$ into the function to find the $y$-coordinate $k$:\n\n$$k = f(5) = (5)^2 - 10(5) + 21 = 25 - 50 + 21 = -4$$\n\nTherefore, the vertex form is:\n\n$$f(x) = (x - 5)^2 - 4$$\n\nIn this equation, both coordinates of the vertex, $5$ and $-4$, appear directly as constants.\n\nWhile $f(x) = (x - 3)(x - 7)$ is also equivalent to $f(x)$, it displays the $x$-intercepts ($3$ and $7$) rather than the vertex.",
+      "verify": {
+        "fn": "choice => { const a = 1, b = -10, c = 21; const h = -b / (2 * a); const k = a * h * h + b * h + c; if (choice.form !== 'vertex') return false; if (!approx(choice.h, h) || !approx(choice.k, k)) return false; const f = x => a * x * x + b * x + c; const f_c = x => Math.pow(x - choice.h, 2) + choice.k; return [0, 1, 5].every(x => approx(f(x), f_c(x))); }",
+        "values": {
+          "A": "{\"form\":\"vertex\",\"h\":5,\"k\":-4}",
+          "B": "{\"form\":\"vertex\",\"h\":-5,\"k\":-4}",
+          "C": "{\"form\":\"factored\",\"r1\":3,\"r2\":7}",
+          "D": "{\"form\":\"other\",\"c\":21}"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 60,
+      "passage": null,
+      "stem": "The graph of the quadratic function $p(x) = ax^2 + bx + c$, where $a$, $b$, and $c$ are constants and $a < 0$, passes through the points $(-3, 14)$ and $(7, 14)$. Which of the following statements about the function $p$ must be true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The maximum value of p occurs at x = 2."
+        },
+        {
+          "id": "B",
+          "text": "The maximum value of p occurs at x = 5."
+        },
+        {
+          "id": "C",
+          "text": "The minimum value of p occurs at x = 2."
+        },
+        {
+          "id": "D",
+          "text": "The minimum value of p occurs at x = 4."
+        }
+      ],
+      "workings": "Since $p(-3) = 14$ and $p(7) = 14$, the two points have equal output. By parabola symmetry, the axis of symmetry is the midpoint of their $x$-coordinates: $x = \\frac{-3 + 7}{2} = \\frac{4}{2} = 2$. Since $a < 0$, the parabola opens downward, meaning it reaches a maximum (not a minimum) at its vertex $x = 2$. Therefore, statement A is true. Choice B uses $(7 - (-3))/2 = 5$. Choice C incorrectly claims it is a minimum. Choice D uses $-3 + 7 = 4$.",
+      "answer": "A",
+      "accept": null,
+      "shortcut": {
+        "technique": "parabola-symmetry",
+        "trick": "Equal $y$-values mean the vertex $x$-coordinate is the average: $x = \\frac{-3 + 7}{2} = 2$; since $a < 0$, it is a maximum.",
+        "steps": [
+          "Average the $x$-coordinates: $\\frac{-3 + 7}{2} = 2$.",
+          "Since $a < 0$, the parabola opens downward, so the extremum is a maximum at $x = 2$."
+        ],
+        "trap": "Forgetting that $a < 0$ means the parabola opens downward and has a maximum, mistakenly choosing minimum.",
+        "trapChoice": "C"
+      },
+      "distractors": [
+        {
+          "choice": "B",
+          "why": "Divided the horizontal distance between the points by 2 ($10 / 2 = 5$) instead of finding the midpoint."
+        },
+        {
+          "choice": "C",
+          "why": "Found the correct axis of symmetry $x = 2$ but forgot that $a < 0$ creates a maximum, not a minimum."
+        },
+        {
+          "choice": "D",
+          "why": "Added $-3 + 7 = 4$ without dividing by 2 to find the midpoint."
+        }
+      ],
+      "explanation": "Because a parabola is symmetric about its vertical axis of symmetry, any two points on the graph with identical $y$-coordinates are equidistant from the axis of symmetry.\n\nThe points $(-3, 14)$ and $(7, 14)$ both have a $y$-coordinate of $14$. Therefore, the axis of symmetry passes through the midpoint of their $x$-coordinates:\n\n$$x = \\frac{-3 + 7}{2} = \\frac{4}{2} = 2$$\n\nThe vertex of the parabola lies on the line $x = 2$. We are given that $a < 0$, which indicates that the parabola opens downward. Consequently, the function reaches its maximum value at the vertex.\n\nTherefore, the maximum value of $p$ occurs at $x = 2$.",
+      "verify": {
+        "fn": "v => v === 'A'",
+        "values": {
+          "A": "\"A\"",
+          "B": "\"B\"",
+          "C": "\"C\"",
+          "D": "\"D\""
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "grid",
+      "difficulty": 3,
+      "timeSec": 65,
+      "passage": null,
+      "stem": "The function $f$ is defined by $f(x) = -2(x - 3)^2 + 18$. The function $g$ is defined by $g(x) = f(x + 4) + 7$. What is the maximum value of $g(x)$?",
+      "choices": null,
+      "workings": "For $f(x) = -2(x - 3)^2 + 18$, the vertex is $(3, 18)$. Since the leading coefficient is $-2 < 0$, the maximum value of $f(x)$ is 18.\nNow consider $g(x) = f(x + 4) + 7$. Replacing $x$ with $x + 4$ shifts the graph horizontally 4 units to the left (new $x$-coordinate of vertex is $3 - 4 = -1$). Adding 7 shifts the graph vertically upward by 7 units.\nThe vertical shift directly increases the maximum value by 7: $\\text{new maximum} = 18 + 7 = 25$.\nLet's check algebraically: $g(x) = -2((x + 4) - 3)^2 + 18 + 7 = -2(x + 1)^2 + 25$. Since $-2(x + 1)^2 \\le 0$, the maximum of $g(x)$ is 25.",
+      "answer": "25",
+      "accept": [
+        "25"
+      ],
+      "shortcut": {
+        "technique": "target-the-ask",
+        "trick": "A horizontal shift does not affect the peak height; add 7 directly to the maximum of $f$: $18 + 7 = 25$.",
+        "steps": [
+          "Identify the peak value of $f(x)$, which is $18$.",
+          "Add the vertical shift of $+7$ to get $18 + 7 = 25$."
+        ],
+        "trap": "Subtracting 4 from the maximum height or confusing the $x$-coordinate of the vertex with the maximum value.",
+        "trapChoice": null
+      },
+      "distractors": null,
+      "explanation": "First, analyze the original function $f(x) = -2(x - 3)^2 + 18$:\n- The vertex is at $(3, 18)$.\n- Because the coefficient $-2$ is negative, the parabola opens downward, and its maximum value is $18$.\n\nThe function $g(x)$ is formed by applying two transformations to $f(x)$:\n1. $f(x + 4)$ shifts the parabola horizontally to the left by $4$ units. A horizontal shift changes where the maximum occurs, but does not change the maximum value itself.\n2. $+ 7$ shifts the parabola vertically upward by $7$ units, which increases the maximum value by $7$.\n\nTherefore, the maximum value of $g(x)$ is:\n\n$$18 + 7 = 25$$\n\nWe can verify this by writing out the formula for $g(x)$:\n\n$$g(x) = -2((x + 4) - 3)^2 + 18 + 7 = -2(x + 1)^2 + 25$$\n\nBecause $-2(x + 1)^2 \\le 0$ for all real numbers $x$, the maximum value of $g(x)$ is $25$, attained at $x = -1$.",
+      "verify": {
+        "fn": "ans => approx(ans, 18 + 7)",
+        "values": null
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 3,
+      "timeSec": 60,
+      "passage": null,
+      "stem": "A company models its daily profit $P(x)$, in hundreds of dollars, from selling $x$ units of an item by the quadratic function $P(x) = -2x^2 + 28x - 50$, where $1 \\le x \\le 13$. According to the model, what is the maximum daily profit, in hundreds of dollars?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "7"
+        },
+        {
+          "id": "B",
+          "text": "28"
+        },
+        {
+          "id": "C",
+          "text": "48"
+        },
+        {
+          "id": "D",
+          "text": "98"
+        }
+      ],
+      "workings": "The profit function is P(x) = -2x^2 + 28x - 50, which is a downward-opening parabola with a = -2, b = 28, and c = -50.\nThe x-coordinate of the vertex is x = -b / (2a) = -28 / (2 * -2) = 7 units.\nThe maximum daily profit is the y-value at x = 7:\nP(7) = -2(7)^2 + 28(7) - 50 = -2(49) + 196 - 50 = -98 + 196 - 50 = 48.\nTesting choices:\nA: 7 is the input x that produces the maximum profit, not the profit itself.\nB: 28 is the coefficient b.\nC: 48 is the correct maximum profit.\nD: 98 omits subtracting the constant term 50 (-2*49 + 196 = 98).",
+      "answer": "C",
+      "accept": null,
+      "shortcut": {
+        "technique": "vertex-formula",
+        "trick": "Find the vertex $x = -\\frac{b}{2a} = 7$, then evaluate $P(7)$ to get the maximum profit.",
+        "steps": [
+          "Compute the vertex input: $x = -\\frac{28}{2(-2)} = 7$",
+          "Substitute $x = 7$ into $P(x)$: $-2(49) + 28(7) - 50 = 48$"
+        ],
+        "trap": "Answering with the number of units $x = 7$ instead of the maximum profit value $P(7) = 48$.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Gave the number of units $x = 7$ required to achieve the maximum profit rather than the maximum profit value itself."
+        },
+        {
+          "choice": "B",
+          "why": "Mistook the linear coefficient $b = 28$ for the maximum profit."
+        },
+        {
+          "choice": "D",
+          "why": "Calculated $-2(7)^2 + 28(7) = 98$ but forgot to subtract the constant term $50$."
+        }
+      ],
+      "explanation": "To find the maximum daily profit, determine the vertex of the quadratic function $P(x) = -2x^2 + 28x - 50$.\n\nBecause the leading coefficient $a = -2$ is negative, the parabola opens downward and its vertex corresponds to the maximum value of the function.\n\nThe $x$-coordinate of the vertex is given by:\n\n$$x = -\\frac{b}{2a} = -\\frac{28}{2(-2)} = 7$$\n\nThis means the company achieves its maximum profit when selling $7$ units. To find the maximum profit itself, substitute $x = 7$ into $P(x)$:\n\n$$P(7) = -2(7)^2 + 28(7) - 50$$\n$$P(7) = -2(49) + 196 - 50$$\n$$P(7) = -98 + 196 - 50 = 48$$\n\nTherefore, the maximum daily profit is $48$ hundred dollars.",
+      "verify": {
+        "fn": "v => { const a = -2, b = 28, c = -50; const x = -b / (2 * a); return approx(a * x * x + b * x + c, v); }",
+        "values": {
+          "A": "7",
+          "B": "28",
+          "C": "48",
+          "D": "98"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 75,
+      "passage": null,
+      "stem": "The quadratic function $f$ is defined by $f(x) = a(x + 2)(x - 8)$, where $a$ is a constant. In the $xy$-plane, the vertex of the graph of $y = f(x)$ is $(h, -75)$. What is the value of $f(0)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-75"
+        },
+        {
+          "id": "B",
+          "text": "-48"
+        },
+        {
+          "id": "C",
+          "text": "-16"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "workings": "Zeros of f(x) are x = -2 and x = 8.\nBy parabola symmetry, the vertex x-coordinate h is the midpoint of the zeros:\nh = (-2 + 8) / 2 = 3.\nThe vertex is (3, -75), so f(3) = -75.\nSubstitute into f(x):\n-75 = a(3 + 2)(3 - 8) = a(5)(-5) = -25a => a = 3.\nNow evaluate f(0):\nf(0) = 3(0 + 2)(0 - 8) = 3(2)(-8) = -48.\nTesting choices:\nA: -75 assumes the vertex y-value is the y-intercept.\nB: -48 is correct.\nC: -16 calculates (0 + 2)(0 - 8) without the factor a = 3.\nD: 3 is the value of a.",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "parabola-symmetry",
+        "trick": "Average the zeros to find the vertex $x = 3$, solve for $a = 3$, then evaluate $f(0)$.",
+        "steps": [
+          "Find axis of symmetry: $h = \\frac{-2 + 8}{2} = 3$",
+          "Solve for $a$: $a(3 + 2)(3 - 8) = -75 \\implies -25a = -75 \\implies a = 3$",
+          "Compute $f(0) = 3(2)(-8) = -48$"
+        ],
+        "trap": "Assuming the vertex $y$-coordinate $-75$ is also the $y$-intercept $f(0)$.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Assumed the vertex $y$-coordinate ($-75$) is the $y$-intercept of the parabola."
+        },
+        {
+          "choice": "C",
+          "why": "Evaluated $(0 + 2)(0 - 8) = -16$ without multiplying by the scale factor $a = 3$."
+        },
+        {
+          "choice": "D",
+          "why": "Solved correctly for the coefficient $a = 3$ but stopped before evaluating $f(0)$."
+        }
+      ],
+      "explanation": "The given function $f(x) = a(x + 2)(x - 8)$ has zeros at $x = -2$ and $x = 8$.\n\nBecause parabolas are symmetric with respect to their vertical axis of symmetry, the $x$-coordinate of the vertex $h$ is the average of the two zeros:\n\n$$h = \\frac{-2 + 8}{2} = 3$$\n\nWe are given that the vertex is $(h, -75)$, so $f(3) = -75$. Substitute $x = 3$ into the equation to find $a$:\n\n$$-75 = a(3 + 2)(3 - 8)$$\n$$-75 = a(5)(-5)$$\n$$-75 = -25a$$\n$$a = 3$$\n\nNow find the value of $f(0)$ by substituting $x = 0$ and $a = 3$ into the function:\n\n$$f(0) = 3(0 + 2)(0 - 8) = 3(2)(-8) = -48$$",
+      "verify": {
+        "fn": "v => { const z1 = -2, z2 = 8, k = -75; const h = (z1 + z2) / 2; const a = k / ((h - z1) * (h - z2)); const f0 = a * (0 - z1) * (0 - z2); return approx(f0, v); }",
+        "values": {
+          "A": "-75",
+          "B": "-48",
+          "C": "-16",
+          "D": "3"
+        }
+      },
+      "newTechnique": null
+    },
+    {
+      "format": "mcq",
+      "difficulty": 4,
+      "timeSec": 75,
+      "passage": null,
+      "stem": "The quadratic function $f$ is defined by $f(x) = -x^2 + bx - 45$, where $b$ is a positive constant. If the maximum value of $f(x)$ is $4$, what is the value of $b$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "7"
+        },
+        {
+          "id": "B",
+          "text": "14"
+        },
+        {
+          "id": "C",
+          "text": "28"
+        },
+        {
+          "id": "D",
+          "text": "49"
+        }
+      ],
+      "workings": "For f(x) = -x^2 + bx - 45, the vertex x-coordinate is x = -b / (2 * -1) = b / 2.\nThe maximum value of f occurs at x = b / 2:\nf(b/2) = -(b/2)^2 + b(b/2) - 45 = -b^2 / 4 + b^2 / 2 - 45 = b^2 / 4 - 45.\nWe are given the maximum value is 4:\nb^2 / 4 - 45 = 4\nb^2 / 4 = 49\nb^2 = 196\nSince b > 0, b = 14.\nTesting choices:\nA: 7 is b/2 (the x-coordinate of the vertex).\nB: 14 is the correct value of b.\nC: 28 doubles b.\nD: 49 is b^2 / 4.",
+      "answer": "B",
+      "accept": null,
+      "shortcut": {
+        "technique": "vertex-formula",
+        "trick": "In vertex form $-(x - h)^2 + 4$, the constant term is $4 - h^2 = -45$, so $h = 7$ and $b = 2h = 14$.",
+        "steps": [
+          "Set the constant of $-(x - h)^2 + 4$ equal to $-45$: $4 - h^2 = -45 \\implies h = 7$",
+          "Find $b$ by matching the linear coefficient: $b = 2h = 2(7) = 14$"
+        ],
+        "trap": "Finding the vertex $x$-coordinate $h = 7$ and mistakenly selecting it as the value of $b$.",
+        "trapChoice": "A"
+      },
+      "distractors": [
+        {
+          "choice": "A",
+          "why": "Found the $x$-coordinate of the vertex $h = \\frac{b}{2} = 7$ but forgot to multiply by $2$ to solve for $b$."
+        },
+        {
+          "choice": "C",
+          "why": "Incorrectly doubled $b$ after finding $b = 14$, or computed $4 \\times 7 = 28$."
+        },
+        {
+          "choice": "D",
+          "why": "Solved $\\frac{b^2}{4} = 49$ and selected $49$ instead of solving for $b$."
+        }
+      ],
+      "explanation": "The function $f(x) = -x^2 + bx - 45$ has coefficients $a = -1$, $b$, and $c = -45$. Because $a < 0$, the parabola opens downward and attains its maximum value at its vertex.\n\nThe $x$-coordinate of the vertex is:\n\n$$x = -\\frac{b}{2a} = -\\frac{b}{2(-1)} = \\frac{b}{2}$$\n\nSubstitute $x = \\frac{b}{2}$ into $f(x)$ to express the maximum value in terms of $b$:\n\n$$f\\left(\\frac{b}{2}\\right) = -\\left(\\frac{b}{2}\\right)^2 + b\\left(\\frac{b}{2}\\right) - 45$$\n$$f\\left(\\frac{b}{2}\\right) = -\\frac{b^2}{4} + \\frac{b^2}{2} - 45 = \\frac{b^2}{4} - 45$$\n\nWe are given that the maximum value is $4$. Set the expression equal to $4$ and solve for $b$:\n\n$$\\frac{b^2}{4} - 45 = 4$$\n$$\\frac{b^2}{4} = 49$$\n$$b^2 = 196$$\n\nSince $b$ is a positive constant, $b = \\sqrt{196} = 14$.",
+      "verify": {
+        "fn": "v => { const maxVal = 4, c = -45; const b = Math.sqrt(4 * (maxVal - c)); return approx(b, v); }",
+        "values": {
+          "A": "7",
+          "B": "14",
+          "C": "28",
+          "D": "49"
+        }
+      },
+      "newTechnique": null
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+exam: sat
+section: rw
+domain: vocabulary
+skill: words-in-context
+items:
+  - id: sat-rw-voc-wic-0001
+    rev: 1
+    difficulty: 1
+    timeSec: 25
+    format: mcq
+    passage: Although deep-sea anglerfish inhabit pitch-black waters thousands of meters below the surface, bioluminescent lures dangling from their heads make them remarkably ____ to prey swimming nearby.
+    stem: Which choice completes the text with the most logical and precise word or phrase?
+    choices:
+      - id: A
+        text: conspicuous
+      - id: B
+        text: hostile
+      - id: C
+        text: fragile
+      - id: D
+        text: sluggish
+    answer: A
+    shortcut:
+      technique: connotation-signpost-match
+      trick: "The signpost 'Although' sets up a contrast: pitch-black surroundings usually hide things, so bioluminescent lures make them stand out."
+      steps:
+        - Identify the contrast marker 'Although' and the baseline condition 'pitch-black waters'.
+        - Predict a word meaning 'visible' or 'noticeable' because of glowing lures.
+        - Match prediction to 'conspicuous'.
+      trap: Thinking about predatory nature and picking 'hostile' instead of focusing on what glowing lures do to visibility.
+      trapChoice: B
+    distractors:
+      B: Focuses on the predator-prey relationship rather than the visual contrast established by 'pitch-black' and 'bioluminescent.'
+      C: Introduces an unsupported physical attribute regarding structural weakness rather than visual prominence.
+      D: Refers to speed of movement, which has no logical connection to emitting light in the dark.
+    explanation: |-
+      The contrast signaled by the transition word "Although" contrasts the dark habitat ("pitch-black waters") with the glowing light emitted by the fish's "bioluminescent lures." In an environment where objects are normally invisible, a glowing lure makes the anglerfish easily seen or noticeable.
+  
+      "Conspicuous" means clearly visible or attracting notice, which perfectly captures the effect of bioluminescence in total darkness. Therefore, choice A is the most logical and precise word.
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-rw-voc-wic-0002
+    rev: 1
+    difficulty: 1
+    timeSec: 25
+    format: mcq
+    passage: During the drought of 1977, Peter and Rosemary Grant observed that Geospiza fortis finches with larger beaks could crack open tough seeds that smaller-beaked birds could not, giving the larger birds a decisive ____ in survival.
+    stem: Which choice completes the text with the most logical and precise word or phrase?
+    choices:
+      - id: A
+        text: advantage
+      - id: B
+        text: obstacle
+      - id: C
+        text: interest
+      - id: D
+        text: alteration
+    answer: A
+    shortcut:
+      technique: predict-before-peeking
+      trick: Being able to crack tough seeds that other birds cannot is clearly an edge or benefit for survival.
+      steps:
+        - "Identify the clue: larger birds could eat seeds that others could not."
+        - Predict a word meaning 'benefit', 'edge', or 'favorable edge'.
+        - Select 'advantage'.
+      trap: Overthinking biological adaptation and picking 'alteration' because evolution involves change.
+      trapChoice: D
+    distractors:
+      B: "States the opposite of the context: an ability to eat food others cannot access is a benefit, not an obstacle."
+      C: Colloquially relates to attention or curiosity, which does not fit the evolutionary context of survival success.
+      D: Confuses the evolutionary concept of genetic change (alteration) with the benefit or edge that the physical trait confers.
+    explanation: |-
+      The text explains that finches with larger beaks had access to a food source (tough seeds) that smaller-beaked birds were unable to crack during a drought. This unique capability provided them with a beneficial edge in remaining alive.
+  
+      "Advantage" means a favorable condition or circumstance that puts someone or something in a superior position. This fits the context smoothly, making choice A correct.
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-rw-voc-wic-0003
+    rev: 1
+    difficulty: 2
+    timeSec: 35
+    format: mcq
+    passage: Historian Marcus Rediker emphasizes that eighteenth-century maritime life was far from harmonious; sailors routinely clashed with authoritarian captains over meager rations, backbreaking labor, and brutal physical discipline, creating an environment rife with ____.
+    stem: Which choice completes the text with the most logical and precise word or phrase?
+    choices:
+      - id: A
+        text: complacency
+      - id: B
+        text: concord
+      - id: C
+        text: friction
+      - id: D
+        text: monotony
+    answer: C
+    shortcut:
+      technique: predict-before-peeking
+      trick: The semicolon elaborates on 'far from harmonious' and 'routinely clashed', demanding a word meaning conflict or tension.
+      steps:
+        - "Note the guiding clue: 'far from harmonious' and 'routinely clashed'."
+        - Predict a noun meaning 'conflict', 'strife', or 'tension'.
+        - Identify 'friction' as the exact match.
+      trap: Associating tedious maritime labor with boredom and choosing 'monotony' instead of matching the conflict theme.
+      trapChoice: D
+    distractors:
+      A: Suggests uncritical self-satisfaction, which directly contradicts sailors clashing and rebelling against captains.
+      B: Means agreement and harmony, contradicting 'far from harmonious' and 'clashed.'
+      D: Addresses repetitive boredom, missing the core emphasis on interpersonal conflict and confrontation.
+    explanation: |-
+      The text states that maritime life was "far from harmonious" and that sailors "routinely clashed" with their captains over harsh conditions. The blank summarizes the nature of this environment.
+  
+      "Friction" means conflict, tension, or discord resulting from friction between differing parties. This directly reinforces "far from harmonious" and "clashed," making choice C the correct answer.
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-rw-voc-wic-0004
+    rev: 1
+    difficulty: 3
+    timeSec: 45
+    format: mcq
+    passage: The researcher acknowledged that initial laboratory trials showed promising reductions in fungal growth; however, she was careful to ____ her claims regarding the treatment's real-world efficacy, emphasizing that uncontrolled outdoor variables might yield significantly less dramatic results.
+    stem: Which choice completes the text with the most logical and precise word or phrase?
+    choices:
+      - id: A
+        text: qualify
+      - id: B
+        text: repudiate
+      - id: C
+        text: publicize
+      - id: D
+        text: substantiate
+    answer: A
+    shortcut:
+      technique: secondary-meaning-alert
+      trick: "'Qualify' in academic contexts means to moderate or limit a statement with conditions, not just meet criteria."
+      steps:
+        - Look at the contrast marker 'however' and the condition that outdoor results might be 'less dramatic'.
+        - Recognize that the researcher is moderating or limiting her claims, not rejecting them completely.
+        - "Identify 'qualify' in its secondary academic meaning: to place limits or conditions on a statement."
+      trap: Picking 'repudiate' because of the contrast marker, missing that she only limits her claims rather than outright rejecting them.
+      trapChoice: B
+    distractors:
+      B: "Far too extreme: 'repudiate' means to reject or renounce entirely, whereas the scientist only urged caution and added caveats."
+      C: Means to broadcast or advertise, which ignores the cautionary note introduced by 'however' and 'less dramatic results.'
+      D: Means to prove or support with evidence; the researcher could not yet substantiate real-world efficacy due to unstudied outdoor variables.
+    explanation: |-
+      The transition word "however" indicates a shift from the promising initial lab trials to a more cautious stance regarding field applications. The researcher points out that outdoor factors could lead to "significantly less dramatic results," showing that she is adding caveats rather than making sweeping assertions.
+  
+      In academic English, "qualify" means to modify, moderate, or limit the scope of a statement by attaching conditions or reservations. This matches the researcher's measured approach, making choice A the correct answer.
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-rw-voc-wic-0005
+    rev: 1
+    difficulty: 4
+    timeSec: 45
+    format: mcq
+    passage: For decades, neuroscientists adhered to the doctrine that the adult human brain was structurally immutable after early adolescence. Recent neuroimaging research, however, reveals that neural pathways remain remarkably ____ well into old age, reorganizing and forging new synaptic connections in response to novel learning experiences.
+    stem: Which choice completes the text with the most logical and precise word or phrase?
+    choices:
+      - id: A
+        text: fragile
+      - id: B
+        text: plastic
+      - id: C
+        text: dormant
+      - id: D
+        text: imperceptible
+    answer: B
+    shortcut:
+      technique: secondary-meaning-alert
+      trick: "Look beyond the everyday synthetic material meaning of 'plastic' to its scientific sense: malleable and adaptable."
+      steps:
+        - "Spot the contrast: 'immutable' (fixed/unchanging) is countered by 'however.'"
+        - "Look at the elaboration: pathways are 'reorganizing' and forming new connections."
+        - Match the idea of malleability to the academic definition of 'plastic.'
+      trap: Overlooking 'plastic' because of its everyday material definition and choosing 'dormant' or 'fragile.'
+      trapChoice: C
+    distractors:
+      A: '"Fragile" means delicate or easily broken, which does not convey the capacity to reorganize and create new connections.'
+      C: '"Dormant" means suspended or inactive, which conflicts directly with the active neural reorganization described.'
+      D: "\"Imperceptible\" means impossible to see or detect, contradicting the passage's mention of neuroimaging research observing these changes."
+    explanation: |-
+      The text contrasts an older view of the brain with findings from modern neuroimaging. Historically, researchers thought the brain was "structurally immutable" (incapable of change). The contrast signpost "however" introduces evidence that neural pathways actively adapt by "reorganizing and forging new synaptic connections."
+  
+      In academic prose, "plastic" is an adjective describing something that is pliable, malleable, or capable of being molded and remodeled (the root of the biological concept *neuroplasticity*). Thus, "plastic" provides the exact opposite of "immutable."
+  
+      "Fragile," "dormant," and "imperceptible" all fail to capture this active capacity for structural change and growth.
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-rw-voc-wic-0006
+    rev: 1
+    difficulty: 3
+    timeSec: 40
+    format: mcq
+    passage: Many sociolinguists once assumed that regional dialects would rapidly vanish under the homogenizing pressure of nationwide mass media. Recent field studies, however, demonstrate that localized speech varieties remain remarkably ____, with younger speakers frequently adopting distinct regional pronunciations to signal solidarity with their local communities.
+    stem: Which choice completes the text with the most logical and precise word or phrase?
+    choices:
+      - id: A
+        text: volatile
+      - id: B
+        text: resilient
+      - id: C
+        text: indistinct
+      - id: D
+        text: uniform
+    answer: B
+    shortcut:
+      technique: connotation-signpost-match
+      trick: Use 'however' to flip 'rapidly vanish' into a positive word meaning durable or enduring.
+      steps:
+        - "Find the contrast signal: 'however' sets up the opposite of dialects that 'rapidly vanish.'"
+        - "Identify supporting clues: younger speakers are actively keeping these speech patterns alive."
+        - Select 'resilient,' which means able to endure and persist despite external pressure.
+      trap: Echoing the first sentence's 'homogenizing pressure' and mistakenly selecting 'uniform.'
+      trapChoice: D
+    distractors:
+      A: '"Volatile" means rapidly shifting or unstable, which contradicts the fact that the dialects are steadily enduring and being preserved.'
+      C: '"Indistinct" means vague or hazy, but the passage notes that younger speakers adopt "distinct regional pronunciations."'
+      D: "\"Uniform\" means identical or homogenous; choosing it mistakes the initial assumption about media's \"homogenizing pressure\" for the actual finding."
+    explanation: |-
+      The passage sets up a direct contrast between an earlier assumption and recent empirical evidence. Initially, sociolinguists expected local dialects to "rapidly vanish" under the "homogenizing pressure" of broad media. However, the contrast word "however" indicates that the new studies found the reverse: local speech varieties continue to survive because younger speakers use them to express community solidarity.
+  
+      The word "resilient" means able to withstand, recover from, or endure adverse conditions, making it the most logical fit for dialects that refuse to disappear.
+  
+      None of the other choices fit: "volatile" implies instability, "indistinct" contradicts the "distinct" pronunciations mentioned, and "uniform" repeats the refuted idea of homogenization.
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-rw-voc-wic-0007
+    rev: 1
+    difficulty: 4
+    timeSec: 45
+    format: mcq
+    passage: While initial surveys showed a strong statistical correlation between the density of ancient roadways and the rapid deforestation of nearby valleys, economic historian Elena Vance cautioned against inferring a direct causal link. She argued that the relationship was likely ____, arising from unrelated demographic pressures and climatic fluctuations that independently drove road building and timber consumption.
+    stem: Which choice completes the text with the most logical and precise word or phrase?
+    choices:
+      - id: A
+        text: spurious
+      - id: B
+        text: immutable
+      - id: C
+        text: reciprocal
+      - id: D
+        text: profound
+    answer: A
+    shortcut:
+      technique: predict-before-peeking
+      trick: Predict a word meaning 'false' or 'coincidental' because third factors independently caused both trends.
+      steps:
+        - "Note Vance's position: she warned against inferring a 'direct causal link.'"
+        - "Analyze the cause: 'unrelated' outside factors 'independently drove' both variables."
+        - Select 'spurious,' the precise term for an apparent correlation that lacks genuine causation.
+      trap: Fixating on 'strong statistical correlation' and selecting 'profound' or 'reciprocal' instead of acknowledging Vance's critique.
+      trapChoice: D
+    distractors:
+      B: '"Immutable" means unalterable or fixed, which does not address whether the apparent connection between the variables is real or false.'
+      C: '"Reciprocal" implies that the two trends influenced each other mutually, which contradicts the explanation that they were driven independently by separate causes.'
+      D: '"Profound" means deep or meaningful; choosing it mistakenly treats the correlation as genuine rather than illusory.'
+    explanation: |-
+      The passage discusses a situation where two variables—roadway density and valley deforestation—appear statistically related, but Elena Vance warns against assuming one caused the other. She explains that external, "unrelated demographic pressures and climatic fluctuations" independently produced both outcomes.
+  
+      In statistical and academic contexts, an apparent relationship between two variables that is actually produced by confounding variables rather than direct causation is called "spurious" (false or not genuine).
+  
+      "Reciprocal" incorrectly indicates mutual causality, "profound" incorrectly affirms the significance of the link, and "immutable" fails to describe the validity of the statistical association.
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-rw-voc-wic-0008
+    rev: 1
+    difficulty: 3
+    timeSec: 45
+    format: mcq
+    passage: While many architectural critics hailed the new civic center for its daring geometric angles and bold glass facade, a vocal minority maintained serious ____, arguing that the structure's vast interior spaces were impractical for everyday municipal operations.
+    stem: Which choice completes the text with the most logical and precise word or phrase?
+    choices:
+      - id: A
+        text: reservations
+      - id: B
+        text: distinctions
+      - id: C
+        text: accolades
+      - id: D
+        text: obligations
+    answer: A
+    shortcut:
+      technique: secondary-meaning-alert
+      trick: "'While' contrasts the praise ('hailed') with doubts: 'reservations' here means doubts or misgivings, not booking a room."
+      steps:
+        - Notice 'While' signals contrast with the majority who 'hailed' (praised) the center.
+        - "Identify the minority's view: they argued it was 'impractical'."
+        - Select 'reservations' in its secondary meaning of doubts or skepticism.
+      trap: Selecting 'accolades' because the passage opens with enthusiastic praise ('hailed'), ignoring the contrast word 'While'.
+      trapChoice: C
+    distractors:
+      B: Means conceptual differences or marks of honor, failing to convey the minority's skepticism.
+      C: Means awards or enthusiastic praise, which repeats what the majority did instead of completing the contrast signaled by 'While.'
+      D: Refers to legal or moral duties, which does not fit an expression of skepticism or doubt regarding architectural practicality.
+    explanation: |-
+      The sentence begins with the subordinating conjunction "While," establishing a contrast between the majority of critics who praised ("hailed") the design and a vocal minority who questioned its functionality, arguing that the building was "impractical."
+  
+      In this context, "reservations" is used in its secondary sense to mean doubts, misgivings, or skepticism. Maintaining reservations about the design aligns with the argument that the building was impractical, making choice A correct.
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null

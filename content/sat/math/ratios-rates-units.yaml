@@ -1,0 +1,415 @@
+exam: sat
+section: math
+domain: problem-solving-data
+skill: ratios-rates-units
+items:
+  - id: sat-m-psd-rate-0001
+    rev: 1
+    difficulty: 2
+    timeSec: 45
+    format: mcq
+    stem: A rectangular rooftop solar panel has an area of $5.4\text{ square meters}$. Given that $1\text{ meter} = 100\text{ centimeters}$, what is the area of the solar panel, in square centimeters?
+    choices:
+      - id: A
+        text: $540$
+      - id: B
+        text: $5{,}400$
+      - id: C
+        text: $54{,}000$
+      - id: D
+        text: $540{,}000$
+    answer: C
+    shortcut:
+      technique: square-cube-units
+      trick: "Square the conversion factor for area: $1\\text{ m}^2 = 100^2\\text{ cm}^2 = 10{,}000\\text{ cm}^2$."
+      steps:
+        - "Square the 1D factor: $(100\\text{ cm})^2 = 10{,}000\\text{ cm}^2$"
+        - "Multiply by the area: $5.4 \\times 10{,}000 = 54{,}000\\text{ cm}^2$"
+      trap: Multiplying by 100 instead of 10,000 because of forgetting to square the linear conversion factor.
+      trapChoice: A
+    distractors:
+      A: Multiplied by $100$ rather than $(100)^2$, treating linear meters as square meters.
+      B: Multiplied by $1{,}000$ instead of $10{,}000$ due to a power-of-ten calculation error.
+      D: Multiplied by $100{,}000$ instead of $10{,}000$ by miscounting trailing zeros.
+    explanation: |-
+      When converting units of area, the linear conversion factor must be squared.
+  
+      Since $1\text{ m} = 100\text{ cm}$:
+  
+      $$1\text{ m}^2 = (100\text{ cm})^2 = 10{,}000\text{ cm}^2$$
+  
+      Multiply the given area in square meters by $10{,}000$:
+  
+      $$5.4\text{ m}^2 \times 10{,}000\frac{\text{cm}^2}{\text{m}^2} = 54{,}000\text{ cm}^2$$
+  
+      Thus, the area is $54{,}000\text{ square centimeters}$.
+    verify:
+      fn: v => approx(v, 5.4 * Math.pow(100, 2))
+      values:
+        A: 540
+        B: 5400
+        C: 54000
+        D: 540000
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-psd-rate-0002
+    rev: 1
+    difficulty: 1
+    timeSec: 35
+    format: mcq
+    stem: At a nursery, $4$ bags of soil cover an area of $72\text{ square feet}$. At this rate, how many square feet will $9$ bags of the same soil cover?
+    choices:
+      - id: A
+        text: $32$
+      - id: B
+        text: $144$
+      - id: C
+        text: $162$
+      - id: D
+        text: $288$
+    answer: C
+    shortcut:
+      technique: cross-multiply
+      trick: Set up a proportion matching bags to area and cross-multiply.
+      steps:
+        - "Set up: $\\frac{4}{72} = \\frac{9}{x}$"
+        - "Cross-multiply: $4x = 9 \\times 72 = 648$"
+        - "Divide by $4$: $x = 162$"
+      trap: Inverting the ratio and computing $72 \times \frac{4}{9} = 32$.
+      trapChoice: A
+    distractors:
+      A: Inverted the proportion ratio, multiplying $72$ by $\frac{4}{9}$ instead of $\frac{9}{4}$.
+      B: Doubled the coverage of $4$ bags ($72 \times 2 = 144$), which corresponds to $8$ bags instead of $9$.
+      D: Multiplied $72$ by $4$ instead of dividing by $4$ to find the unit rate.
+    explanation: |-
+      To find how many square feet $9$ bags cover, first determine the coverage per single bag:
+  
+      $$\frac{72\text{ sq ft}}{4\text{ bags}} = 18\text{ sq ft per bag}$$
+  
+      Next, multiply this unit rate by the desired number of bags:
+  
+      $$18\text{ sq ft per bag} \times 9\text{ bags} = 162\text{ sq ft}$$
+  
+      Therefore, $9$ bags of soil cover $162\text{ square feet}$.
+    verify:
+      fn: v => approx(v, (72 / 4) * 9)
+      values:
+        A: 32
+        B: 144
+        C: 162
+        D: 288
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-psd-rate-0003
+    rev: 1
+    difficulty: 1
+    timeSec: 35
+    format: grid
+    stem: In an art supply bin, the ratio of red markers to blue markers is $3$ to $5$. If there are $40$ blue markers in the bin, how many red markers are in the bin?
+    answer:
+      value: "24"
+      accept:
+        - "24"
+    shortcut:
+      technique: cross-multiply
+      trick: Write the proportion $\frac{R}{40} = \frac{3}{5}$ and solve for $R$ in one step.
+      steps:
+        - "Set up: $\\frac{R}{40} = \\frac{3}{5}$"
+        - "Multiply both sides by $40$: $R = 40 \\times \\frac{3}{5} = 24$"
+      trap: Treating 40 as the total number of markers rather than just the blue markers, leading to 3/8 * 40 = 15.
+    explanation: |-
+      The ratio of red markers to blue markers is $3:5$. We can express this as a proportion where $R$ represents the number of red markers:
+  
+      $$\frac{R}{40} = \frac{3}{5}$$
+  
+      Multiply both sides of the equation by $40$:
+  
+      $$R = 40 \times \frac{3}{5}$$
+  
+      $$R = \frac{120}{5} = 24$$
+  
+      There are $24$ red markers in the bin.
+    verify:
+      fn: v => approx(v, 40 * (3 / 5))
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-psd-rate-0004
+    rev: 1
+    difficulty: 3
+    timeSec: 55
+    format: mcq
+    stem: A commercial irrigation pump moves water at a constant rate of $450\text{ liters per minute}$. How many cubic meters of water does the pump move in $2.5\text{ hours}$? ($1\text{ cubic meter} = 1{,}000\text{ liters}$)
+    choices:
+      - id: A
+        text: $1.125$
+      - id: B
+        text: $27$
+      - id: C
+        text: $67.5$
+      - id: D
+        text: $1{,}125$
+    answer: C
+    shortcut:
+      technique: chain-unit-cancel
+      trick: Chain conversion factors so hours, minutes, and liters cancel diagonally.
+      steps:
+        - "Set up the chain: $2.5\\text{ hr} \\times \\frac{60\\text{ min}}{1\\text{ hr}} \\times \\frac{450\\text{ L}}{1\\text{ min}} \\times \\frac{1\\text{ m}^3}{1{,}000\\text{ L}}$"
+        - "Simplify: $\\frac{2.5 \\times 60 \\times 450}{1{,}000} = \\frac{67{,}500}{1{,}000} = 67.5$"
+      trap: Multiplying $450$ directly by $2.5$ without converting hours to minutes, yielding $1.125$.
+      trapChoice: A
+    distractors:
+      A: Multiplied the rate in liters per minute directly by $2.5$ hours without converting hours into minutes first.
+      B: Calculated the volume pumped in $1$ hour ($27\text{ m}^3$) instead of $2.5$ hours.
+      D: Multiplied $450$ by $2.5$ without converting hours to minutes and without converting liters to cubic meters.
+    explanation: |-
+      Use dimensional analysis to convert the time into minutes and the total volume into cubic meters:
+  
+      $$\text{Volume} = 2.5\text{ hours} \times \frac{60\text{ minutes}}{1\text{ hour}} \times \frac{450\text{ liters}}{1\text{ minute}} \times \frac{1\text{ cubic meter}}{1{,}000\text{ liters}}$$
+  
+      First, compute the time in minutes:
+  
+      $$2.5 \times 60 = 150\text{ minutes}$$
+  
+      Next, calculate the total liters transferred:
+  
+      $$150\text{ minutes} \times 450\text{ liters/minute} = 67{,}500\text{ liters}$$
+  
+      Finally, convert liters to cubic meters by dividing by $1{,}000$:
+  
+      $$\frac{67{,}500\text{ liters}}{1{,}000\text{ liters per m}^3} = 67.5\text{ cubic meters}$$
+  
+      The correct value is $67.5$.
+    verify:
+      fn: v => approx(v, (2.5 * 60 * 450) / 1000)
+      values:
+        A: 1.125
+        B: 27
+        C: 67.5
+        D: 1125
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-psd-rate-0005
+    rev: 1
+    difficulty: 3
+    timeSec: 50
+    format: mcq
+    stem: A commuter train travels along a straight track at a constant speed of $48\text{ miles per hour}$. At this speed, how many feet does the train travel in $15\text{ seconds}$? ($1\text{ mile} = 5{,}280\text{ feet}$)
+    choices:
+      - id: A
+        text: $70.4$
+      - id: B
+        text: $1{,}056$
+      - id: C
+        text: $4{,}224$
+      - id: D
+        text: $63{,}360$
+    answer: B
+    shortcut:
+      technique: chain-unit-cancel
+      trick: Convert speed directly into feet per second, then multiply by the given time.
+      steps:
+        - "Convert to ft/s: $\\frac{48 \\times 5{,}280}{3{,}600} = 70.4\\text{ ft/s}$"
+        - "Multiply by 15 seconds: $70.4 \\times 15 = 1{,}056\\text{ ft}$"
+      trap: Treating 15 seconds as 15 minutes yields $48 \times \frac{15}{60} \times 5{,}280 = 63{,}360$, leading to choice D.
+      trapChoice: D
+    distractors:
+      A: Calculated the speed in feet per second ($70.4\text{ ft/s}$) but forgot to multiply by $15\text{ seconds}$ to find the total distance.
+      C: Calculated the distance traveled in $1\text{ minute}$ ($60\text{ seconds}$) instead of $15\text{ seconds}$.
+      D: Treated $15\text{ seconds}$ as $15\text{ minutes}$, multiplying $48\text{ mph} \times 0.25\text{ hr} \times 5{,}280\text{ ft/mi}$.
+    explanation: |-
+      To find the distance traveled in feet, use dimensional analysis to convert miles per hour to feet per second:
+  
+      $$48\text{ miles per hour} = \frac{48\text{ miles}}{1\text{ hour}} \times \frac{5{,}280\text{ feet}}{1\text{ mile}} \times \frac{1\text{ hour}}{3{,}600\text{ seconds}}$$
+  
+      $$\frac{48 \times 5{,}280}{3{,}600} = \frac{253{,}440}{3{,}600} = 70.4\text{ feet per second}$$
+  
+      Now multiply the speed in feet per second by the elapsed time of $15\text{ seconds}$:
+  
+      $$\text{Distance} = 70.4\text{ feet/second} \times 15\text{ seconds} = 1{,}056\text{ feet}$$
+    verify:
+      fn: ans => approx(ans, 48 * 5280 / 3600 * 15)
+      values:
+        A: 70.4
+        B: 1056
+        C: 4224
+        D: 63360
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-psd-rate-0006
+    rev: 1
+    difficulty: 3
+    timeSec: 60
+    format: grid
+    stem: In a science laboratory, the ratio of beakers to test tubes is $3$ to $8$, and the ratio of test tubes to flasks is $6$ to $5$. If there are $45$ beakers in the laboratory, how many flasks are in the laboratory?
+    answer:
+      value: "100"
+      accept:
+        - "100"
+    shortcut:
+      technique: target-the-ask
+      trick: "Multiply the two ratios to connect beakers directly to flasks: $\\frac{B}{F} = \\frac{3}{8} \\times \\frac{6}{5} = \\frac{9}{20}$."
+      steps:
+        - "Direct ratio: $\\frac{B}{F} = \\frac{3}{8} \\times \\frac{6}{5} = \\frac{9}{20}$"
+        - "Substitute $B = 45$: $\\frac{45}{F} = \\frac{9}{20}$"
+        - "Solve: $F = 45 \\times \\frac{20}{9} = 100$"
+      trap: Inverting the second ratio when solving for flasks from test tubes, calculating 120 * (6/5) = 144 instead of 120 * (5/6).
+    explanation: |-
+      First, use the ratio of beakers to test tubes to find the number of test tubes ($T$):
+  
+      $$\frac{3}{8} = \frac{45}{T}$$
+  
+      Cross-multiply and solve for $T$:
+  
+      $$3T = 45 \times 8$$
+  
+      $$3T = 360 \implies T = 120$$
+  
+      Next, use the ratio of test tubes to flasks to find the number of flasks ($F$):
+  
+      $$\frac{6}{5} = \frac{120}{F}$$
+  
+      Cross-multiply and solve for $F$:
+  
+      $$6F = 120 \times 5$$
+  
+      $$6F = 600 \implies F = 100$$
+  
+      There are $100$ flasks in the laboratory.
+    verify:
+      fn: v => approx(v, (45 * (8 / 3)) * (5 / 6))
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-psd-rate-0007
+    rev: 1
+    difficulty: 4
+    timeSec: 70
+    format: mcq
+    stem: A delivery truck drove the first $60\text{ miles}$ of a $120\text{-mile}$ route at an average speed of $40\text{ miles per hour}$. What average speed, in miles per hour, must the truck maintain for the remaining $60\text{ miles}$ of the route to achieve an average speed of $48\text{ miles per hour}$ for the entire $120\text{-mile}$ trip?
+    choices:
+      - id: A
+        text: $48$
+      - id: B
+        text: $56$
+      - id: C
+        text: $60$
+      - id: D
+        text: $72$
+    answer: C
+    shortcut:
+      technique: target-the-ask
+      trick: Find total time required first, then subtract the time already spent.
+      steps:
+        - "Total time: $\\frac{120}{48} = 2.5\\text{ hr}$; first segment: $\\frac{60}{40} = 1.5\\text{ hr}$"
+        - "Remaining time: $2.5 - 1.5 = 1.0\\text{ hr}$"
+        - "Required speed: $\\frac{60\\text{ mi}}{1.0\\text{ hr}} = 60\\text{ mph}$"
+      trap: Directly averaging the speeds with $\frac{40 + v}{2} = 48$ gives $v = 56$, falling for choice B.
+      trapChoice: B
+    distractors:
+      A: Assumed the truck simply needs to drive at the target average speed ($48\text{ mph}$) for the remainder of the trip.
+      B: Averaged the two speeds directly as $\frac{40 + v}{2} = 48$, which ignores that average speed depends on total time, not equal weight of speeds.
+      D: Multiplied the target speed by the first segment's duration ($48 \times 1.5 = 72$).
+    explanation: |-
+      Average speed is defined as total distance divided by total time:
+  
+      $$\text{Average Speed} = \frac{\text{Total Distance}}{\text{Total Time}}$$
+  
+      To achieve an average speed of $48\text{ miles per hour}$ over the full $120\text{-mile}$ trip, the total time required is:
+  
+      $$t_{\text{total}} = \frac{120\text{ miles}}{48\text{ mph}} = 2.5\text{ hours}$$
+  
+      Next, calculate the time spent driving the first $60\text{ miles}$ at $40\text{ miles per hour}$:
+  
+      $$t_1 = \frac{60\text{ miles}}{40\text{ mph}} = 1.5\text{ hours}$$
+  
+      Subtract $t_1$ from $t_{\text{total}}$ to find the time remaining for the second half of the trip:
+  
+      $$t_2 = 2.5\text{ hours} - 1.5\text{ hours} = 1.0\text{ hour}$$
+  
+      Finally, calculate the speed required for the remaining $60\text{ miles}$:
+  
+      $$v_2 = \frac{60\text{ miles}}{1.0\text{ hour}} = 60\text{ miles per hour}$$
+    verify:
+      fn: ans => { const totalDist = 120; const targetSpeed = 48; const d1 = 60; const v1 = 40; const d2 = totalDist - d1; const tTotal = totalDist / targetSpeed; const t1 = d1 / v1; const t2 = tTotal - t1; return approx(ans, d2 / t2); }
+      values:
+        A: 48
+        B: 56
+        C: 60
+        D: 72
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
+
+  - id: sat-m-psd-rate-0008
+    rev: 1
+    difficulty: 4
+    timeSec: 65
+    format: mcq
+    stem: On an architectural blueprint, a rectangular courtyard has an area of $18\text{ square inches}$. The scale of the blueprint is $1\text{ inch} = 8\text{ feet}$. What is the area of the actual courtyard, in square yards? ($1\text{ yard} = 3\text{ feet}$)
+    choices:
+      - id: A
+        text: $16$
+      - id: B
+        text: $48$
+      - id: C
+        text: $128$
+      - id: D
+        text: $384$
+    answer: C
+    shortcut:
+      technique: square-cube-units
+      trick: Square every linear factor when scaling or converting areas.
+      steps:
+        - "Scale to square feet: $18 \\times 8^2 = 18 \\times 64 = 1{,}152\\text{ ft}^2$"
+        - "Convert to square yards: $1{,}152 \\div 3^2 = 1{,}152 \\div 9 = 128\\text{ yd}^2$"
+      trap: Dividing by 3 instead of $3^2 = 9$ when converting square feet to square yards yields $384$.
+      trapChoice: D
+    distractors:
+      A: Multiplied by $8$ instead of $8^2$ when scaling from inches to feet, calculating $18 \times 8 \div 9 = 16$.
+      B: Failed to square both conversion factors, computing $18 \times 8 \div 3 = 48$.
+      D: Squared the scale factor of $8$ but divided by $3$ instead of $3^2 = 9$ when converting square feet to square yards.
+    explanation: |-
+      To convert an area measurement, every linear conversion factor must be squared.
+  
+      First, convert the blueprint area from square inches to square feet. Since $1\text{ inch} = 8\text{ feet}$, the area conversion factor is:
+  
+      $$1\text{ square inch} = (8\text{ feet})^2 = 64\text{ square feet}$$
+  
+      $$\text{Actual area in ft}^2 = 18\text{ in}^2 \times 64\text{ ft}^2/\text{in}^2 = 1{,}152\text{ square feet}$$
+  
+      Next, convert square feet to square yards. Since $1\text{ yard} = 3\text{ feet}$, the area relationship is:
+  
+      $$1\text{ square yard} = (3\text{ feet})^2 = 9\text{ square feet}$$
+  
+      Divide the area in square feet by $9$:
+  
+      $$\text{Actual area in yd}^2 = \frac{1{,}152\text{ ft}^2}{9\text{ ft}^2/\text{yd}^2} = 128\text{ square yards}$$
+    verify:
+      fn: ans => approx(ans, 18 * Math.pow(8, 2) / Math.pow(3, 2))
+      values:
+        A: 16
+        B: 48
+        C: 128
+        D: 384
+    meta:
+      author: ai:google/gemini-3.8-flash
+      status: ai-verified
+      reviewedBy: null
