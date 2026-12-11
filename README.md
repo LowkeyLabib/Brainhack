@@ -1,6 +1,6 @@
 # Brainhack
 
-Free, game-like exam prep. Short timed rounds, a shortcut card on every miss, spaced review and a game layer (XP, combos, streaks, mastery). It's a fully static site: progress is saved in your browser, and there's no backend or runtime AI.
+Free, game-like exam prep. Short timed rounds, a shortcut card on every miss, spaced review and a game layer (XP, combos, streaks, mastery). The game is served as a static site. Progress is saved in your browser and can sync through the account service.
 
 See [PLAN.md](PLAN.md) for the product plan and milestones.
 
@@ -24,7 +24,7 @@ npm run preview   # serve ./build on http://localhost:4173
 | `content/taxonomy/*.yaml` | Exam → sections → domains (worlds) → skills |
 | `content/techniques/*.yaml` | Technique ("trick") cards that shortcuts link to |
 | `content/<exam>/<section>/<skill>.yaml` | Questions, one file per skill |
-| `pipeline/` | Local AI authoring pipeline: blueprints, generator, checks, reports (see below) |
+| `pipeline/` | Offline question templates, plus historical blueprints and reports |
 | `scripts/build-content.ts` | Validates content, runs `verify` checks, renders KaTeX, writes `src/lib/generated/` |
 | `src/lib/engine/` | Pure game logic: scoring, rating/mastery, review boxes, streaks, levels, selection |
 | `src/lib/state/` | Progress saved to localStorage (`bh:v1`) |
@@ -34,57 +34,19 @@ npm run preview   # serve ./build on http://localhost:4173
 
 - The schema lives in `src/lib/content/schema.ts`. `npm run content` fails on any problem and names the file and question ID.
 - Math questions should include a `verify` predicate. The build checks that it's true for the answer and false for every distractor.
-- Only `ai-verified` and `human-verified` questions are published. Set `BH_INCLUDE_DRAFTS=1` to preview drafts locally.
+- Questions marked `ai-verified`, `human-verified`, or `template-verified` are published. Set `BH_INCLUDE_DRAFTS=1` to preview drafts locally.
 - Text supports `$inline math$`, `$$display math$$`, `\$` for a literal dollar sign, `**bold**`, `*italic*` and `____` for a blank.
 
-### AI question pipeline (local only, fully automatic)
+### Offline question pipeline
 
-`pipeline/` writes, checks and publishes questions with AI models, with no human review step. It runs only on your machine. The site never calls an AI, and the key never goes in the repo or in CI.
+Run `npm run pipeline:all` to generate and validate a bank of at least 20 questions for each SAT skill. The content build runs the same process automatically for development and releases. Generation uses local templates and costs $0 in API tokens.
 
-It works with any OpenAI-compatible endpoint (currently tokens.bd) or with Anthropic directly. Default models on tokens.bd:
-- Gemini 3.8 Flash writes, revises and reviews the questions. It reasons the most deeply of the available models.
-- GPT-6 Luna and DeepSeek V4.1 Flash are the blind solvers. They come from two other model families, so their mistakes don't overlap with the writer's.
+```sh
+npm run pipeline:all
+npm run pipeline -- --skill linear-inequalities --count 3 --dry-run
+```
 
-You can override the model for each role in `.env` (see `.env.example`).
-
-1. Copy `.env.example` to `.env` (git-ignored) and fill in the key and base URL. `npm run pipeline -- --check-key` sends each model one tiny test question.
-2. Write a blueprint at `pipeline/blueprints/<exam>/<skill>.yaml`: subskills, techniques, traps, the format mix and the difficulty mix.
-3. Preview the prompts without spending anything: `npm run pipeline -- --skill linear-inequalities --count 10 --dry-run`
-4. Run one skill, `npm run pipeline -- --skill linear-inequalities --count 10`, or every blueprint, `npm run pipeline -- --all --count 10`.
-
-For each question the pipeline:
-
-1. Generates it with structured output. The writer must work the question out and test every choice before it gives the key.
-2. Runs the same checks as `npm run content` (schema, `verify` code, distinct choices, at most 3 shortcut steps, KaTeX, technique exists), plus a near-duplicate check.
-3. Has two fresh calls solve it blind, without the key, shortcut or trap. Both must match the key. Boss-level questions (difficulty 5) need a third blind solve, with the choices in a shuffled order, that also matches.
-4. Asks a critic to review it against the PLAN.md checklist.
-
-A question that fails any step is revised, up to 2 times, and every check runs again after each revision.
-
-| Result | What happens |
-|---|---|
-| Passes every check | Published automatically: appended to `content/<exam>/<section>/<skill>.yaml` as `ai-verified` |
-| Still fails after its revisions | Rejected automatically: never written to content, kept only in the run log |
-
-**Spending caps.** Both caps are enforced automatically, and the pipeline stops by itself when it reaches either one.
-
-| Cap | Default | Set in `.env` |
-|---|---|---|
-| Per run | $5 | `PIPELINE_MAX_RUN_USD` |
-| Total, across every run logged in `pipeline/reports/` | $50 | `PIPELINE_BUDGET_USD` |
-
-The defaults live in `pipeline/lib/config.ts`.
-
-**Stopping and resuming.** It's safe to stop a run at any time:
-- Each question is saved as soon as it passes, and each API call's cost goes into `pipeline/reports/ledger.jsonl` as soon as the call returns.
-- Re-running `npm run pipeline:all` picks up where it left off: it skips existing blueprints and fills each skill's gap in passes (every skill to 8, then 12, then 20).
-- Skills are taken one world at a time in rotation, so a run that hits its cap still leaves every world playable.
-
-Each run writes `pipeline/reports/<time>-<skill>.md` and a `.json` log. They record:
-- how many questions were generated, published and rejected,
-- why each rejected question failed,
-- token usage,
-- cost, using the prices the endpoint lists for each model.
+`--skill` filters the report, `--count` lists up to that many examples per skill, and `--dry-run` validates the full bank without writing build output. Templates produce reproducible questions and stable IDs. The build checks answer predicates for numeric questions, removes duplicate stems, validates the schema, and renders the questions. Language templates pair fixed grammar rules or context clues with a single keyed answer. The generated drills cover fewer problem patterns than the existing question bank. Published YAML remains in the bank, and previous run reports and blueprints are available in `pipeline/`.
 
 ## Cloud accounts
 

@@ -20,7 +20,7 @@ interface BasePlay {
 	difficulty: number;
 	timeSec: number;
 	explanationHtml: string;
-	verified: 'ai' | 'human' | 'practice';
+	verified: 'ai' | 'human' | 'template' | 'practice';
 }
 
 export interface McqPlay extends BasePlay {

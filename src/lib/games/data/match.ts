@@ -16,6 +16,14 @@ const b = (id: string, ...p: [string, string][]): MatchBoard => ({
 	pairs: p.map(([term, meaning]) => ({ term, meaning })) as MatchBoard['pairs']
 });
 
+const extraPairs: [string, string][] = [
+	['deteriorate', 'to get worse'], ['ample', 'more than sufficient'], ['divergent', 'moving in different directions'], ['annually', 'once a year'],
+	['durable', 'able to withstand heavy use'], ['defer', 'to postpone'], ['devise', 'to invent a plan or method'], ['unobstructed', 'clear of barriers'],
+	['rigid', 'inflexible'], ['exhaustive', 'leaving nothing out'], ['coordinate', 'to organise to work together'], ['inconclusive', 'unable to settle a question'],
+	['porous', 'full of small openings'], ['chronological', 'arranged in time order'], ['tangible', 'able to be felt or touched'], ['translucent', 'allowing some light through'],
+	['reinstatement', 'return to a former position'], ['aggregate', 'a total formed by combining parts'], ['insular', 'uninterested in outside ideas'], ['meander', 'to follow a winding path']
+];
+
 export const MATCH_BOARDS: MatchBoard[] = [
 	b('m01', ['abate', 'to lessen in strength'], ['candid', 'honest and direct'], ['ephemeral', 'lasting a short time'], ['prolific', 'producing a lot']),
 	b('m02', ['meticulous', 'very careful with details'], ['ambiguous', 'open to more than one meaning'], ['benevolent', 'kind and generous'], ['scrutinize', 'to examine closely']),
@@ -41,5 +49,6 @@ export const MATCH_BOARDS: MatchBoard[] = [
 	b('m22', ['emulate', 'to copy someone you admire'], ['integral', 'necessary to the whole'], ['meager', 'small in amount'], ['prudent', 'wise and cautious']),
 	b('m23', ['catalyst', 'something that sparks change'], ['aesthetic', 'about beauty or art'], ['convoluted', 'overly complicated'], ['sustain', 'to keep going']),
 	b('m24', ['substantiate', 'to support with proof'], ['arduous', 'hard and tiring'], ['benign', 'harmless'], ['facilitate', 'to make easier']),
-	b('m25', ['depict', 'to show or describe'], ['anecdote', 'a short personal story'], ['insightful', 'showing deep understanding'], ['imminent', 'about to happen'])
+	b('m25', ['depict', 'to show or describe'], ['anecdote', 'a short personal story'], ['insightful', 'showing deep understanding'], ['imminent', 'about to happen']),
+	...Array.from({ length: extraPairs.length / 4 }, (_, i) => b(`m-local-${i + 1}`, ...extraPairs.slice(i * 4, i * 4 + 4)))
 ];

@@ -70,6 +70,16 @@ const s = (id: string, rule: SpotRule, segments: string[], errorIndex: number, f
 	why
 });
 
+const agreementSubjects = [
+	['The lid of the bins', 'fits'], ['The handles on the drawer', 'fit'],
+	['The corner of the boxes', 'fits'], ['The papers in the envelope', 'fit'],
+	['The label on the bottles', 'fits'], ['The tools in the toolbox', 'fit'],
+	['The cable for the speakers', 'fits'], ['The wires from the lamp', 'fit'],
+	['The cap for the markers', 'fits'], ['The rings on the binder', 'fit']
+] as const;
+
+const singularOwners = ['pilot', 'tailor', 'baker', 'forester', 'gardener', 'musician', 'technician', 'instructor', 'guide', 'receptionist'];
+
 export const SPOT_ITEMS: SpotItem[] = [
 	// Subject–verb agreement
 	s('s01', 'subject-verb', ['The collection of rare stamps', 'were displayed', "in the museum's", 'east wing.'], 1, 'was displayed', 'The subject is "collection" (one thing); "of rare stamps" is just a describing phrase.'),
@@ -139,5 +149,13 @@ export const SPOT_ITEMS: SpotItem[] = [
 	s('s47', 'comma', ['The recipe calls for', 'flour, sugar, and,', 'two eggs.'], 1, 'flour, sugar, and', 'No comma after "and" in a list.'),
 
 	// Parallel structure
-	s('s48', 'parallelism', ['On weekends, Lena likes', 'hiking, swimming,', 'and to ride', 'her bike.'], 2, 'and riding', 'The list starts with -ing words, so the last item must be "riding" too.')
+	s('s48', 'parallelism', ['On weekends, Lena likes', 'hiking, swimming,', 'and to ride', 'her bike.'], 2, 'and riding', 'The list starts with -ing words, so the last item must be "riding" too.'),
+	...agreementSubjects.map(([subject, verb], i) => s(
+		`s-local-agreement-${i + 1}`, 'subject-verb', [subject, verb === 'fits' ? 'fit' : 'fits', 'snugly', 'in the storage cabinet.'],
+		1, verb, `The subject is “${subject.split(' ')[1]},” so the present-tense verb is “${verb}.”`
+	)),
+	...singularOwners.map((owner, i) => s(
+		`s-local-owner-${i + 1}`, 'apostrophe', ['The name tag belongs', `to one ${owner}, and`, `the ${owner}s initials`, 'are printed on it.'],
+		2, `the ${owner}’s initials`, 'One person owns the name tag, so the apostrophe goes before the s.'
+	))
 ];

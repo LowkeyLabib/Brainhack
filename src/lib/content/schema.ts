@@ -6,11 +6,11 @@ import { z } from 'zod';
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'lowercase-kebab-case');
 const choiceId = z.enum(['A', 'B', 'C', 'D']);
 
-export const statusSchema = z.enum(['draft', 'checked', 'ai-verified', 'human-verified', 'retired']);
+export const statusSchema = z.enum(['draft', 'checked', 'ai-verified', 'human-verified', 'template-verified', 'retired']);
 export type Status = z.infer<typeof statusSchema>;
 
 /** Statuses that are allowed into the published site. */
-export const PUBLISHED_STATUSES: readonly Status[] = ['ai-verified', 'human-verified'];
+export const PUBLISHED_STATUSES: readonly Status[] = ['ai-verified', 'human-verified', 'template-verified'];
 
 export const shortcutSchema = z
 	.object({
