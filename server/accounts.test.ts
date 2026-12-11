@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { handleAccount, type AccountDatabase } from './accounts.ts';
+import { gradeFromBank } from './grade-attempt.ts';
 
 const pg = new PGlite();
 const db: AccountDatabase = {
@@ -10,12 +11,13 @@ const db: AccountDatabase = {
 	}
 };
 const origin = 'https://brainhack.test';
+const grade = gradeFromBank([{ id: 'sat-test-question', rev: 1, format: 'mcq', answer: 'B' }]);
 const call = (op: string, method = 'GET', body?: unknown, cookie?: string, source = origin) =>
 	handleAccount(new Request(origin + '/api/account?op=' + op, {
 		method,
 		headers: { origin: source, ...(cookie ? { cookie } : {}) },
 		body: body === undefined ? undefined : JSON.stringify(body)
-	}), db);
+	}), db, grade);
 const backup = (xp: number) => ({ app: 'brainhack', progress: { version: 2, xp }, extra: { 'bh:games:v1': '{}' } });
 const cookieFrom = (result: Response) => result.headers.get('set-cookie')!.split(';')[0]!;
 const account = (username: string, password = '!1 x?.') => call('register', 'POST', { username, password });
@@ -63,4 +65,33 @@ describe('Brainhack accounts', () => {
 		}
 		expect((await call('login', 'POST', { username: 'limited_1', password: '!1 x?.' })).status).toBe(429);
 	}, 15000);
+});
+
+describe('v2 league and calibration', () => {
+	it('scores distinct correct answers for opted-in members only', async () => {
+		const cookie = cookieFrom(await account('league_tester'));
+		const wrong = { id: 'sat-test-question', revision: 1, answer: 'A' };
+		const right = { ...wrong, answer: 'B' };
+		await call('attempt', 'POST', right, cookie);
+		await call('league', 'POST', undefined, cookie);
+		await call('attempt', 'POST', wrong, cookie);
+		await call('attempt', 'POST', { ...right, revision: 2 }, cookie);
+		const row = async () => (await (await call('league', 'GET', undefined, cookie)).json()).entries[0];
+		expect(await row()).toEqual({ username: 'league_tester', correct: 0 });
+		await call('attempt', 'POST', right, cookie);
+		await call('attempt', 'POST', { ...right, id: 'cat-' + right.id }, cookie);
+		expect(await row()).toEqual({ username: 'league_tester', correct: 1 });
+		await call('league', 'DELETE', undefined, cookie);
+		expect(await row()).toBeUndefined();
+	});
+
+	it('counts each anonymous sample once and keeps counts by question revision', async () => {
+		const sample = { id: 'sat-test-question', revision: 1, sample: '00000000-0000-4000-8000-000000000001' };
+		await call('sample', 'POST', { ...sample, correct: true });
+		await call('sample', 'POST', { ...sample, correct: false });
+		await call('sample', 'POST', { ...sample, correct: false, sample: '00000000-0000-4000-8000-000000000002' });
+		expect(await db.query('select * from brainhack.question_counts')).toEqual([
+			{ item_id: 'sat-test-question', revision: 1, attempts: 2, correct: 1 }
+		]);
+	});
 });

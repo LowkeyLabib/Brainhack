@@ -3,6 +3,7 @@ import { resolve } from '$app/paths';
 import { games } from '#lib/games/store.svelte.ts';
 import { parseImport, progress } from './progress.svelte.ts';
 import { CLOUD_STATE_KEY, PROGRESS_SAVED, restoreCloudProgress } from './progress-events.ts';
+import { LEAGUE_FLAG } from './attempts.ts';
 type Metadata = { account: string; revision: number; dirty: boolean };
 type Snapshot = { account: string; revision: number; backup: unknown };
 type Pending = { account: string; revision: number; backup: Exclude<ReturnType<typeof parseImport>, { ok: false }> };
@@ -219,6 +220,7 @@ class CloudProgress {
 			this.account = null;
 			this.pending = null;
 			this.meta = null;
+			try { localStorage.removeItem(LEAGUE_FLAG); } catch { /* Browser storage is optional. */ }
 			this.remember();
 			this.status = 'Signed out. Your progress is still saved on this browser.';
 		} catch {

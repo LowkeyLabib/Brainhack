@@ -37,6 +37,7 @@
 	import { answerXp, comboMultiplier, roundBonus, XP, type AnswerXp } from '#lib/engine/scoring.ts';
 	import { filterReported, pickRound } from '#lib/engine/select.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
+	import { recordOnlineAttempt } from '#lib/state/attempts.ts';
 
 	let {
 		world,
@@ -143,6 +144,7 @@
 			isReview
 		});
 		progress.recordAnswer(item, correct);
+		recordOnlineAttempt(item.id, item.rev, item.format === 'mcq' ? selected ?? '' : gridInput, correct);
 		mixed?.onAnswer?.(item, correct);
 		progress.addXp(xp.total);
 		log.push({ id: item.id, correct, xp: xp.total, timeMs });

@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { tick } from 'svelte';
 	import TopBar from '#lib/components/TopBar.svelte';
+	import ShareQuestionStats from '#lib/components/ShareQuestionStats.svelte';
 	import { catalog } from '#lib/content/load.ts';
 	import Icon from '#lib/components/Icon.svelte';
 	import { dayKey } from '#lib/engine/dates.ts';
@@ -280,7 +281,8 @@
 		{/if}
 	</section>
 
-	<p class="dim small about">{catalog.exams[0]?.disclaimer} Questions are original and checked automatically: each one is solved blind by AI and must match its answer key. Spot a mistake? Tap “Report question” under it and it won’t come up for you again. Reports stay on your device.</p>
+	<ShareQuestionStats />
+	<p class="dim small about">{catalog.exams[0]?.disclaimer} Questions are original and checked automatically. Spot a mistake? Tap “Report question” under it and it won’t come up for you again.</p>
 </main>
 
 <style>

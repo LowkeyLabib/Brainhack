@@ -12,6 +12,7 @@
 	import { filterReported } from '#lib/engine/select.ts';
 	import { newSeed } from '#lib/games/rng.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
+	import { recordOnlineAttempt } from '#lib/state/attempts.ts';
 
 	type Phase = 'intro' | 'module' | 'break' | 'done';
 	let section = $state<MockSection>('math');
@@ -94,6 +95,7 @@
 			const matches = item.format === 'mcq' ? selected === item.answer : isGridCorrect(selected, item.answer);
 			if (matches) right++;
 			progress.recordAnswer(item, matches);
+			recordOnlineAttempt(item.id, item.rev, selected, matches);
 		}
 		marks.push({ correct: right, total: items.length });
 		correct += right;

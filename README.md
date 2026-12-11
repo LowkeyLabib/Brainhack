@@ -92,6 +92,8 @@ The site works as a guest with local browser progress. Account creation takes a 
 
 Connect the Neon database to the Vercel project and set `DATABASE_URL` in the server environment. Run `npm run accounts:migrate` once against that database before deploying the account feature. The Vercel build packages the account endpoint alongside the static site. The database connection stays server-side.
 
+The weekly league counts each correctly answered question once per player per week. Anonymous calibration is opt-in from Settings. The server aggregates the outcomes by question and revision. The `brainhack.question_calibration` view exposes aggregate accuracy after 30 attempts.
+
 ## Deploy
 
 On Cloudflare Pages, use build command `npm run build` and output directory `build`.

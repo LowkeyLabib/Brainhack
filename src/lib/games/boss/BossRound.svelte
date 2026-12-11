@@ -11,6 +11,7 @@
 	import { isGridCorrect } from '#lib/engine/answer.ts';
 	import { answerXp } from '#lib/engine/scoring.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
+	import { recordOnlineAttempt } from '#lib/state/attempts.ts';
 	import { BOSS_HEARTS, BOSS_QUESTIONS, bossHp, bossWinXp, pickBoss } from '../boss.ts';
 	import { makeRng, newSeed } from '../rng.ts';
 	import { games } from '../store.svelte.ts';
@@ -87,6 +88,7 @@
 		streak = correct ? streak + 1 : 0;
 		const xp = answerXp({ correct, difficulty: item.difficulty, streak, timeMs, timeSec: item.timeSec, timed, isReview });
 		progress.recordAnswer(item, correct);
+		if (!outOfTime) recordOnlineAttempt(item.id, item.rev, item.format === 'mcq' ? selected ?? '' : gridInput, correct);
 		progress.addXp(xp.total);
 		earned += xp.total;
 		lastCorrect = correct;

@@ -25,6 +25,11 @@
 		<span><strong>Adaptive SAT mock</strong><small>Try two timed modules in Math or Reading & Writing.</small></span>
 		<Icon name="arrow" size={20} />
 	</a>
+	<a class="card option" href={resolve('/league')}>
+		<span class="seal"><Icon name="trophy" size={23} /></span>
+		<span><strong>Weekly league</strong><small>See this week’s practice rankings.</small></span>
+		<Icon name="arrow" size={20} />
+	</a>
 </main>
 <BottomNav />
 

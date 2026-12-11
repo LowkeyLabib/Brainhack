@@ -1,5 +1,6 @@
 import { createHash, randomBytes, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
+import { sampleAnswer, scoreWeeklyAttempt, weeklyLeague, type GradeAttempt } from './leaderboard.ts';
 
 export interface AccountDatabase {
 	query(text: string, parameters?: unknown[]): Promise<Record<string, unknown>[]>;
@@ -118,7 +119,7 @@ async function authenticate(request: Request, db: AccountDatabase, body: Record<
 	return createSession(request, db, account);
 }
 
-export async function handleAccount(request: Request, db: AccountDatabase): Promise<Response> {
+export async function handleAccount(request: Request, db: AccountDatabase, grade?: GradeAttempt): Promise<Response> {
 	const url = new URL(request.url);
 	const operation = url.searchParams.get('op') ?? 'session';
 	if (request.method !== 'GET' && request.headers.get('origin') !== url.origin) {
@@ -128,14 +129,22 @@ export async function handleAccount(request: Request, db: AccountDatabase): Prom
 	if (request.method === 'POST' || request.method === 'PUT') {
 		const input = await request.text();
 		if (Buffer.byteLength(input) > MAX_ACCOUNT_BODY) return json({ error: 'This save is too large to sync.' }, 413);
-		try {
-			body = JSON.parse(input);
-		} catch {
-			return json({ error: 'This request is missing its data.' }, 400);
+		if (input) {
+			try {
+				body = JSON.parse(input);
+			} catch {
+				return json({ error: 'This request is missing its data.' }, 400);
+			}
 		}
 	}
 	if (request.method === 'POST' && (operation === 'register' || operation === 'login') && object(body)) {
 		return authenticate(request, db, body, operation === 'register');
+	}
+	if (request.method === 'POST' && operation === 'sample' && object(body)) {
+		const address = request.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim();
+		if (address && !await rateLimit(db, `sample:${address}`, 300, 5)) return json({ error: 'Too many attempts.' }, 429);
+		await sampleAnswer(db, body, grade);
+		return json({ saved: true });
 	}
 
 	const token = sessionToken(request);
@@ -153,6 +162,11 @@ export async function handleAccount(request: Request, db: AccountDatabase): Prom
 	);
 	if (!account) return json({ error: 'Sign in again to sync.' }, 401);
 	if (request.method === 'GET' && operation === 'session') return json(snapshot(account));
+	if (operation === 'league' && ['GET', 'POST', 'DELETE'].includes(request.method)) return json(await weeklyLeague(db, account.id, request.method));
+	if (operation === 'attempt' && request.method === 'POST' && object(body)) {
+		await scoreWeeklyAttempt(db, account.id, body, grade);
+		return json({ saved: true });
+	}
 
 	if (request.method === 'PUT' && operation === 'progress' && object(body)) {
 		const { revision, backup } = body;

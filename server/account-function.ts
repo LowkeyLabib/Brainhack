@@ -1,6 +1,17 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { handleAccount, MAX_ACCOUNT_BODY } from './accounts.ts';
+import { gradeFromBank, type BankItem } from './grade-attempt.ts';
+import type { GradeAttempt } from './leaderboard.ts';
 import { neonAccounts } from './neon.ts';
+
+let grade: GradeAttempt | undefined;
+
+const gradeAnswer: GradeAttempt = (id, revision, answer) => {
+	grade ??= gradeFromBank(JSON.parse(readFileSync(join(__dirname, 'bank.json'), 'utf8')) as BankItem[]);
+	return grade(id, revision, answer);
+};
 
 function fail(res: ServerResponse, status: number, error: string) {
 	res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
@@ -29,7 +40,7 @@ export default async function accountFunction(req: IncomingMessage, res: ServerR
 			}
 		}
 		const body = method === 'POST' || method === 'PUT' ? Buffer.concat(chunks).toString() : undefined;
-		const result = await handleAccount(new Request(url, { method, headers, body }), neonAccounts(connection));
+		const result = await handleAccount(new Request(url, { method, headers, body }), neonAccounts(connection), gradeAnswer);
 		res.writeHead(result.status, Object.fromEntries(result.headers));
 		res.end(await result.text());
 	} catch (error) {
